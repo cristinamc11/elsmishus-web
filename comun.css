@@ -83,7 +83,8 @@ section{padding:72px 0;position:relative}
 
 /* portada */
 .hero{padding:34px 0 60px;overflow:hidden}
-.hero .wrap{display:grid;gap:34px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
+.hero .wrap>*{min-width:0}
 @media (min-width:900px){.hero{padding:70px 0 100px}.hero .wrap{grid-template-columns:1.05fr .95fr;gap:60px}}
 .hero p{font-size:1.12rem;margin-top:20px;max-width:540px;color:var(--tinta-2)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -253,6 +254,7 @@ dialog[open]{animation:sube .4s var(--muelle)}
 .contactar{background:var(--crema-2)}
 .contactar .wrap{display:grid;gap:36px}
 @media (min-width:900px){.contactar .wrap{grid-template-columns:1fr 1fr;gap:70px;align-items:center}}
+@media (max-width:899px){.contactar .wrap>div:first-child{order:2}}
 .contacto{background:var(--blanco);border-radius:28px;padding:28px;box-shadow:var(--sombra);display:grid;gap:14px}
 .contacto label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
 .contacto input,.contacto textarea{font:inherit;color:var(--tinta);border:2px solid var(--arena-2);border-radius:14px;padding:11px 14px;background:var(--crema);min-height:48px;transition:border-color .2s}
@@ -402,3 +404,13 @@ a.chapa:hover::after{transform:translateX(4px)}
 @keyframes brinco{0%,60%,100%{transform:translate3d(0,0,0)}75%{transform:translate3d(0,-18px,0)}}
 @media (prefers-reduced-motion:reduce){.otto-teaser .salta,.otto-teaser svg .cola{animation:none}}
 .otto-teaser .btn{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
+/* juego en móvil: que quepa en pantalla al llegar desde Instagram */
+@media (max-width:899px){
+ body[data-pagina="juega.html"]{padding-bottom:0}
+ body[data-pagina="juega.html"] .menu-bajo{display:none}
+ body[data-pagina="juega.html"] .cabpag{padding:14px 0 16px}
+ body[data-pagina="juega.html"] .cabpag .antetitulo{display:none}
+ body[data-pagina="juega.html"] .cabpag h1{font-size:1.9rem}
+ body[data-pagina="juega.html"] .cabpag p{font-size:.98rem;margin-top:6px;line-height:1.5}
+ body[data-pagina="juega.html"] .juego canvas{height:min(58vh,420px)}
+}
