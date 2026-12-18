@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa de acogida · Els Mishus</title>
+<meta name="description" content="Hazte casa de acogida de Els Mishus: un hogar temporal para un gato rescatado mientras encuentra familia.">
+<meta name="theme-color" content="#FBF7F2">
+<link rel="icon" href="img/icono.png">
+<meta property="og:title" content="Casa de acogida · Els Mishus">
+<meta property="og:image" content="img/portada.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="comun.css">
+</head>
+<body data-pagina="casa-de-acogida.html">
+<main>
+<section class="cabpag"><div class="wrap"><span class="antetitulo" data-r><svg viewBox="0 0 24 24" class="hh"></svg>Casa de acogida</span><h1 data-r>¿Quieres ser casa de acogida?</h1><p data-r>Tú pones el sofá, ellos ponen los ronroneos. Un trato justo, ¿no?</p></div></section>
+<section style="padding-top:20px"><div class="wrap dos">
+ <div class="foto-org" data-r id="foto"><img src="img/mision.jpg" alt="Gato rescatado" loading="lazy"></div>
+ <div class="texto">
+  <h2 data-r>¿Qué es una casa de acogida?</h2>
+  <p data-r>Es un hogar temporal para un gato rescatado mientras espera a su familia definitiva. Algo así como un hotel de cinco estrellas… pero con más pelos en el sofá.</p>
+  <p data-r>En lugar de esperar en el refugio, en tu casa encuentran un rincón seguro, tranquilo y lleno de cariño donde recuperarse, coger confianza y aprender que los humanos molan.</p>
+  <p data-r>No es para siempre: tú les das cobijo un tiempo y nosotras nos encargamos de buscarles la familia ideal. ¿Lo malo? Que igual te enamoras. ¿Lo bueno? Que eso también tiene solución.</p>
+  <div class="ctas" data-r><a class="btn" id="bAcoger" target="_blank" rel="noopener">Quiero ser casa de acogida</a><a class="btn borde" href="#contacto">Tengo dudas</a></div>
+ </div>
+</div></section>
+</main>
+<script src="comun.js"></script>
+<script src="ayudas.js"></script>
+<script>
+{
+const E=EM,$=s=>document.querySelector(s);
+document.querySelectorAll("svg.hh").forEach(s=>s.innerHTML=E.HUELLA);
+E.marco();
+$("#bAcoger").href=E.wa("¡Hola! Me gustaría ser casa de acogida de Els Mishus.");
+E.carga(()=>{const f=E.conFoto()[6];if(f)$("#foto").innerHTML=`<img src="${E.esc(f.foto)}" alt="Gato rescatado" loading="lazy">`});
+}
+</script>
+</body>
+</html>

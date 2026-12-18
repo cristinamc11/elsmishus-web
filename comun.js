@@ -1,0 +1,258 @@
+/* Els Mishus · funciones comunes: datos, fichas, efectos, cabecera y contacto */
+window.EM=(()=>{
+"use strict";
+const C={
+ email:"elsmishus@gmail.com",
+ whatsapp:"34608915305", telefono:"608 915 305",
+ instagram:"https://www.instagram.com/elsmishus",
+ facebook:"https://www.facebook.com/elsmishus",
+ iban:"ES59 0182 8618 9502 0243 5380", banco:"BBVA",
+ teaming:"https://www.teaming.net/elsmishus", amazon:"https://www.amazon.es/hz/wishlist/ls/2US8B59QJGNF5",
+ wallapop:"", /* enlace a tu perfil de Wallapop: ponlo aquí */
+ colonias:null /* número de colonias activas: ponlo aquí (p. ej. 12) para que salga el contador */
+};
+/* Historias con antes y después. Pon dos fotos en img/historias/ y añade una entrada.
+   Las que llevan ejemplo:true solo sirven para ver cómo queda: quítalas cuando haya fotos reales. */
+const HISTORIAS=[
+ {nombre:"Así quedará",antes:"img/portada.jpg",despues:"img/portada.jpg",ejemplo:true,
+  texto:"Aquí irá la foto del día del rescate y la de su nueva vida en el sofá. Desliza para ver la diferencia."}
+];
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const foto=f=>/^fotos\/[a-f0-9]+\.(jpg|png|webp|gif)$/.test(f||"")?f:"";
+const wa=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
+const mail=(s,b="")=>`mailto:${C.email}?subject=${encodeURIComponent(s)}${b?"&body="+encodeURIComponent(b):""}`;
+const guarda={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},
+ sget:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},sset:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const sexoTxt=g=>g.sexo==="Hembra"?"Hembra":g.sexo==="Macho"?"Macho":"";
+const img=(g,alt)=>foto(g.foto)?`<img src="${esc(g.foto)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:`<span class="inicial">${esc((g.nombre||"?").charAt(0).toUpperCase())}</span>`;
+let D={enAdopcion:[],adoptados:[],totalAdoptados:0,totalRescatados:0};
+
+/* ---------- iconos SVG ligeros, trazo redondeado como el logo ---------- */
+const HUELLA='<path d="M12 21c-3.4 0-6-1.9-6-4.3 0-2.2 2.6-5.2 6-5.2s6 3 6 5.2c0 2.4-2.6 4.3-6 4.3z"/><ellipse cx="5.2" cy="10.4" rx="2" ry="2.6"/><ellipse cx="9.3" cy="5.8" rx="2" ry="2.7"/><ellipse cx="14.7" cy="5.8" rx="2" ry="2.7"/><ellipse cx="18.8" cy="10.4" rx="2" ry="2.6"/>';
+const I={
+ inicio:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+ nosotros:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ gato:'<path d="M5 10V3l4.5 3.5h5L19 3v7c0 6-3.2 10-7 10s-7-4-7-10z"/><path d="M9.5 12.5h.01M14.5 12.5h.01"/><path d="M11 15.5h2"/>',
+ casa:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 17.5s-3-1.8-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.2-3 4-3 4z"/>',
+ ayuda:'<path d="M3 15c3-1 5 .5 7 2h5a1.6 1.6 0 0 0 0-3.2h-3.5"/><path d="M3 20c6 2.5 11 2 18-4.5a1.6 1.6 0 0 0-2.3-2.2l-5 3.6"/><path d="M16 9.5s-3.5-2-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.3-3.5 4.3-3.5 4.3z"/>',
+ blog:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12h7M8.5 15.5h7"/>',
+ tienda:'<path d="M4 8h16l-1.2 11.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 16.5s-2.5-1.5-2.5-3.2a1.3 1.3 0 0 1 2.5-.6 1.3 1.3 0 0 1 2.5.6c0 1.7-2.5 3.2-2.5 3.2z"/>',
+ flechas:'<path d="m9 7-5 5 5 5M15 7l5 5-5 5"/>'
+};
+const svg=(k,cls="")=>`<svg viewBox="0 0 24 24" aria-hidden="true"${cls?` class="${cls}"`:""}>${I[k]}</svg>`;
+
+/* ---------- tarjetas y filtros ---------- */
+const ACENTOS=[[/\btimid([oa]s?)\b/gi,"tímid$1"],[/\bsimpatic/gi,"simpátic"],[/\bcariños/gi,"cariños"]];
+const pulir=t=>{t=(t||"").trim();ACENTOS.forEach(([a,b])=>t=t.replace(a,b));return t.charAt(0).toUpperCase()+t.slice(1)};
+const INVITA=["Pregúntanos por mí: tengo mucho que contar.","Aún me estoy dejando conocer… ¿me escribes?","Mi historia cabe en un ronroneo. ¡Pregunta por mí!","Busco sofá, mimos y alguien como tú."];
+const frase=g=>g.caracter?pulir(g.caracter):INVITA[[...g.nombre].reduce((a,c)=>a+c.charCodeAt(0),0)%INVITA.length];
+function meses(e){e=(e||"").toLowerCase();let m=e.match(/(\d+)\s*mes/);if(m)return +m[1];m=e.match(/(\d+)\s*año/);if(m)return 12*m[1];if(/menos de 1 mes/.test(e))return 0;return null}
+const GRUPOS=[
+ {t:"Adopción",o:[["juntos","Van juntos",g=>g.juntos.length>0],["solo","Adopción individual",g=>!g.juntos.length]]}
+];
+function tarjeta(g,i,n){
+ const sub=[sexoTxt(g),g.edad].filter(Boolean).join(" · ");
+ const sello=g.estado==="Reservado"?'<span class="sello res">Reservado</span>':g.juntos.length?`<span class="sello">Va con ${esc(g.juntos.join(", "))}</span>`:"";
+ return `<button class="gato" data-i="${i}" data-r style="--i:${n%4}" aria-label="Conocer a ${esc(g.nombre)}"><div class="marco">${img(g,"Foto de "+g.nombre)}${sello}<span class="frase">${esc(frase(g))}</span></div><div class="pie"><b>${esc(g.nombre)}</b>${sub?`<span>${esc(sub)}</span>`:""}</div></button>`;
+}
+let estadoFiltro={};
+function rejilla(el,max){
+ const activos=GRUPOS.flatMap(G=>G.o.filter(([k])=>estadoFiltro[G.t]===k));
+ const L=D.enAdopcion.map((g,i)=>[g,i]).filter(([g])=>activos.every(([,,f])=>f(g)));
+ const V=max?L.slice(0,max):L;
+ el.innerHTML=V.map(([g,i],n)=>tarjeta(g,i,n)).join("")||(D.enAdopcion.length?'<div class="vacio"><h3>Ningún michi con esta combinación</h3><p>Prueba a quitar algún filtro.</p></div>':'<div class="vacio"><h3>¡Ahora mismo todos tienen familia!</h3><p>Milagro gatuno. Síguenos en Instagram para conocer a los próximos.</p></div>');
+ const r=el.parentElement.querySelector(".resultado");if(r)r.textContent=activos.length?`${L.length} de ${D.enAdopcion.length} gatos`:`${D.enAdopcion.length} gatos esperando familia`;
+ revela(el);
+}
+function filtros(caja,el,max){
+ const G=GRUPOS.map(G=>({...G,o:G.o.filter(([,,f])=>D.enAdopcion.some(f))})).filter(G=>G.o.length);
+ caja.innerHTML=`<div class="grupo"><button class="chip" data-todos aria-pressed="true">Todos</button>`+
+  G.map(g=>`<div class="opciones" role="group" aria-label="${g.t}">${g.o.map(([k,t])=>`<button class="chip" data-g="${g.t}" data-k="${k}" aria-pressed="false">${t}</button>`).join("")}</div>`).join("")+`<span class="resultado" aria-live="polite"></span></div>`;
+ caja.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;
+  if(b.hasAttribute("data-todos"))estadoFiltro={};else estadoFiltro[b.dataset.g]=estadoFiltro[b.dataset.g]===b.dataset.k?undefined:b.dataset.k;
+  caja.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",estadoFiltro[x.dataset.g]===x.dataset.k));
+  caja.querySelector("[data-todos]").setAttribute("aria-pressed",!Object.values(estadoFiltro).some(Boolean));
+  rejilla(el,max)};
+ rejilla(el,max);
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".gato[data-i]");if(b)abre(D.enAdopcion[+b.dataset.i])});
+
+function abre(g){
+ const filas=[["Sexo",sexoTxt(g)],["Edad",g.edad],["Color",g.color],["Carácter",g.caracter&&pulir(g.caracter)],["Convive con gatos",g.compatibleGatos],["Test FeLV/FIV",g.felv],["Esterilizado",g.esterilizado],["Se adopta con",g.juntos.join(", ")]].filter(([,v])=>v);
+ let dlg=$("#dlg");if(!dlg){dlg=document.createElement("dialog");dlg.id="dlg";document.body.append(dlg);dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()})}
+ dlg.setAttribute("aria-label","Ficha de "+g.nombre);
+ dlg.innerHTML=`<button class="cerrar" aria-label="Cerrar">×</button><div class="ficha"><div class="img">${img(g,"Foto de "+g.nombre)}</div><div class="txt">
+  ${g.estado==="Reservado"?'<span class="sello res" style="position:static;align-self:flex-start">Reservado</span>':""}<h2>${esc(g.nombre)}</h2>
+  <dl>${filas.map(([t,v])=>`<dt>${t}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  ${g.juntos.length?`<p class="nota">${esc(g.nombre)} es inseparable de ${esc(g.juntos.join(", "))}: se van juntitos a casa, como un pack 2x1 de amor.</p>`:""}
+  <div class="envios" style="margin-top:auto"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(`¡Hola! Me interesa adoptar a ${g.nombre}.`))}">Quiero adoptar a ${esc(g.nombre)}</a><a class="btn borde" href="${esc(mail("Adopción de "+g.nombre))}">Escribir un correo</a></div>
+ </div></div>`;
+ dlg.querySelector(".cerrar").onclick=()=>dlg.close();
+ dlg.showModal();
+}
+
+/* ---------- aparición al hacer scroll y contadores ---------- */
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+ if(t.dataset.cuenta!==undefined)cuenta(t);else t.classList.add("in")}),{threshold:.14,rootMargin:"0px 0px -6% 0px"}):null;
+function revela(raiz=document){
+ raiz.querySelectorAll("[data-r]:not(.in),.subraya:not(.in),[data-cuenta]:not([data-hecho])").forEach(el=>{
+  if(el.hasAttribute("data-r")&&!el.style.getPropertyValue("--i")){const her=[...el.parentElement.children].filter(x=>x.hasAttribute("data-r"));el.style.setProperty("--i",Math.min(her.indexOf(el),6))}
+  if(io)io.observe(el);else{el.classList.add("in");if(el.dataset.cuenta!==undefined)cuenta(el)}});
+}
+function cuenta(el){
+ el.dataset.hecho=1;const n=+el.dataset.cuenta||0;
+ if(reduce){el.textContent=n;return}
+ const t=performance.now(),f=x=>{const p=Math.min(1,(x-t)/1400);el.textContent=Math.round(n*(1-(1-p)**4));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+function cifras(el){
+ const L=[[D.totalAdoptados||D.adoptados.length,"adopciones"],[D.totalRescatados,"gatos rescatados"],C.colonias?[C.colonias,"colonias activas"]:[D.enAdopcion.length,"esperan familia"]];
+ el.innerHTML=L.map(([n,t])=>`<div><b data-cuenta="${+n||0}">0</b><span>${t}</span></div>`).join("");revela(el);
+}
+function felices(el,max=99){el.innerHTML=D.adoptados.filter(g=>foto(g.foto)).slice(0,max).map(g=>{const[y,m]=(g.fecha||"").split("-");return `<div class="feliz"><img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" decoding="async"><b>${esc(g.nombre)}</b>${y&&m?`<span>${MESES[+m-1]} ${y}</span>`:""}</div>`}).join("")}
+const conFoto=()=>[...D.enAdopcion,...D.adoptados].filter(g=>foto(g.foto));
+
+/* ---------- comparador antes / después (ratón, táctil y teclado) ---------- */
+function comparador(caja,txt,pest){
+ const pinta=k=>{const h=HISTORIAS[k];
+  caja.innerHTML=`${h.ejemplo?'<span class="ejemplo">Ejemplo</span>':""}<img src="${esc(h.antes)}" alt="${esc(h.nombre)}, antes"${h.ejemplo?' style="filter:grayscale(1) contrast(.85) brightness(.9)"':""}><img class="despues" src="${esc(h.despues)}" alt="${esc(h.nombre)}, después">
+   <span class="linea"></span><span class="tirador">${svg("flechas")}</span><span class="etq izq">Antes</span><span class="etq der">Después</span>
+   <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después de ${esc(h.nombre)}" aria-valuetext="50 % después">`;
+  txt.textContent=h.texto;const r=caja.querySelector("input");
+  const pon=v=>{v=Math.max(0,Math.min(100,v));caja.style.setProperty("--p",v+"%");r.value=v;r.setAttribute("aria-valuetext",Math.round(100-v)+" % después")};
+  r.oninput=()=>pon(+r.value);
+  let arrastra=false;const x=e=>{const b=caja.getBoundingClientRect();return (e.clientX-b.left)/b.width*100};
+  r.style.pointerEvents="none";
+  caja.onpointerdown=e=>{arrastra=true;caja.setPointerCapture(e.pointerId);pon(x(e));r.focus({preventScroll:true})};
+  caja.onpointermove=e=>{if(arrastra)pon(x(e))};
+  caja.onpointerup=caja.onpointercancel=()=>arrastra=false;
+  pon(50);
+ };
+ if(pest&&HISTORIAS.length>1){pest.innerHTML=HISTORIAS.map((h,k)=>`<button class="chip" aria-pressed="${!k}" data-h="${k}">${esc(h.nombre)}</button>`).join("");
+  pest.onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;pest.querySelectorAll("[data-h]").forEach(x=>x.setAttribute("aria-pressed",x===b));pinta(+b.dataset.h)}}
+ pinta(0);
+}
+
+/* ---------- rastro de huellas (solo escritorio, desactivable) ---------- */
+function huellas(){
+ const apto=matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)").matches&&!reduce;
+ const b=document.createElement("button");b.className="interruptor";b.setAttribute("role","switch");
+ let on=guarda.get("huellas")!=="no";
+ const etq=()=>{b.setAttribute("aria-checked",on);b.innerHTML=`<i aria-hidden="true"></i>Rastro de huellas`};etq();
+ b.onclick=()=>{on=!on;guarda.set("huellas",on?"si":"no");etq()};
+ document.body.append(b);if(!apto)return;
+ const pool=Array.from({length:14},()=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","huella");s.setAttribute("aria-hidden","true");s.innerHTML=HUELLA;document.body.append(s);return s});
+ let k=0,lx=null,ly=null,lado=1,pend=null;
+ addEventListener("pointermove",e=>{if(!on||e.pointerType!=="mouse")return;pend=e;},{passive:true});
+ const paso=()=>{if(pend){const e=pend;pend=null;
+   if(lx===null){lx=e.clientX;ly=e.clientY}
+   const dx=e.clientX-lx,dy=e.clientY-ly,d=Math.hypot(dx,dy);
+   if(d>70){const a=Math.atan2(dy,dx),ox=-Math.sin(a)*9*lado,oy=Math.cos(a)*9*lado;lado*=-1;
+    const s=pool[k++%pool.length];s.classList.remove("pisa");
+    s.style.transform=`translate3d(${e.clientX+ox+14}px,${e.clientY+oy+14}px,0) rotate(${a*180/Math.PI+90}deg)`;
+    void s.getBoundingClientRect();s.classList.add("pisa");lx=e.clientX;ly=e.clientY}}
+  requestAnimationFrame(paso)};
+ requestAnimationFrame(paso);
+}
+
+/* ---------- indicador líquido del menú ---------- */
+function liquido(nav,clave){
+ const ul=nav.querySelector("ul"),g=document.createElement("span");g.className="gota";ul.prepend(g);
+ const links=[...ul.querySelectorAll("a")],act=links.find(a=>a.getAttribute("aria-current")==="page");
+ const lleva=(a,anim=true)=>{if(!a){g.classList.remove("lista");return}
+  if(!anim){g.style.transition="none"}
+  g.style.setProperty("--x",a.offsetLeft+"px");g.style.setProperty("--w",a.offsetWidth+"px");
+  if(!reduce&&anim){g.classList.remove("estira");void g.offsetWidth;g.classList.add("estira")}
+  g.classList.add("lista");if(!anim){void g.offsetWidth;g.style.transition=""}};
+ /* viene de otra página: la gota sale de donde estaba y fluye hasta la actual */
+ const antes=links[+guarda.sget(clave)];
+ if(antes&&antes!==act&&!reduce){lleva(antes,false);requestAnimationFrame(()=>requestAnimationFrame(()=>lleva(act)))}else lleva(act,false);
+ links.forEach((a,i)=>a.addEventListener("click",()=>guarda.sset(clave,links.indexOf(act))));
+ if(nav.classList.contains("menu-alto")){
+  links.forEach(a=>a.addEventListener("mouseenter",()=>{nav.classList.add("hover");links.forEach(x=>x.classList.toggle("sobre",x===a));lleva(a)}));
+  ul.addEventListener("mouseleave",()=>{nav.classList.remove("hover");links.forEach(x=>x.classList.remove("sobre"));lleva(act)});
+ }
+ addEventListener("resize",()=>lleva(act,false));
+ document.fonts&&document.fonts.ready.then(()=>lleva(act,false));
+}
+
+/* ---------- gatito que salta de opción en opción en el menú superior ---------- */
+function gatito(nav){
+ const ul=nav.querySelector("ul"),links=[...ul.querySelectorAll("a")],act=links.find(a=>a.getAttribute("aria-current")==="page")||links[0];
+ const g=document.createElement("span");g.className="gatito";g.setAttribute("aria-hidden","true");g.title="Otto";
+ g.innerHTML='<svg viewBox="0 0 34 28"><path class="cola" d="M8.5 25.5c-5.5.5-8-4.5-4.5-8.5"/><path d="M9 27c-2.6 0-3.6-2.4-2.6-5.6C7.6 17 11 13.6 15.5 13.6H19c3.3 0 5.6 2.3 5.6 5.6V27z"/><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z"/><circle class="ojo" cx="20.6" cy="12.4" r=".95"/><circle class="ojo" cx="25.8" cy="12.4" r=".95"/></svg>';
+ ul.append(g);
+ let x=0,dir=1,anim=null;
+ const sitio=a=>a.offsetLeft+a.offsetWidth/2-17;
+ const pon=(nx,d)=>{x=nx;dir=d;g.style.transform=`translate3d(${x}px,0,0) scaleX(${dir})`};
+ const salta=a=>{const nx=sitio(a);if(Math.abs(nx-x)<2)return;
+  const d=nx>x?1:-1;
+  if(reduce){pon(nx,d);return}
+  let from=x;if(anim){const m=new DOMMatrixReadOnly(getComputedStyle(g).transform);from=m.m41;anim.cancel()}
+  const dist=Math.abs(nx-from),alto=Math.min(26,10+dist*.12),dur=Math.min(560,300+dist*.9);
+  anim=g.animate([
+   {transform:`translate3d(${from}px,0,0) scaleX(${d}) scaleY(.86)`},
+   {transform:`translate3d(${from+(nx-from)*.15}px,${-alto*.45}px,0) scaleX(${d}) scaleY(1.06)`,offset:.18},
+   {transform:`translate3d(${(from+nx)/2}px,${-alto}px,0) scaleX(${d}) rotate(${-8*d}deg)`,offset:.5},
+   {transform:`translate3d(${nx}px,0,0) scaleX(${d}) scaleY(.84)`,offset:.86},
+   {transform:`translate3d(${nx}px,0,0) scaleX(${d}) scaleY(1)`}],{duration:dur,easing:"cubic-bezier(.3,.6,.4,1)"});
+  pon(nx,d);anim.onfinish=()=>anim=null;
+ };
+ links.forEach(a=>a.addEventListener("mouseenter",()=>salta(a)));
+ ul.addEventListener("mouseleave",()=>salta(act));
+ const coloca=()=>{pon(sitio(act),dir);g.classList.add("listo")};
+ coloca();addEventListener("resize",coloca);document.fonts&&document.fonts.ready.then(coloca);
+}
+
+/* ---------- contacto ---------- */
+const RED=[["Instagram",C.instagram,"radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)",'<rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="#fff"/>'],
+ ["Facebook",C.facebook,"#1877F2",'<path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.5V8H8v3.5h2V22h4V11.5h3l.5-3.5z"/>'],
+ ["WhatsApp",wa("¡Hola Els Mishus!"),"#25D366",'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/>']];
+const redes=()=>RED.map(([n,u,c,p])=>`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></a>`).join("");
+const formulario=()=>`<form class="contacto" novalidate>
+ <label>Nombre<input name="n" autocomplete="name"></label><label>Email<input name="e" type="email" autocomplete="email"></label>
+ <label>Teléfono<input name="t" type="tel" autocomplete="tel"></label><label>Cuéntanos<textarea name="m"></textarea></label>
+ <div class="envios"><button class="btn" type="submit" data-via="wa">Enviar por WhatsApp</button><button class="btn borde" type="submit" data-via="mail">Enviar por correo</button></div><p class="nota" role="status"></p></form>`;
+document.addEventListener("submit",e=>{const f=e.target;if(!f.classList.contains("contacto"))return;e.preventDefault();
+ const v=k=>f.elements[k].value.trim(),via=e.submitter?.dataset.via||"wa",n=f.querySelector(".nota");
+ if(!v("n")||!v("m")){n.textContent="Escribe tu nombre y tu mensaje.";return}
+ const texto=`Hola, soy ${v("n")}.\n${v("m")}\n\n${[v("e"),v("t")].filter(Boolean).join(" · ")}`;
+ if(via==="wa")window.open(wa(texto),"_blank","noopener");else location.href=mail("Mensaje desde la web",texto);
+ n.textContent="Se ha abierto "+(via==="wa"?"WhatsApp":"tu correo")+" con el mensaje listo: solo falta enviarlo.";
+});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copia-iban]");if(!b)return;try{await navigator.clipboard.writeText(C.iban.replace(/\s/g,""));b.textContent="¡IBAN copiado!"}catch(x){b.textContent=C.iban}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-comparte]");if(!b)return;const url=location.href.split("#")[0].replace(/[^/]*$/,"");
+ if(navigator.share){try{await navigator.share({title:"Els Mishus",text:"Gatos rescatados buscando familia",url})}catch(x){}}else{try{await navigator.clipboard.writeText(url);b.textContent="¡Enlace copiado!"}catch(x){}}});
+
+/* ---------- cabecera, barra móvil, contacto y pie ---------- */
+const MENU=[["index.html","Inicio","Inicio","inicio"],["acerca-de.html","Acerca de","Nosotros","nosotros"],["en-adopcion.html","En adopción","Adopta","gato"],["casa-de-acogida.html","Casa de acogida","Acoge","casa"],["colabora.html","Colabora","Ayuda","ayuda"],["tienda.html","Tienda solidaria","Tienda","tienda"],["blog.html","Blog","Blog","blog"]];
+/* inclinación suave hacia el ratón en las tarjetas de «Así trabajamos» */
+function inclina(){if(reduce||!matchMedia("(hover:hover)").matches)return;
+ $$("[data-tilt] .paso,[data-tilt] .ayuda").forEach(c=>{if(c.dataset.inc)return;c.dataset.inc=1;c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.setProperty("--ry",(x*10).toFixed(2)+"deg");c.style.setProperty("--rx",(-y*10).toFixed(2)+"deg")});
+  c.addEventListener("pointerleave",()=>{c.style.removeProperty("--rx");c.style.removeProperty("--ry")})});}
+function marco(){
+ const aqui=document.body.dataset.pagina||"index.html",cur=u=>u===aqui?' aria-current="page"':"";
+ document.body.insertAdjacentHTML("afterbegin",`<a href="#principal" class="btn salta">Saltar al contenido</a>
+ <header class="cabecera"><div class="wrap"><a class="logo" href="index.html"><img src="img/logo-oscuro.png" alt="Els Mishus, inicio" width="120" height="44"></a>
+ <nav class="menu-alto" aria-label="Principal"><ul>${MENU.map(([u,t])=>`<li><a href="${u}"${cur(u)}>${t}</a></li>`).join("")}</ul></nav>
+ <a class="btn borde cta-alto" href="#contacto" style="min-height:42px;padding:8px 18px">Contáctanos</a></div></header>`);
+ document.querySelector("main")?.setAttribute("id","principal");
+ document.body.insertAdjacentHTML("beforeend",`<section id="contacto" class="contactar"><div class="wrap"><div data-r>${formulario()}</div>
+ <div data-r><span class="antetitulo"><svg viewBox="0 0 24 24">${HUELLA}</svg>Hablemos</span><h2>Contáctanos</h2><p style="margin-top:14px;font-size:1.1rem"><a href="${esc(mail("Información gatuna"))}">${esc(C.email)}</a><br><a href="${esc(wa("¡Hola Els Mishus!"))}" target="_blank" rel="noopener">${esc(C.telefono)}</a></p>
+ <p class="nota" style="margin-top:12px">Somos pocas manos y muchos gatos: si tardamos en contestar es que alguien estaba exigiendo su lata. ¡Respondemos seguro!</p><div class="redes">${redes()}</div></div></div></section>
+ <footer><img src="img/logo-claro.png" alt="Els Mishus" width="126" height="46"><div>© Els Mishus · Rescate y adopción de gatos</div><div><a href="juega.html">🐾 Juega con Otto</a></div><div id="actualizado"></div></footer>
+ <nav class="menu-bajo" aria-label="Principal (móvil)"><ul>${MENU.map(([u,,c,i])=>`<li><a href="${u}"${cur(u)}>${svg(i)}${c}</a></li>`).join("")}</ul></nav>`);
+ liquido($(".menu-alto"),"gotaAlta");gatito($(".menu-alto"));liquido($(".menu-bajo"),"gotaBaja");
+ huellas();revela();inclina();
+}
+function carga(listo){
+ fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D={enAdopcion:[],adoptados:[],...d};
+  const a=$("#actualizado");if(a&&D.actualizado){const x=new Date(D.actualizado);if(!isNaN(x))a.textContent="Gatos actualizados el "+x.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}
+  listo(D);revela();
+  if(/^#[\w-]+$/.test(location.hash)){const h=document.querySelector(location.hash);if(h)requestAnimationFrame(()=>h.scrollIntoView())}}).catch(()=>{$$("[data-rejilla]").forEach(el=>el.innerHTML='<div class="vacio">No se han podido cargar los gatos. Vuelve a intentarlo en un momento.</div>');revela()});
+}
+return {inclina,marco,C,HISTORIAS,esc,foto,wa,mail,img,svg,HUELLA,rejilla,filtros,abre,cifras,felices,conFoto,comparador,redes,carga,revela,get D(){return D}};
+})();

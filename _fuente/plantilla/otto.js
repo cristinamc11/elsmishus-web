@@ -1,0 +1,119 @@
+/* «Salta con Otto»: minijuego de la web de Els Mishus.
+   Toca la pantalla (o pulsa espacio / flecha arriba) para saltar; se puede saltar dos veces en el aire.
+   Esquiva pepinos y aspiradoras y recoge latas. Todo en un canvas, sin librerías. */
+EM.otto=(caja)=>{
+"use strict";
+const E=EM,esc=E.esc;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+caja.innerHTML=`<div class="juego">
+ <canvas aria-label="Juego: Otto corre y salta. Toca o pulsa espacio para saltar." role="img"></canvas>
+ <div class="marcador" aria-live="polite"><span>🥫 <b id="oLatas">0</b></span><span><b id="oPuntos">0</b> pts</span><span class="mejor">Récord <b id="oMejor">0</b></span></div>
+ <div class="capa" id="oCapa"></div>
+</div>`;
+const cv=caja.querySelector("canvas"),cx=cv.getContext("2d"),capa=caja.querySelector("#oCapa");
+const $p=caja.querySelector("#oPuntos"),$l=caja.querySelector("#oLatas"),$m=caja.querySelector("#oMejor");
+const leeMejor=()=>{try{return +localStorage.getItem("ottoRecord")||0}catch(e){return 0}};
+const guardaMejor=v=>{try{localStorage.setItem("ottoRecord",v)}catch(e){}};
+let mejor=leeMejor();$m.textContent=mejor;
+
+/* Otto dibujado con las mismas formas que el gatito del menú */
+const P={cuerpo:new Path2D("M9 27c-2.6 0-3.6-2.4-2.6-5.6C7.6 17 11 13.6 15.5 13.6H19c3.3 0 5.6 2.3 5.6 5.6V27z"),
+ cabeza:new Path2D("M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z")};
+const TINTA="#474747",ARENA="#D4C2B1",ARENA2="#E9DDD0",CREMA="#FBF7F2",TIERRA="#7A5C43";
+
+let W=0,H=0,suelo=0,dpr=1;
+function medida(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);suelo=H-46}
+medida();addEventListener("resize",()=>{medida();if(estado!=="jugando")pinta(0)});
+
+const ESC=1.7,OW=34*ESC,OH=28*ESC,OX=()=>Math.max(40,W*.12);
+let estado="inicio",y=0,vy=0,saltos=0,vel=0,dist=0,latas=0,t=0,obs=[],items=[],nubes=[],sig=0,sigLata=0,polvo=[],ultimo=0,frase="";
+const FRASES=["¡Un pepino! El enemigo natural de Otto.","Otto y las aspiradoras no se hablan.","Otto dice que ha sido culpa del suelo.","Nueve vidas… pero esta partida solo tenía una.","Otto pide la revancha (y una lata)."];
+
+function reinicia(){y=0;vy=0;saltos=0;vel=W<600?250:300;dist=0;latas=0;t=0;obs=[];items=[];polvo=[];sig=1.1;sigLata=.8;
+ nubes=Array.from({length:4},(_,i)=>({x:i*W/3+Math.random()*80,y:20+Math.random()*(H*.3),s:.6+Math.random()*.6}))}
+reinicia();
+
+function salta(){
+ if(estado==="inicio"||estado==="fin"){empieza();return}
+ if(saltos<2){vy=saltos?-640:-760;saltos++;for(let i=0;i<6;i++)polvo.push({x:OX()+OW*.3,y:suelo,vx:-60-Math.random()*80,vy:-Math.random()*90,v:.5})}
+}
+function empieza(){reinicia();estado="jugando";capa.hidden=true;ultimo=performance.now();requestAnimationFrame(bucle)}
+function acaba(){
+ estado="fin";const pts=puntos();frase=FRASES[Math.floor(Math.random()*FRASES.length)];
+ const nuevo=pts>mejor;if(nuevo){mejor=pts;guardaMejor(pts);$m.textContent=pts}
+ capa.hidden=false;
+ capa.innerHTML=`<div class="tarjeta-fin"><h3>${nuevo?"¡Nuevo récord!":"¡Uy!"}</h3><p>${esc(frase)}</p>
+  <p class="total"><b>${pts}</b> puntos · ${latas} ${latas===1?"lata":"latas"}</p>
+  <div class="envios"><button class="btn" data-otra>Otra vez</button><a class="btn claro" href="en-adopcion.html">Conoce a los gatos de verdad</a><button class="btn borde" data-reto>Reta a un amigo</button></div></div>`;
+ capa.querySelector("[data-otra]").onclick=e=>{e.stopPropagation();empieza()};
+ capa.querySelector("[data-reto]").onclick=async e=>{e.stopPropagation();const url=location.href.split("#")[0];const txt=`He hecho ${pts} puntos saltando con Otto 🐾 ¿Me superas? Y de paso conoce a los gatos de Els Mishus que buscan casa.`;
+  if(navigator.share){try{await navigator.share({title:"Salta con Otto",text:txt,url})}catch(x){}}else{try{await navigator.clipboard.writeText(txt+" "+url);e.target.textContent="¡Copiado!"}catch(x){}}};
+}
+const puntos=()=>Math.floor(dist/12)+latas*5;
+
+function bucle(ahora){
+ if(estado!=="jugando")return;
+ const dt=Math.min(.033,(ahora-ultimo)/1000);ultimo=ahora;
+ if(!document.hidden)paso(dt);
+ pinta(dt);
+ requestAnimationFrame(bucle);
+}
+function paso(dt){
+ t+=dt;vel=Math.min(W<600?560:680,vel+9*dt);dist+=vel*dt;
+ vy+=2300*dt;y+=vy*dt;if(y>0){y=0;vy=0;saltos=0}
+ sig-=dt;if(sig<=0){const asp=Math.random()<.35&&t>6;obs.push(asp?{x:W+20,w:38,h:40,tipo:"asp"}:{x:W+20,w:44,h:17,tipo:"pep"});sig=Math.max(.75,1.6-t*.02)+Math.random()*.9}
+ sigLata-=dt;if(sigLata<=0){items.push({x:W+20,y:suelo-40-Math.random()*110,cogida:0});sigLata=1+Math.random()*1.6}
+ obs.forEach(o=>o.x-=vel*dt);items.forEach(i=>i.x-=vel*dt);obs=obs.filter(o=>o.x>-60);items=items.filter(i=>i.x>-40&&i.cogida<1);
+ nubes.forEach(n=>{n.x-=vel*.08*n.s*dt;if(n.x<-120)n.x=W+40});
+ polvo.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.v-=dt});polvo=polvo.filter(p=>p.v>0);
+ const ox=OX(),oy=suelo-OH+y,hx=ox+OW*.22,hw=OW*.62,hy=oy+OH*.25,hh=OH*.72;
+ for(const o of obs){const top=suelo-o.h;if(hx<o.x+o.w-6&&hx+hw>o.x+6&&hy+hh>top+4){acaba();return}}
+ for(const i of items){if(!i.cogida&&hx<i.x+16&&hx+hw>i.x-16&&hy<i.y+16&&hy+hh>i.y-16){i.cogida=.01;latas++}}
+ items.forEach(i=>{if(i.cogida)i.cogida+=dt*4});
+ $p.textContent=puntos();$l.textContent=latas;
+}
+
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
+function pinta(){
+ cx.clearRect(0,0,W,H);
+ /* cielo y colinas */
+ cx.fillStyle=CREMA;cx.fillRect(0,0,W,H);
+ cx.fillStyle="#fff";nubes.forEach(n=>{cx.globalAlpha=.9;cx.beginPath();cx.ellipse(n.x,n.y,34*n.s,12*n.s,0,0,7);cx.ellipse(n.x+22*n.s,n.y-6*n.s,22*n.s,12*n.s,0,0,7);cx.fill();cx.globalAlpha=1});
+ const off=(dist*.15)%400;cx.fillStyle=ARENA2;cx.beginPath();cx.moveTo(0,suelo);
+ for(let x=-off;x<W+400;x+=200){cx.quadraticCurveTo(x+100,suelo-70,x+200,suelo)}cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();
+ cx.fillStyle=ARENA;cx.fillRect(0,suelo,W,H-suelo);
+ cx.fillStyle="rgba(122,92,67,.25)";const o2=dist%40;for(let x=-o2;x<W;x+=40)cx.fillRect(x,suelo+14,16,3);
+ /* latas */
+ items.forEach(i=>{const s=1+i.cogida*.6;cx.save();cx.globalAlpha=Math.max(0,1-i.cogida);cx.translate(i.x,i.y-i.cogida*30);cx.scale(s,s);
+  cx.fillStyle=TIERRA;rr(-11,-9,22,18,5);cx.fill();cx.fillStyle=ARENA2;rr(-11,-3,22,6,2);cx.fill();
+  cx.fillStyle="#fff";cx.beginPath();cx.ellipse(0,-9,11,3,0,0,7);cx.fill();cx.restore()});
+ /* obstáculos */
+ obs.forEach(o=>{const top=suelo-o.h;
+  if(o.tipo==="pep"){cx.fillStyle="#6E8B4E";rr(o.x,top,o.w,o.h,9);cx.fill();cx.fillStyle="#86A563";for(let k=0;k<4;k++){cx.beginPath();cx.arc(o.x+8+k*9,top+5,1.6,0,7);cx.fill()}}
+  else{cx.fillStyle="#8a8a8a";rr(o.x,top+8,o.w,o.h-14,8);cx.fill();cx.fillStyle=TINTA;rr(o.x+4,top,o.w-8,12,6);cx.fill();
+   cx.beginPath();cx.arc(o.x+9,suelo-4,5,0,7);cx.arc(o.x+o.w-9,suelo-4,5,0,7);cx.fill();
+   cx.strokeStyle=TINTA;cx.lineWidth=3;cx.lineCap="round";cx.beginPath();cx.moveTo(o.x+o.w-6,top+6);cx.lineTo(o.x+o.w+6,top-18);cx.stroke()}});
+ /* polvo */
+ cx.fillStyle="rgba(122,92,67,.35)";polvo.forEach(p=>{cx.beginPath();cx.arc(p.x,p.y,3*p.v*2,0,7);cx.fill()});
+ /* Otto */
+ const ox=OX(),oy=suelo-OH+y,corre=estado==="jugando"&&y===0&&!reduce;
+ const bote=corre?Math.abs(Math.sin(t*14))*3:0,inc=y<0?Math.max(-.25,Math.min(.25,vy/2600)):0;
+ cx.fillStyle="rgba(71,60,50,.18)";cx.beginPath();cx.ellipse(ox+OW*.5,suelo+2,OW*.38*(1+y/300),4,0,0,7);cx.fill();
+ cx.save();cx.translate(ox+OW/2,oy+OH-bote);cx.rotate(inc);cx.translate(-OW/2,-OH);cx.scale(ESC,ESC);
+ cx.fillStyle=TINTA;cx.fill(P.cuerpo);cx.fill(P.cabeza);
+ cx.strokeStyle=TINTA;cx.lineWidth=2.4;cx.lineCap="round";cx.beginPath();const cola=Math.sin(t*10)*2.5;cx.moveTo(8.5,25.5);cx.quadraticCurveTo(0,26+cola,3.5,17+cola);cx.stroke();
+ if(corre){cx.lineWidth=2.2;const f=Math.sin(t*28)*2.4;cx.beginPath();cx.moveTo(11,26.5);cx.lineTo(11+f,28.5);cx.moveTo(21,26.5);cx.lineTo(21-f,28.5);cx.stroke()}
+ cx.fillStyle=CREMA;cx.beginPath();cx.arc(20.6,12.4,1,0,7);cx.arc(25.8,12.4,1,0,7);cx.fill();
+ cx.restore();
+}
+
+/* controles: toque, clic y teclado */
+cv.addEventListener("pointerdown",e=>{e.preventDefault();salta()});
+capa.addEventListener("pointerdown",e=>{if(e.target===capa||e.target.closest("[data-empieza]")||(estado==="inicio"&&!e.target.closest("a,button"))){e.preventDefault();salta()}});
+addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="ArrowUp")&&caja.getBoundingClientRect().top<innerHeight&&caja.getBoundingClientRect().bottom>0&&!e.target.closest("input,textarea,button,a")){e.preventDefault();salta()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&estado==="jugando")ultimo=performance.now()});
+
+capa.innerHTML=`<div class="tarjeta-fin"><h3>¡Hola, soy Otto!</h3><p>Ayúdame a correr sin chocar con pepinos ni aspiradoras (¡me dan pánico!) y recoge todas las latas que puedas.</p>
+ <p class="nota">Toca la pantalla o pulsa espacio para saltar. ¡Puedes saltar dos veces en el aire!</p><button class="btn" data-empieza>¡A jugar!</button></div>`;
+pinta(0);
+};

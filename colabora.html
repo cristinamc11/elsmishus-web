@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Colabora · Els Mishus</title>
+<meta name="description" content="Ayuda a Els Mishus: donaciones, socios en Teaming, voluntariado, difusión y casas de acogida.">
+<meta name="theme-color" content="#FBF7F2">
+<link rel="icon" href="img/icono.png">
+<meta property="og:title" content="Colabora · Els Mishus">
+<meta property="og:image" content="img/portada.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="comun.css">
+</head>
+<body data-pagina="colabora.html">
+<main>
+<section class="cabpag"><div class="wrap"><span class="antetitulo" data-r><svg viewBox="0 0 24 24" class="hh"></svg>Colabora</span><h1 data-r>¿Nos echas una pata?</h1><p data-r>Los gatos comen cada día (y lo recuerdan a grito pelado). Con tu ayuda podemos seguir cuidando del refugio y de las colonias.</p></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="ayudas" id="ayudas"></div>
+</div></section>
+</main>
+<script src="comun.js"></script>
+<script src="ayudas.js"></script>
+<script>
+{
+const E=EM,$=s=>document.querySelector(s);
+document.querySelectorAll("svg.hh").forEach(s=>s.innerHTML=E.HUELLA);
+E.marco();
+$("#ayudas").classList.add("cinco");E.ayudas($("#ayudas"),true);E.carga(()=>{});
+}
+</script>
+</body>
+</html>

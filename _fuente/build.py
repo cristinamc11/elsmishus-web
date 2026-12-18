@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Genera la web pública de Els Mishus a partir del registro (colección «gatos»
+del artefacto Gestión Els Mishus, exportada con db_list as_file).
+
+Uso: python3 -I build.py <export_gatos.txt> <plantilla_dir> <salida_dir>
+
+Solo publica datos pensados para el público: nunca adoptantes, acogidas,
+ubicación, microchip ni notas internas.
+"""
+import base64, hashlib, json, re, shutil, sys, datetime, pathlib
+
+MAX_ADOPTADOS = 1000
+CLAVES = ["Dónde está", "Compatible con gatos", "Test FeLV/FIV", "Adopción conjunta", "Carácter"]
+
+
+def lee(path):
+    for linea in open(path, encoding="utf-8"):
+        i = linea.find("{")
+        if i < 0:
+            continue
+        try:
+            o = json.loads(linea[i:])
+        except Exception:
+            continue
+        d = o.get("data") if isinstance(o.get("data"), dict) else None
+        if d:
+            d.setdefault("id", o.get("id"))
+            yield d
+
+
+def notas(t):
+    """Separa «Clave: valor. Clave: valor» en un diccionario."""
+    t = t or ""
+    pat = "(" + "|".join(re.escape(k) for k in CLAVES) + r")\s*:"
+    partes = re.split(pat, t)
+    out = {}
+    for k, v in zip(partes[1::2], partes[2::2]):
+        out[k] = v.strip().rstrip(".").strip()
+    return out
+
+
+def edad(d, hoy):
+    n = d.get("nacimiento") or ""
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", n):
+        a = datetime.date.fromisoformat(n)
+        m = (hoy.year - a.year) * 12 + hoy.month - a.month - (hoy.day < a.day)
+        if m >= 0:
+            if m < 1:
+                return "Menos de 1 mes"
+            if m < 24:
+                return f"{m} {'mes' if m == 1 else 'meses'}"
+            return f"{m // 12} años"
+    return (d.get("edad") or "").strip()
+
+
+def guarda_foto(d, out):
+    f = d.get("foto") or ""
+    m = re.match(r"data:image/(png|jpe?g|webp|gif);base64,(.+)$", f, re.S)
+    if not m:
+        return ""
+    ext = {"jpeg": "jpg"}.get(m.group(1), m.group(1))
+    datos = base64.b64decode(m.group(2))
+    nombre = hashlib.sha1(datos).hexdigest()[:16] + "." + ext
+    (out / "fotos").mkdir(parents=True, exist_ok=True)
+    (out / "fotos" / nombre).write_bytes(datos)
+    return "fotos/" + nombre
+
+
+def si_no(v):
+    v = (v or "").strip().lower()
+    return "Sí" if v.startswith("s") else "No" if v.startswith("n") else ""
+
+
+def main(src, plantilla, out):
+    out = pathlib.Path(out)
+    if out.exists():
+        shutil.rmtree(out)
+    shutil.copytree(plantilla, out)
+    hoy = datetime.date.today()
+    gatos = list(lee(src))
+    por_id = {g["id"]: g for g in gatos}
+    en_adopcion, adoptados = [], []
+
+    for g in gatos:
+        est = g.get("estado")
+        if est in ("En adopción", "Reservado"):
+            n = notas(g.get("notas"))
+            felv = g.get("felv") or ""
+            juntos = [x["nombre"] for x in gatos if g.get("grupo") and x is not g and x.get("grupo") == g["grupo"]]
+            conj = n.get("Adopción conjunta", "")
+            if not juntos and conj.lower().startswith("si"):
+                resto = re.sub(r"^s[ií]\s*(con)?\s*", "", conj, flags=re.I)
+                juntos = [x.strip() for x in re.split(r"[,.&]|\by\b", resto, flags=re.I) if x.strip()]
+            en_adopcion.append({
+                "id": hashlib.sha1(str(g["id"]).encode()).hexdigest()[:10],
+                "nombre": g.get("nombre", "").strip(),
+                "estado": est,
+                "sexo": g.get("sexo") if g.get("sexo") in ("Macho", "Hembra") else "",
+                "edad": edad(g, hoy),
+                "color": (g.get("descripcion") or "").strip(),
+                "felv": "Negativo" if felv == "Negativo" else felv if felv.startswith("Positivo") else "",
+                "esterilizado": {"Sí": "Sí", "No": "No"}.get(g.get("ester"), ""),
+                "compatibleGatos": si_no(n.get("Compatible con gatos")),
+                "caracter": n.get("Carácter", ""),
+                "juntos": juntos,
+                "foto": guarda_foto(g, out),
+            })
+        elif est == "Adoptado" and g.get("foto"):
+            f = (g.get("adopcion") or {}).get("fecha") or ""
+            adoptados.append((f, g))
+
+    adoptados.sort(key=lambda x: x[0], reverse=True)
+    lista_adop = []
+    for f, g in adoptados[:MAX_ADOPTADOS]:
+        nombre = (g.get("nombreDefinitivo") or g.get("nombre") or "").strip()
+        if not nombre or nombre.lower().startswith("sin nombre"):
+            continue
+        lista_adop.append({"nombre": nombre, "fecha": f[:7], "foto": guarda_foto(g, out)})
+
+    en_adopcion.sort(key=lambda c: (c["estado"] != "En adopción", c["nombre"].lower()))
+    datos = {
+        "actualizado": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
+        "enAdopcion": en_adopcion,
+        "adoptados": lista_adop,
+        "totalAdoptados": sum(1 for g in gatos if g.get("estado") == "Adoptado" or g.get("fueAdoptado")),
+        "totalRescatados": len(gatos),
+    }
+    (out / "data.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(en_adopcion)} en adopción, {len(lista_adop)} adoptados recientes, total adoptados {datos['totalAdoptados']}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])

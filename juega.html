@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Salta con Otto · Els Mishus</title>
+<meta name="description" content="Juega con Otto, el gatito saltarín de Els Mishus: esquiva pepinos, recoge latas y bate tu récord.">
+<meta name="theme-color" content="#FBF7F2">
+<link rel="icon" href="img/icono.png">
+<meta property="og:title" content="Salta con Otto · Els Mishus">
+<meta property="og:image" content="img/portada.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="comun.css">
+</head>
+<body data-pagina="juega.html">
+<main>
+<section class="cabpag"><div class="wrap"><span class="antetitulo" data-r><svg viewBox="0 0 24 24" class="hh"></svg>Minijuego</span><h1 data-r>Salta con <span class="subraya"><span>Otto</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C40 5 90 4 196 10"/></svg></span></h1><p data-r>Otto es nuestro gatito saltarín. Le dan pánico los pepinos y las aspiradoras, pero haría cualquier cosa por una lata. ¿Le ayudas?</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div id="ottoJuego" data-r></div>
+ <div class="otto-teaser" data-r style="margin-top:40px"><div></div><div><h2 style="font-size:clamp(1.5rem,5vw,2.2rem)">Otto es de mentira, ellos no</h2><p>Hay gatos de verdad esperando una familia. Si te ha gustado Otto, imagina tener uno en el sofá.</p></div><a class="btn" href="en-adopcion.html">Ver gatos en adopción</a></div>
+</div></section>
+</main>
+<script src="comun.js"></script>
+<script src="ayudas.js"></script>
+<script src="otto.js"></script><script>
+{
+const E=EM,$=s=>document.querySelector(s);
+document.querySelectorAll("svg.hh").forEach(s=>s.innerHTML=E.HUELLA);
+E.marco();
+E.otto($("#ottoJuego"));E.carga(()=>{});
+}
+</script>
+</body>
+</html>

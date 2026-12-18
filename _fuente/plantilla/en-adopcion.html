@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>En adopción · Els Mishus</title>
+<meta name="description" content="Gatos rescatados en adopción. Filtra por carácter, edad o compatibilidad y conoce su ficha.">
+<meta name="theme-color" content="#FBF7F2">
+<link rel="icon" href="img/icono.png">
+<meta property="og:title" content="En adopción · Els Mishus">
+<meta property="og:image" content="img/portada.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="comun.css">
+</head>
+<body data-pagina="en-adopcion.html">
+<main>
+<section class="cabpag"><div class="wrap"><span class="antetitulo" data-r><svg viewBox="0 0 24 24" class="hh"></svg>En adopción</span><h1 data-r>Te están esperando</h1><p data-r>Aquí no hay gatos perfectos, hay gatos perfectos para alguien. Bigotes, ronroneos y alguna travesura incluidos. Si alguno te mira fijamente, ya sabes lo que toca.</p></div></section>
+<section style="padding-top:10px"><div class="wrap">
+ <div class="filtros" id="filtros" data-r></div>
+ <div class="rejilla" id="rejilla" data-rejilla></div>
+</div></section>
+<svg class="ola" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30C180 6 360 2 540 16s360 30 540 22 270-30 360-32v40H0z"/></svg>
+<section class="fondo"><div class="wrap">
+ <span class="antetitulo" data-r><svg viewBox="0 0 24 24" class="hh"></svg>Cómo adoptar</span>
+ <h2 data-r>Cuatro pasos y un sofá compartido</h2>
+ <p class="intro" data-r>Adoptar es para toda su vida (y la suya puede ser muy larga). Tranquilidad: no te soltamos de la pata en ningún momento. <a href="blog-pensando-en-adoptar.html">Lee todo lo que debes saber</a>.</p>
+ <div class="lista-pasos" style="margin-top:34px">
+  <div class="paso" data-r><span class="num">1</span><h3>Escríbenos</h3><p>Dinos quién te ha robado el corazón, o cuéntanos cómo es tu casa y te buscamos al compañero ideal.</p></div>
+  <div class="paso" data-r><span class="num">2</span><h3>Nos conocemos</h3><p>Un ratito de charla por teléfono, sin compromiso. Nada de exámenes, prometido: solo queremos hacer buen match.</p></div>
+  <div class="paso" data-r><span class="num">3</span><h3>Lo hacemos oficial</h3><p>Firmamos el contrato y se va a casa desparasitado, con microchip, test FeLV/FIV, vacunas y esterilizado.</p></div>
+  <div class="paso" data-r><span class="num">4</span><h3>Seguimos cerca</h3><p>Nos encanta recibir fotos del nuevo rey de la casa. Y si surge cualquier duda, aquí estamos.</p></div>
+ </div>
+</div></section>
+<svg class="ola abajo" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30C180 6 360 2 540 16s360 30 540 22 270-30 360-32v40H0z"/></svg>
+<section id="adoptados"><div class="wrap">
+ <span class="antetitulo" data-r><svg viewBox="0 0 24 24" class="hh"></svg>Finales felices</span>
+ <h2 data-r>Ya están en casa</h2>
+ <p class="intro" data-r>Estos son los que ya han encontrado familia y ahora duermen 16 horas al día en el mejor sitio de la casa. ¡Gracias a quienes adoptáis!</p>
+ <div class="banda-cifras" data-r style="margin-top:34px"><div class="cifras" id="cifras"></div></div>
+ <div class="felices todos" id="felices"></div>
+</div></section>
+</main>
+<script src="comun.js"></script>
+<script src="ayudas.js"></script>
+<script>
+{
+const E=EM,$=s=>document.querySelector(s);
+document.querySelectorAll("svg.hh").forEach(s=>s.innerHTML=E.HUELLA);
+E.marco();
+E.carga(()=>{E.filtros($("#filtros"),$("#rejilla"));E.cifras($("#cifras"));E.felices($("#felices"))});
+}
+</script>
+</body>
+</html>

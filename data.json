@@ -1,0 +1,693 @@
+{
+ "actualizado": "2026-12-18T23:31+00:00",
+ "enAdopcion": [
+  {
+   "id": "2763bce39c",
+   "nombre": "Bastet",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "",
+   "color": "Negro",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "Muy timida",
+   "juntos": [
+    "Helios",
+    "Bruna",
+    "Zeus"
+   ],
+   "foto": "fotos/01fd7d0fa4a828b4.jpg"
+  },
+  {
+   "id": "7520a8b114",
+   "nombre": "Bianca",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "",
+   "color": "Blanco & Negro",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "Muy timida",
+   "juntos": [
+    "Lucca",
+    "Nala"
+   ],
+   "foto": "fotos/1310d87155e7ec6f.jpg"
+  },
+  {
+   "id": "e5da65a265",
+   "nombre": "Blue",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "2 años",
+   "color": "Siames/Atrigrado",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [
+    "Vida"
+   ],
+   "foto": "fotos/84e4dc6d07a76e37.jpg"
+  },
+  {
+   "id": "aa689ccadd",
+   "nombre": "Bruna",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "",
+   "color": "Atrigrado",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "Muy timida",
+   "juntos": [
+    "Helios",
+    "Bastet",
+    "Zeus"
+   ],
+   "foto": "fotos/f6a4cb5fdb7275a1.jpg"
+  },
+  {
+   "id": "614f5caf6c",
+   "nombre": "Helios",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "Rubio",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "Muy timido",
+   "juntos": [
+    "Bruna",
+    "Bastet"
+   ],
+   "foto": "fotos/3674c7ddd5e1423e.jpg"
+  },
+  {
+   "id": "216eb5a93a",
+   "nombre": "Jerry",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "Siames/Atrigrado",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "Timido al principio",
+   "juntos": [
+    "Tom"
+   ],
+   "foto": "fotos/4ef66a04b617f94b.jpg"
+  },
+  {
+   "id": "abd6d4f1a8",
+   "nombre": "Juanito",
+   "estado": "En adopción",
+   "sexo": "",
+   "edad": "",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [],
+   "foto": ""
+  },
+  {
+   "id": "89c3b97533",
+   "nombre": "Leo",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "Atrigrado",
+   "felv": "Positivo FeLV",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [],
+   "foto": "fotos/91fb914195654796.jpg"
+  },
+  {
+   "id": "d674808c59",
+   "nombre": "Lucca",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "Blanco & Negro",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [
+    "Nala",
+    "Bianca"
+   ],
+   "foto": "fotos/76b476c56a9166da.jpg"
+  },
+  {
+   "id": "38c75a56ab",
+   "nombre": "Mimi",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "",
+   "color": "Atrigrado",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "foto": "fotos/31fac7d1e3e42529.jpg"
+  },
+  {
+   "id": "116bde4366",
+   "nombre": "Nala",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "",
+   "color": "Blanco & Atigrado",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [
+    "Bianca",
+    "Lucca"
+   ],
+   "foto": "fotos/191f9d8239c656ab.jpg"
+  },
+  {
+   "id": "6663dd09e6",
+   "nombre": "Pili",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "",
+   "color": "Carey",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [],
+   "foto": "fotos/243b7bddd6673bf6.jpg"
+  },
+  {
+   "id": "5de0a3e776",
+   "nombre": "Tom",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "Blanco & Atigrado",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [],
+   "foto": "fotos/0f35d6006d29f298.jpg"
+  },
+  {
+   "id": "8f8a42cc88",
+   "nombre": "Tom",
+   "estado": "En adopción",
+   "sexo": "",
+   "edad": "",
+   "color": "Negro",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "Muy sociables, simpaticos y juguetones (uno falderito el otro no)",
+   "juntos": [
+    "Jerry"
+   ],
+   "foto": "fotos/560d9943cad34ff4.jpg"
+  },
+  {
+   "id": "250dd17b00",
+   "nombre": "Tristan",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "Blanco & Rubio",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "foto": "fotos/452124761a062fd1.jpg"
+  },
+  {
+   "id": "3c8b673f9d",
+   "nombre": "Vida",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "",
+   "color": "Blanco & Gris",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [
+    "Blue"
+   ],
+   "foto": "fotos/41959e1d7bdd3a27.jpg"
+  },
+  {
+   "id": "afbf4954a7",
+   "nombre": "Willy",
+   "estado": "En adopción",
+   "sexo": "",
+   "edad": "",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [],
+   "foto": ""
+  },
+  {
+   "id": "34012d1c30",
+   "nombre": "Zeus",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "Atrigrado",
+   "felv": "Negativo",
+   "esterilizado": "",
+   "compatibleGatos": "Sí",
+   "caracter": "",
+   "juntos": [
+    "Bruna",
+    "Bastet",
+    "Helios"
+   ],
+   "foto": "fotos/3e4c3f0ccdd8e845.jpg"
+  }
+ ],
+ "adoptados": [
+  {
+   "nombre": "Donovan",
+   "fecha": "2026-11",
+   "foto": "fotos/1594816eb45a2570.jpg"
+  },
+  {
+   "nombre": "Baltasar",
+   "fecha": "2026-01",
+   "foto": "fotos/9ef423eb55bf9e71.jpg"
+  },
+  {
+   "nombre": "Marujito",
+   "fecha": "2025-07",
+   "foto": "fotos/2f5b281d59662e97.jpg"
+  },
+  {
+   "nombre": "Lluna",
+   "fecha": "2025-07",
+   "foto": "fotos/a0096f5af37ebe4d.jpg"
+  },
+  {
+   "nombre": "Sol",
+   "fecha": "2025-07",
+   "foto": "fotos/242c717ec0fcefba.jpg"
+  },
+  {
+   "nombre": "Greta",
+   "fecha": "2025-07",
+   "foto": "fotos/9e89fc9d03f85c33.jpg"
+  },
+  {
+   "nombre": "Mican",
+   "fecha": "2025-07",
+   "foto": "fotos/85ed280c9b9d884c.jpg"
+  },
+  {
+   "nombre": "Banane",
+   "fecha": "2025-04",
+   "foto": "fotos/66fb833bc05df546.jpg"
+  },
+  {
+   "nombre": "Mochi",
+   "fecha": "2025-04",
+   "foto": "fotos/8bc80516b16470d7.jpg"
+  },
+  {
+   "nombre": "Grisito",
+   "fecha": "2025-03",
+   "foto": "fotos/9df83c1fad6256e2.jpg"
+  },
+  {
+   "nombre": "Luna",
+   "fecha": "2025-03",
+   "foto": "fotos/901051fbbf7171dc.jpg"
+  },
+  {
+   "nombre": "Miel",
+   "fecha": "2025-03",
+   "foto": "fotos/f82f71fcd43edc3a.jpg"
+  },
+  {
+   "nombre": "Onyx",
+   "fecha": "2025-03",
+   "foto": "fotos/f5f0c525e4b59e9e.jpg"
+  },
+  {
+   "nombre": "Freyja",
+   "fecha": "2025-02",
+   "foto": "fotos/57dc62a7b0a17e3f.jpg"
+  },
+  {
+   "nombre": "Leia",
+   "fecha": "2025-02",
+   "foto": "fotos/f3dc473a8326ff12.jpg"
+  },
+  {
+   "nombre": "Dau",
+   "fecha": "2025-02",
+   "foto": "fotos/0f905bb1b0ca87be.jpg"
+  },
+  {
+   "nombre": "Turró",
+   "fecha": "2025-02",
+   "foto": "fotos/81ce6b8b1c855d7c.jpg"
+  },
+  {
+   "nombre": "Mel",
+   "fecha": "2025-02",
+   "foto": "fotos/0295f716be1eb2e9.jpg"
+  },
+  {
+   "nombre": "Cuba",
+   "fecha": "2025-01",
+   "foto": "fotos/c6f6d7320df278b0.jpg"
+  },
+  {
+   "nombre": "Maya",
+   "fecha": "2024-12",
+   "foto": "fotos/b602722245e36ea2.jpg"
+  },
+  {
+   "nombre": "Isis",
+   "fecha": "2024-12",
+   "foto": "fotos/1d6d5109bf50372e.jpg"
+  },
+  {
+   "nombre": "Sara",
+   "fecha": "2024-12",
+   "foto": "fotos/d7d4a6e354d95ab9.jpg"
+  },
+  {
+   "nombre": "Luna",
+   "fecha": "2024-11",
+   "foto": "fotos/72d8a84dae2192ff.jpg"
+  },
+  {
+   "nombre": "Alvin",
+   "fecha": "2024-11",
+   "foto": "fotos/bed97ffadbad854b.jpg"
+  },
+  {
+   "nombre": "Emily",
+   "fecha": "2024-11",
+   "foto": "fotos/d4ad0fd654a2c395.jpg"
+  },
+  {
+   "nombre": "Rin",
+   "fecha": "2024-11",
+   "foto": "fotos/c950812d3ad8b4ab.jpg"
+  },
+  {
+   "nombre": "Jack",
+   "fecha": "2024-10",
+   "foto": "fotos/c4ce5d6be4ee23bd.jpg"
+  },
+  {
+   "nombre": "Xarel·lo",
+   "fecha": "2024-09",
+   "foto": "fotos/71e5e4b5bdd6f9c2.jpg"
+  },
+  {
+   "nombre": "Mia",
+   "fecha": "2024-08",
+   "foto": "fotos/1604a08800a8a3f3.jpg"
+  },
+  {
+   "nombre": "Banoffee",
+   "fecha": "2024-04",
+   "foto": "fotos/4a0c21a469ccfa64.jpg"
+  },
+  {
+   "nombre": "Amelia",
+   "fecha": "2024-01",
+   "foto": "fotos/f28dd273382d7d93.jpg"
+  },
+  {
+   "nombre": "Turró",
+   "fecha": "2024-01",
+   "foto": "fotos/e11de17be6ef4a86.jpg"
+  },
+  {
+   "nombre": "Shanty",
+   "fecha": "2023-11",
+   "foto": "fotos/a4ea09068656a5a0.jpg"
+  },
+  {
+   "nombre": "Nit",
+   "fecha": "2023-08",
+   "foto": "fotos/aed45d6cba0ea489.jpg"
+  },
+  {
+   "nombre": "Coto",
+   "fecha": "2023-02",
+   "foto": "fotos/eebc21b4fcd055ba.jpg"
+  },
+  {
+   "nombre": "Haru",
+   "fecha": "2022-10",
+   "foto": "fotos/d7a3b58ae20031dc.jpg"
+  },
+  {
+   "nombre": "Rufo",
+   "fecha": "2022-09",
+   "foto": "fotos/ae67e99e8b1e6d22.jpg"
+  },
+  {
+   "nombre": "Loki",
+   "fecha": "2022-08",
+   "foto": "fotos/ad62217a3c529b1a.jpg"
+  },
+  {
+   "nombre": "Yue",
+   "fecha": "2022-08",
+   "foto": "fotos/ff4e2f580aeb970f.jpg"
+  },
+  {
+   "nombre": "Tanuki",
+   "fecha": "2022-03",
+   "foto": "fotos/7730a2067f7ce3c6.jpg"
+  },
+  {
+   "nombre": "Teo",
+   "fecha": "2022-03",
+   "foto": "fotos/af2fddb56c0990ab.jpg"
+  },
+  {
+   "nombre": "Loki",
+   "fecha": "2021-12",
+   "foto": "fotos/7bf53361b5dc1a9d.jpg"
+  },
+  {
+   "nombre": "Thor",
+   "fecha": "2021-12",
+   "foto": "fotos/9a8940f2958f2bf4.jpg"
+  },
+  {
+   "nombre": "Minnie",
+   "fecha": "2021-06",
+   "foto": "fotos/f409710436acb164.jpg"
+  },
+  {
+   "nombre": "Channel",
+   "fecha": "2021-06",
+   "foto": "fotos/e16a5b0d53ef5499.jpg"
+  },
+  {
+   "nombre": "Amy",
+   "fecha": "",
+   "foto": "fotos/5b2ab39428aeb81b.jpg"
+  },
+  {
+   "nombre": "Boston",
+   "fecha": "",
+   "foto": "fotos/b06092352c8852f6.jpg"
+  },
+  {
+   "nombre": "Meg",
+   "fecha": "",
+   "foto": "fotos/192792175ed523a4.jpg"
+  },
+  {
+   "nombre": "Fura",
+   "fecha": "",
+   "foto": "fotos/a8d98215b3232837.jpg"
+  },
+  {
+   "nombre": "Merlí",
+   "fecha": "",
+   "foto": "fotos/28950817a1b17adf.jpg"
+  },
+  {
+   "nombre": "Natsu",
+   "fecha": "",
+   "foto": "fotos/fe7a2f35a3027c0c.jpg"
+  },
+  {
+   "nombre": "Molly",
+   "fecha": "",
+   "foto": "fotos/2b4a20a23539c10b.jpg"
+  },
+  {
+   "nombre": "Félix",
+   "fecha": "",
+   "foto": "fotos/d30b70d5a037dd57.jpg"
+  },
+  {
+   "nombre": "Pancho",
+   "fecha": "",
+   "foto": "fotos/9cfa38c71913086d.jpg"
+  },
+  {
+   "nombre": "Minerva",
+   "fecha": "",
+   "foto": "fotos/587c8794878a1a3d.jpg"
+  },
+  {
+   "nombre": "Mia",
+   "fecha": "",
+   "foto": "fotos/db3205ac59e635a7.jpg"
+  },
+  {
+   "nombre": "Tina",
+   "fecha": "",
+   "foto": "fotos/c239575bf86959a6.jpg"
+  },
+  {
+   "nombre": "Toñin",
+   "fecha": "",
+   "foto": "fotos/02873663036cdaa0.jpg"
+  },
+  {
+   "nombre": "Trufa",
+   "fecha": "",
+   "foto": "fotos/c7c3c6ecf0f033c3.jpg"
+  },
+  {
+   "nombre": "Murri",
+   "fecha": "",
+   "foto": "fotos/058d9c9def1ab817.jpg"
+  },
+  {
+   "nombre": "Yuri",
+   "fecha": "",
+   "foto": "fotos/94c9036e8096e3ca.jpg"
+  },
+  {
+   "nombre": "Trufa",
+   "fecha": "",
+   "foto": "fotos/e8ce4cb46c8e2bed.jpg"
+  },
+  {
+   "nombre": "Bimba",
+   "fecha": "",
+   "foto": "fotos/f9a77ff494131d3b.jpg"
+  },
+  {
+   "nombre": "Syvil",
+   "fecha": "",
+   "foto": "fotos/d7c4650d04e3dfc9.jpg"
+  },
+  {
+   "nombre": "Elisa",
+   "fecha": "",
+   "foto": "fotos/30bce9412d53a6df.jpg"
+  },
+  {
+   "nombre": "Felipe",
+   "fecha": "",
+   "foto": "fotos/d484ec5703b6c916.jpg"
+  },
+  {
+   "nombre": "Akira",
+   "fecha": "",
+   "foto": "fotos/4c2e143e2570b2e7.jpg"
+  },
+  {
+   "nombre": "Seth",
+   "fecha": "",
+   "foto": "fotos/5889bd65c0c11401.jpg"
+  },
+  {
+   "nombre": "Kenzo",
+   "fecha": "",
+   "foto": "fotos/86407329acf2cb43.jpg"
+  },
+  {
+   "nombre": "George",
+   "fecha": "",
+   "foto": "fotos/9cbbd1eacbb12d0e.jpg"
+  },
+  {
+   "nombre": "Brot",
+   "fecha": "",
+   "foto": "fotos/be35f7ad937cabee.jpg"
+  },
+  {
+   "nombre": "Goliat",
+   "fecha": "",
+   "foto": "fotos/0032714863d69910.jpg"
+  },
+  {
+   "nombre": "Hikaru",
+   "fecha": "",
+   "foto": "fotos/2809ae47b7c5fbde.jpg"
+  },
+  {
+   "nombre": "Jacob",
+   "fecha": "",
+   "foto": "fotos/df22c7c867461197.jpg"
+  },
+  {
+   "nombre": "Kenzo",
+   "fecha": "",
+   "foto": "fotos/e4796a3fb272e1a1.jpg"
+  },
+  {
+   "nombre": "Lia",
+   "fecha": "",
+   "foto": "fotos/23f0b5a8fb0c4dfe.jpg"
+  },
+  {
+   "nombre": "Lolita",
+   "fecha": "",
+   "foto": "fotos/2b8606cafa724abb.jpg"
+  },
+  {
+   "nombre": "Mochi",
+   "fecha": "",
+   "foto": "fotos/1735280217cee822.jpg"
+  },
+  {
+   "nombre": "Lord",
+   "fecha": "",
+   "foto": "fotos/cd297c25b6b29ac7.jpg"
+  },
+  {
+   "nombre": "Lua",
+   "fecha": "",
+   "foto": "fotos/e1744c23e7d993f0.jpg"
+  }
+ ],
+ "totalAdoptados": 114,
+ "totalRescatados": 205
+}
