@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T23:13+00:00",
+ "actualizado": "2026-12-19T23:18+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -392,11 +392,13 @@
   },
   {
    "nombre": "Banane",
-   "foto": "fotos/66fb833bc05df546.jpg"
+   "foto": "fotos/66fb833bc05df546.jpg",
+   "pack": 1
   },
   {
    "nombre": "Mochi",
-   "foto": "fotos/8bc80516b16470d7.jpg"
+   "foto": "fotos/8bc80516b16470d7.jpg",
+   "pack": 1
   },
   {
    "nombre": "Grisito",
@@ -404,11 +406,13 @@
   },
   {
    "nombre": "Luna",
-   "foto": "fotos/901051fbbf7171dc.jpg"
+   "foto": "fotos/901051fbbf7171dc.jpg",
+   "pack": 2
   },
   {
    "nombre": "Miel",
-   "foto": "fotos/f82f71fcd43edc3a.jpg"
+   "foto": "fotos/f82f71fcd43edc3a.jpg",
+   "pack": 2
   },
   {
    "nombre": "Onyx",
@@ -416,39 +420,46 @@
   },
   {
    "nombre": "Freyja",
-   "foto": "fotos/57dc62a7b0a17e3f.jpg"
+   "foto": "fotos/57dc62a7b0a17e3f.jpg",
+   "pack": 3
   },
   {
    "nombre": "Leia",
-   "foto": "fotos/f3dc473a8326ff12.jpg"
+   "foto": "fotos/f3dc473a8326ff12.jpg",
+   "pack": 3
   },
   {
    "nombre": "Dau",
-   "foto": "fotos/0f905bb1b0ca87be.jpg"
+   "foto": "fotos/0f905bb1b0ca87be.jpg",
+   "pack": 4
   },
   {
    "nombre": "Turró",
-   "foto": "fotos/81ce6b8b1c855d7c.jpg"
+   "foto": "fotos/81ce6b8b1c855d7c.jpg",
+   "pack": 4
   },
   {
    "nombre": "Mel",
-   "foto": "fotos/0295f716be1eb2e9.jpg"
+   "foto": "fotos/0295f716be1eb2e9.jpg",
+   "pack": 4
   },
   {
    "nombre": "Cuba",
    "foto": "fotos/c6f6d7320df278b0.jpg"
   },
   {
+   "nombre": "Sara",
+   "foto": "fotos/d7d4a6e354d95ab9.jpg"
+  },
+  {
    "nombre": "Maya",
-   "foto": "fotos/b602722245e36ea2.jpg"
+   "foto": "fotos/b602722245e36ea2.jpg",
+   "pack": 5
   },
   {
    "nombre": "Isis",
-   "foto": "fotos/1d6d5109bf50372e.jpg"
-  },
-  {
-   "nombre": "Sara",
-   "foto": "fotos/d7d4a6e354d95ab9.jpg"
+   "foto": "fotos/1d6d5109bf50372e.jpg",
+   "pack": 5
   },
   {
    "nombre": "Luna",
@@ -456,11 +467,13 @@
   },
   {
    "nombre": "Alvin",
-   "foto": "fotos/bed97ffadbad854b.jpg"
+   "foto": "fotos/bed97ffadbad854b.jpg",
+   "pack": 6
   },
   {
    "nombre": "Emily",
-   "foto": "fotos/d4ad0fd654a2c395.jpg"
+   "foto": "fotos/d4ad0fd654a2c395.jpg",
+   "pack": 6
   },
   {
    "nombre": "Rin",
@@ -512,367 +525,385 @@
   },
   {
    "nombre": "Loki",
-   "foto": "fotos/ad62217a3c529b1a.jpg"
+   "foto": "fotos/ad62217a3c529b1a.jpg",
+   "pack": 7
   },
   {
    "nombre": "Yue",
-   "foto": "fotos/ff4e2f580aeb970f.jpg"
+   "foto": "fotos/ff4e2f580aeb970f.jpg",
+   "pack": 7
   },
   {
    "nombre": "Tanuki",
-   "foto": "fotos/7730a2067f7ce3c6.jpg"
+   "foto": "fotos/7730a2067f7ce3c6.jpg",
+   "pack": 8
   },
   {
    "nombre": "Teo",
-   "foto": "fotos/af2fddb56c0990ab.jpg"
+   "foto": "fotos/af2fddb56c0990ab.jpg",
+   "pack": 8
   },
   {
    "nombre": "Loki",
-   "foto": "fotos/7bf53361b5dc1a9d.jpg"
+   "foto": "fotos/7bf53361b5dc1a9d.jpg",
+   "pack": 9
   },
   {
    "nombre": "Thor",
-   "foto": "fotos/9a8940f2958f2bf4.jpg"
+   "foto": "fotos/9a8940f2958f2bf4.jpg",
+   "pack": 9
   },
   {
    "nombre": "Minnie",
-   "foto": "fotos/f409710436acb164.jpg"
+   "foto": "fotos/f409710436acb164.jpg",
+   "pack": 10
   },
   {
    "nombre": "Channel",
-   "foto": "fotos/e16a5b0d53ef5499.jpg"
+   "foto": "fotos/e16a5b0d53ef5499.jpg",
+   "pack": 10
   },
   {
-   "nombre": "Amy",
-   "foto": "fotos/5b2ab39428aeb81b.jpg"
-  },
-  {
-   "nombre": "Lucky",
-   "foto": "fotos/94d394a8c4668a0b.jpg"
-  },
-  {
-   "nombre": "Boston",
-   "foto": "fotos/b06092352c8852f6.jpg"
-  },
-  {
-   "nombre": "Mapache",
-   "foto": "fotos/bf83f6cfdd9942c2.jpg"
-  },
-  {
-   "nombre": "Margareth",
-   "foto": "fotos/c957f3feee2376c8.jpg"
-  },
-  {
-   "nombre": "Meg",
-   "foto": "fotos/192792175ed523a4.jpg"
-  },
-  {
-   "nombre": "Fura",
-   "foto": "fotos/a8d98215b3232837.jpg"
-  },
-  {
-   "nombre": "Merlí",
-   "foto": "fotos/28950817a1b17adf.jpg"
-  },
-  {
-   "nombre": "Natsu",
-   "foto": "fotos/fe7a2f35a3027c0c.jpg"
-  },
-  {
-   "nombre": "Molly",
-   "foto": "fotos/2b4a20a23539c10b.jpg"
-  },
-  {
-   "nombre": "Mushu",
-   "foto": "fotos/f6557596a6db4ad1.jpg"
-  },
-  {
-   "nombre": "Nala",
-   "foto": "fotos/c2cb9a0702c75564.jpg"
-  },
-  {
-   "nombre": "Newt",
-   "foto": "fotos/748f4120a957bbc8.jpg"
-  },
-  {
-   "nombre": "Nina",
-   "foto": "fotos/818f115b7dbec7cc.jpg"
-  },
-  {
-   "nombre": "Ninet",
-   "foto": "fotos/5eb8bbd61f58b37c.jpg"
-  },
-  {
-   "nombre": "Noir",
-   "foto": "fotos/fb4c546ea978e835.jpg"
-  },
-  {
-   "nombre": "Ártica",
-   "foto": "fotos/28a6f6bdd3f9bb36.jpg"
-  },
-  {
-   "nombre": "Nori",
-   "foto": "fotos/534aa797d0f79d4e.jpg"
-  },
-  {
-   "nombre": "Octavio",
-   "foto": "fotos/c8bec44ecbc2278e.jpg"
-  },
-  {
-   "nombre": "Félix",
-   "foto": "fotos/d30b70d5a037dd57.jpg"
-  },
-  {
-   "nombre": "Pan",
-   "foto": "fotos/be37b7436e357eea.jpg"
-  },
-  {
-   "nombre": "Pendó",
-   "foto": "fotos/279bcacdb58c8a30.jpg"
-  },
-  {
-   "nombre": "Petter",
-   "foto": "fotos/e3f0c904d4c82747.jpg"
-  },
-  {
-   "nombre": "Pigat",
-   "foto": "fotos/3a6b643e2cb8009f.jpg"
-  },
-  {
-   "nombre": "Pancho",
-   "foto": "fotos/9cfa38c71913086d.jpg"
-  },
-  {
-   "nombre": "Rita",
-   "foto": "fotos/30e09660e6560a6e.jpg"
-  },
-  {
-   "nombre": "Rosi",
-   "foto": "fotos/410c3133cf72f3df.jpg"
-  },
-  {
-   "nombre": "Simba",
-   "foto": "fotos/5affb774ac1a8f04.jpg"
-  },
-  {
-   "nombre": "Minerva",
-   "foto": "fotos/587c8794878a1a3d.jpg"
-  },
-  {
-   "nombre": "Simba",
-   "foto": "fotos/b0a959348b8a7720.jpg"
-  },
-  {
-   "nombre": "Sofia",
-   "foto": "fotos/ee6a5905422559ac.jpg"
-  },
-  {
-   "nombre": "Mia",
-   "foto": "fotos/db3205ac59e635a7.jpg"
-  },
-  {
-   "nombre": "Takeshi",
-   "foto": "fotos/b1e6788cf855fab7.jpg"
-  },
-  {
-   "nombre": "Tina",
-   "foto": "fotos/c239575bf86959a6.jpg"
-  },
-  {
-   "nombre": "Tina",
-   "foto": "fotos/34d5b8263ad61984.jpg"
-  },
-  {
-   "nombre": "Ava",
-   "foto": "fotos/8cccade99500fd10.jpg"
-  },
-  {
-   "nombre": "Toñin",
-   "foto": "fotos/02873663036cdaa0.jpg"
-  },
-  {
-   "nombre": "Tuki",
-   "foto": "fotos/a879bf6695abc2fa.jpg"
-  },
-  {
-   "nombre": "Trufa",
-   "foto": "fotos/c7c3c6ecf0f033c3.jpg"
-  },
-  {
-   "nombre": "Murri",
-   "foto": "fotos/058d9c9def1ab817.jpg"
-  },
-  {
-   "nombre": "Wanda",
-   "foto": "fotos/70ae11a137944924.jpg"
-  },
-  {
-   "nombre": "Wonka",
-   "foto": "fotos/b7d5224295f08ebc.jpg"
-  },
-  {
-   "nombre": "Ying",
-   "foto": "fotos/6d00b39694d39e04.jpg"
-  },
-  {
-   "nombre": "Yuri",
-   "foto": "fotos/94c9036e8096e3ca.jpg"
-  },
-  {
-   "nombre": "Trufa",
-   "foto": "fotos/e8ce4cb46c8e2bed.jpg"
-  },
-  {
-   "nombre": "Pinkie",
-   "foto": "fotos/aa553ee9962a454a.jpg"
-  },
-  {
-   "nombre": "Bimba",
-   "foto": "fotos/f9a77ff494131d3b.jpg"
-  },
-  {
-   "nombre": "Bruce",
-   "foto": "fotos/383d243df1f9c202.jpg"
-  },
-  {
-   "nombre": "Copito",
-   "foto": "fotos/d5cbcdcfe31a9f0e.jpg"
-  },
-  {
-   "nombre": "Syvil",
-   "foto": "fotos/d7c4650d04e3dfc9.jpg"
-  },
-  {
-   "nombre": "Dusk",
-   "foto": "fotos/433eef3f18caaf86.jpg"
-  },
-  {
-   "nombre": "Eki",
-   "foto": "fotos/cb6afd8da4bddb12.jpg"
-  },
-  {
-   "nombre": "Nala",
-   "foto": "fotos/7ee4b6783144c7cc.jpg"
-  },
-  {
-   "nombre": "Elisa",
-   "foto": "fotos/30bce9412d53a6df.jpg"
-  },
-  {
-   "nombre": "Emelie",
-   "foto": "fotos/e09524fd16148ec2.jpg"
-  },
-  {
-   "nombre": "Felipe",
-   "foto": "fotos/d484ec5703b6c916.jpg"
-  },
-  {
-   "nombre": "Akira",
-   "foto": "fotos/4c2e143e2570b2e7.jpg"
-  },
-  {
-   "nombre": "Frida",
-   "foto": "fotos/c279c3b772bd1fc2.jpg"
-  },
-  {
-   "nombre": "Seth",
-   "foto": "fotos/5889bd65c0c11401.jpg"
-  },
-  {
-   "nombre": "Kenzo",
-   "foto": "fotos/86407329acf2cb43.jpg"
-  },
-  {
-   "nombre": "George",
-   "foto": "fotos/9cbbd1eacbb12d0e.jpg"
-  },
-  {
-   "nombre": "Gigi",
-   "foto": "fotos/6b885a6fd4b3ac1f.jpg"
-  },
-  {
-   "nombre": "Giulio",
-   "foto": "fotos/2b00e162e964f527.jpg"
-  },
-  {
-   "nombre": "Brot",
-   "foto": "fotos/be35f7ad937cabee.jpg"
-  },
-  {
-   "nombre": "Goliat",
-   "foto": "fotos/0032714863d69910.jpg"
-  },
-  {
-   "nombre": "Guille",
-   "foto": "fotos/3f82795076438bed.jpg"
-  },
-  {
-   "nombre": "Alessandro",
-   "foto": "fotos/80ddaee570c38c6f.jpg"
-  },
-  {
-   "nombre": "Hikaru",
-   "foto": "fotos/2809ae47b7c5fbde.jpg"
-  },
-  {
-   "nombre": "Iris",
-   "foto": "fotos/4d96a71a84805324.jpg"
-  },
-  {
-   "nombre": "Jacob",
-   "foto": "fotos/df22c7c867461197.jpg"
-  },
-  {
-   "nombre": "Jacob",
-   "foto": "fotos/37e8639aaf4ffe21.jpg"
-  },
-  {
-   "nombre": "Kenzo",
-   "foto": "fotos/e4796a3fb272e1a1.jpg"
-  },
-  {
-   "nombre": "Kiara",
-   "foto": "fotos/a807fb6a661e18a1.jpg"
-  },
-  {
-   "nombre": "Kora",
-   "foto": "fotos/ea84f78aa86ce7e1.jpg"
-  },
-  {
-   "nombre": "Leo",
-   "foto": "fotos/b071be35bf756f1e.jpg"
-  },
-  {
-   "nombre": "Lia",
-   "foto": "fotos/23f0b5a8fb0c4dfe.jpg"
-  },
-  {
-   "nombre": "Lilith",
-   "foto": "fotos/6ca15a8ef5f9ca92.jpg"
-  },
-  {
-   "nombre": "Lolita",
-   "foto": "fotos/2b8606cafa724abb.jpg"
+   "nombre": "Zazil",
+   "foto": "fotos/0596ec2f1800bf3a.jpg"
   },
   {
    "nombre": "Llamp",
    "foto": "fotos/c6557760ff977666.jpg"
   },
   {
-   "nombre": "Mochi",
-   "foto": "fotos/1735280217cee822.jpg"
+   "nombre": "Lilith",
+   "foto": "fotos/6ca15a8ef5f9ca92.jpg"
   },
   {
-   "nombre": "Lord",
-   "foto": "fotos/cd297c25b6b29ac7.jpg"
+   "nombre": "Leo",
+   "foto": "fotos/b071be35bf756f1e.jpg"
+  },
+  {
+   "nombre": "Kora",
+   "foto": "fotos/ea84f78aa86ce7e1.jpg"
+  },
+  {
+   "nombre": "Kiara",
+   "foto": "fotos/a807fb6a661e18a1.jpg"
+  },
+  {
+   "nombre": "Jacob",
+   "foto": "fotos/37e8639aaf4ffe21.jpg"
+  },
+  {
+   "nombre": "Iris",
+   "foto": "fotos/4d96a71a84805324.jpg"
+  },
+  {
+   "nombre": "Alessandro",
+   "foto": "fotos/80ddaee570c38c6f.jpg"
+  },
+  {
+   "nombre": "Giulio",
+   "foto": "fotos/2b00e162e964f527.jpg"
+  },
+  {
+   "nombre": "Gigi",
+   "foto": "fotos/6b885a6fd4b3ac1f.jpg"
+  },
+  {
+   "nombre": "Frida",
+   "foto": "fotos/c279c3b772bd1fc2.jpg"
+  },
+  {
+   "nombre": "Emelie",
+   "foto": "fotos/e09524fd16148ec2.jpg"
+  },
+  {
+   "nombre": "Nala",
+   "foto": "fotos/7ee4b6783144c7cc.jpg"
+  },
+  {
+   "nombre": "Eki",
+   "foto": "fotos/cb6afd8da4bddb12.jpg"
+  },
+  {
+   "nombre": "Copito",
+   "foto": "fotos/d5cbcdcfe31a9f0e.jpg"
+  },
+  {
+   "nombre": "Bruce",
+   "foto": "fotos/383d243df1f9c202.jpg"
+  },
+  {
+   "nombre": "Bimba",
+   "foto": "fotos/f9a77ff494131d3b.jpg"
+  },
+  {
+   "nombre": "Pinkie",
+   "foto": "fotos/aa553ee9962a454a.jpg"
+  },
+  {
+   "nombre": "Ying",
+   "foto": "fotos/6d00b39694d39e04.jpg"
+  },
+  {
+   "nombre": "Wonka",
+   "foto": "fotos/b7d5224295f08ebc.jpg"
+  },
+  {
+   "nombre": "Wanda",
+   "foto": "fotos/70ae11a137944924.jpg"
+  },
+  {
+   "nombre": "Tuki",
+   "foto": "fotos/a879bf6695abc2fa.jpg"
+  },
+  {
+   "nombre": "Tina",
+   "foto": "fotos/34d5b8263ad61984.jpg"
+  },
+  {
+   "nombre": "Takeshi",
+   "foto": "fotos/b1e6788cf855fab7.jpg"
+  },
+  {
+   "nombre": "Sofia",
+   "foto": "fotos/ee6a5905422559ac.jpg"
+  },
+  {
+   "nombre": "Simba",
+   "foto": "fotos/b0a959348b8a7720.jpg"
+  },
+  {
+   "nombre": "Simba",
+   "foto": "fotos/5affb774ac1a8f04.jpg"
+  },
+  {
+   "nombre": "Rosi",
+   "foto": "fotos/410c3133cf72f3df.jpg"
+  },
+  {
+   "nombre": "Rita",
+   "foto": "fotos/30e09660e6560a6e.jpg"
+  },
+  {
+   "nombre": "Pigat",
+   "foto": "fotos/3a6b643e2cb8009f.jpg"
+  },
+  {
+   "nombre": "Petter",
+   "foto": "fotos/e3f0c904d4c82747.jpg"
+  },
+  {
+   "nombre": "Pendó",
+   "foto": "fotos/279bcacdb58c8a30.jpg"
+  },
+  {
+   "nombre": "Pan",
+   "foto": "fotos/be37b7436e357eea.jpg"
+  },
+  {
+   "nombre": "Octavio",
+   "foto": "fotos/c8bec44ecbc2278e.jpg"
+  },
+  {
+   "nombre": "Nori",
+   "foto": "fotos/534aa797d0f79d4e.jpg"
+  },
+  {
+   "nombre": "Noir",
+   "foto": "fotos/fb4c546ea978e835.jpg"
+  },
+  {
+   "nombre": "Ninet",
+   "foto": "fotos/5eb8bbd61f58b37c.jpg"
+  },
+  {
+   "nombre": "Nina",
+   "foto": "fotos/818f115b7dbec7cc.jpg"
+  },
+  {
+   "nombre": "Newt",
+   "foto": "fotos/748f4120a957bbc8.jpg"
+  },
+  {
+   "nombre": "Nala",
+   "foto": "fotos/c2cb9a0702c75564.jpg"
+  },
+  {
+   "nombre": "Mushu",
+   "foto": "fotos/f6557596a6db4ad1.jpg"
+  },
+  {
+   "nombre": "Margareth",
+   "foto": "fotos/c957f3feee2376c8.jpg"
+  },
+  {
+   "nombre": "Mapache",
+   "foto": "fotos/bf83f6cfdd9942c2.jpg"
+  },
+  {
+   "nombre": "Lucky",
+   "foto": "fotos/94d394a8c4668a0b.jpg"
+  },
+  {
+   "nombre": "Fura",
+   "foto": "fotos/a8d98215b3232837.jpg",
+   "pack": 11
+  },
+  {
+   "nombre": "Murri",
+   "foto": "fotos/058d9c9def1ab817.jpg",
+   "pack": 11
+  },
+  {
+   "nombre": "Félix",
+   "foto": "fotos/d30b70d5a037dd57.jpg"
+  },
+  {
+   "nombre": "Jacob",
+   "foto": "fotos/df22c7c867461197.jpg"
   },
   {
    "nombre": "Lua",
    "foto": "fotos/e1744c23e7d993f0.jpg"
   },
   {
-   "nombre": "Zazil",
-   "foto": "fotos/0596ec2f1800bf3a.jpg"
+   "nombre": "Kenzo",
+   "foto": "fotos/86407329acf2cb43.jpg"
+  },
+  {
+   "nombre": "Boston",
+   "foto": "fotos/b06092352c8852f6.jpg"
+  },
+  {
+   "nombre": "Trufa",
+   "foto": "fotos/c7c3c6ecf0f033c3.jpg"
+  },
+  {
+   "nombre": "Felipe",
+   "foto": "fotos/d484ec5703b6c916.jpg"
+  },
+  {
+   "nombre": "Lia",
+   "foto": "fotos/23f0b5a8fb0c4dfe.jpg"
+  },
+  {
+   "nombre": "Mia",
+   "foto": "fotos/db3205ac59e635a7.jpg",
+   "pack": 12
+  },
+  {
+   "nombre": "Hikaru",
+   "foto": "fotos/2809ae47b7c5fbde.jpg",
+   "pack": 12
+  },
+  {
+   "nombre": "Pancho",
+   "foto": "fotos/9cfa38c71913086d.jpg",
+   "pack": 13
+  },
+  {
+   "nombre": "Tina",
+   "foto": "fotos/c239575bf86959a6.jpg",
+   "pack": 13
+  },
+  {
+   "nombre": "George",
+   "foto": "fotos/9cbbd1eacbb12d0e.jpg"
+  },
+  {
+   "nombre": "Meg",
+   "foto": "fotos/192792175ed523a4.jpg"
+  },
+  {
+   "nombre": "Elisa",
+   "foto": "fotos/30bce9412d53a6df.jpg"
+  },
+  {
+   "nombre": "Lolita",
+   "foto": "fotos/2b8606cafa724abb.jpg"
+  },
+  {
+   "nombre": "Natsu",
+   "foto": "fotos/fe7a2f35a3027c0c.jpg"
+  },
+  {
+   "nombre": "Seth",
+   "foto": "fotos/5889bd65c0c11401.jpg"
+  },
+  {
+   "nombre": "Molly",
+   "foto": "fotos/2b4a20a23539c10b.jpg"
+  },
+  {
+   "nombre": "Trufa",
+   "foto": "fotos/e8ce4cb46c8e2bed.jpg"
+  },
+  {
+   "nombre": "Yuri",
+   "foto": "fotos/94c9036e8096e3ca.jpg",
+   "pack": 14
+  },
+  {
+   "nombre": "Akira",
+   "foto": "fotos/4c2e143e2570b2e7.jpg",
+   "pack": 14
+  },
+  {
+   "nombre": "Lord",
+   "foto": "fotos/cd297c25b6b29ac7.jpg"
+  },
+  {
+   "nombre": "Merlí",
+   "foto": "fotos/28950817a1b17adf.jpg"
+  },
+  {
+   "nombre": "Kenzo",
+   "foto": "fotos/e4796a3fb272e1a1.jpg"
+  },
+  {
+   "nombre": "Guille",
+   "foto": "fotos/3f82795076438bed.jpg"
+  },
+  {
+   "nombre": "Dusk",
+   "foto": "fotos/433eef3f18caaf86.jpg"
+  },
+  {
+   "nombre": "Minerva",
+   "foto": "fotos/587c8794878a1a3d.jpg",
+   "pack": 15
+  },
+  {
+   "nombre": "Syvil",
+   "foto": "fotos/d7c4650d04e3dfc9.jpg",
+   "pack": 15
+  },
+  {
+   "nombre": "Mochi",
+   "foto": "fotos/1735280217cee822.jpg"
+  },
+  {
+   "nombre": "Amy",
+   "foto": "fotos/5b2ab39428aeb81b.jpg"
+  },
+  {
+   "nombre": "Goliat",
+   "foto": "fotos/0032714863d69910.jpg"
+  },
+  {
+   "nombre": "Brot",
+   "foto": "fotos/be35f7ad937cabee.jpg"
+  },
+  {
+   "nombre": "Toñin",
+   "foto": "fotos/02873663036cdaa0.jpg"
+  },
+  {
+   "nombre": "Ava",
+   "foto": "fotos/8cccade99500fd10.jpg"
+  },
+  {
+   "nombre": "Ártica",
+   "foto": "fotos/28a6f6bdd3f9bb36.jpg"
   }
  ],
  "totalAdoptados": 174,

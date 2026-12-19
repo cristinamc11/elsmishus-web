@@ -132,7 +132,15 @@ function cifras(el){
  const L=[[D.totalAdoptados||D.adoptados.length,"adopciones"],[D.totalRescatados,"gatos rescatados"],C.colonias?[C.colonias,"colonias activas"]:[D.enAdopcion.length,"esperan familia"]];
  el.innerHTML=L.map(([n,t])=>`<div><b data-cuenta="${+n||0}">0</b><span>${t}</span></div>`).join("");revela(el);
 }
-function felices(el,max=99){el.innerHTML=D.adoptados.filter(g=>foto(g.foto)).slice(0,max).map(g=>`<div class="feliz"><img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" decoding="async"><b>${esc(g.nombre)}</b></div>`).join("")}
+const yJunto=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" y "+l[l.length-1];
+/* finales felices: los que se adoptaron juntos salen abrazados en una sola tarjeta */
+function felices(el,max=99){
+ const u=[];
+ D.adoptados.filter(g=>foto(g.foto)).forEach(g=>{const ult=u[u.length-1];if(g.pack&&ult&&ult[0].pack===g.pack)ult.push(g);else u.push([g])});
+ el.innerHTML=u.slice(0,max).map(p=>p.length<2
+  ?`<div class="feliz"><img src="${esc(p[0].foto)}" alt="${esc(p[0].nombre)}" loading="lazy" decoding="async"><b>${esc(p[0].nombre)}</b></div>`
+  :`<div class="feliz pack n${Math.min(p.length,4)}"><div class="abrazo">${p.slice(0,4).map((g,k)=>`<img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" decoding="async" style="--k:${k}">`).join("")}<span class="corazon" aria-hidden="true">${svg("nosotros")}</span></div><b>${esc(yJunto(p.map(g=>g.nombre)))}</b><span class="juntos">Adoptados juntos</span></div>`).join("");
+}
 const conFoto=()=>[...D.enAdopcion,...D.adoptados].filter(g=>foto(g.foto));
 
 /* ---------- comparador antes / después (ratón, táctil y teclado) ---------- */

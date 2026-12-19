@@ -138,13 +138,27 @@ def main(src, plantilla, out, blobs=None):
             f = (g.get("adopcion") or {}).get("fecha") or ""
             adoptados.append((f, g))
 
-    adoptados.sort(key=lambda x: x[0], reverse=True)
-    lista_adop = []
+    # Adopción conjunta: mismo «grupo» en el registro, o misma familia el mismo día.
+    # La clave solo sirve para agrupar aquí: nunca se publica nada del adoptante.
+    def clave(g):
+        if g.get("grupo"):
+            return "g:" + str(g["grupo"])
+        a = g.get("adopcion") or {}
+        quien = re.sub(r"\s+", " ", (a.get("nombre") or "").strip().lower())
+        return "a:" + quien + "|" + (a.get("fecha") or "") if quien else "solo:" + str(g.get("id"))
+    adoptados.sort(key=lambda x: (x[0], clave(x[1])), reverse=True)
+    lista_adop, claves = [], []
     for f, g in adoptados[:MAX_ADOPTADOS]:
         nombre = (g.get("nombreDefinitivo") or g.get("nombre") or "").strip()
         if not nombre or nombre.lower().startswith("sin nombre"):
             continue
         lista_adop.append({"nombre": nombre, "foto": guarda_foto(g, out)})  # sin fecha de adopción (lo pidió Cristina)
+        claves.append(clave(g))
+    cuenta = {k: claves.count(k) for k in set(claves)}
+    packs = {}
+    for item, k in zip(lista_adop, claves):
+        if cuenta[k] > 1:
+            item["pack"] = packs.setdefault(k, len(packs) + 1)
 
     en_adopcion.sort(key=lambda c: (c["estado"] != "En adopción", c["nombre"].lower()))
     datos = {

@@ -498,3 +498,22 @@ a.chapa:hover::after{transform:translateX(4px)}
 .carrusel .puntos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px}
 .carrusel .puntos button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer;transition:width .25s,background .25s}
 .carrusel .puntos button[aria-current]{width:22px;border-radius:999px;background:#fff}
+/* adopciones conjuntas: fotos abrazadas */
+.feliz.pack{flex:0 0 auto;display:flex;flex-direction:column;align-items:center}
+.abrazo{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:4px 10px 12px}
+.abrazo img{width:126px;height:126px;object-fit:cover;border:4px solid var(--crema);border-radius:50% 50% 46% 54%/52% 48% 52% 48%;box-shadow:var(--sombra);margin-left:-34px;transform:rotate(calc((var(--k) - .5) * 10deg));transition:margin .4s var(--muelle),transform .4s var(--muelle);position:relative;z-index:calc(5 - var(--k))}
+.abrazo img:first-child{margin-left:0}
+.pack.n3 .abrazo img{width:112px;height:112px;margin-left:-38px;transform:rotate(calc((var(--k) - 1) * 9deg)) translateY(calc(var(--k) * (2 - var(--k)) * -8px))}
+.pack.n4 .abrazo img{width:98px;height:98px;margin-left:-36px;transform:rotate(calc((var(--k) - 1.5) * 7deg))}
+.pack.n3 .abrazo img:first-child,.pack.n4 .abrazo img:first-child{margin-left:0}
+.feliz.pack:hover .abrazo img:not(:first-child){margin-left:-18px}
+.abrazo .corazon{position:absolute;left:50%;bottom:0;z-index:9;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--blanco);box-shadow:var(--sombra);display:grid;place-items:center;animation:late 1.6s ease-in-out infinite}
+.abrazo .corazon svg{width:19px;height:19px;fill:#e7898f;stroke:#e7898f;stroke-width:1.5}
+@keyframes late{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.18)}40%{transform:scale(1.05)}}
+.feliz .juntos{display:inline-block;margin-top:3px;background:var(--arena-2);color:var(--tierra);font-weight:800;font-size:.74rem;padding:2px 9px;border-radius:999px}
+.felices.todos .feliz.pack{grid-column:span 2}
+.felices.todos .pack .abrazo{width:100%}
+.felices.todos .pack .abrazo img{width:min(52%,150px);height:auto;aspect-ratio:1}
+.felices.todos .pack.n3 .abrazo img{width:min(40%,128px)}
+.felices.todos .pack.n4 .abrazo img{width:min(34%,112px)}
+@media (prefers-reduced-motion:reduce){.abrazo .corazon{animation:none}.abrazo img{transition:none}}
