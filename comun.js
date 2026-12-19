@@ -14,8 +14,8 @@ const C={
 /* Historias con antes y después. Pon dos fotos en img/historias/ y añade una entrada.
    Las que llevan ejemplo:true solo sirven para ver cómo queda: quítalas cuando haya fotos reales. */
 const HISTORIAS=[
- {nombre:"Así quedará",antes:"img/portada.jpg",despues:"img/portada.jpg",ejemplo:true,
-  texto:"Aquí irá la foto del día del rescate y la de su nueva vida en el sofá. Desliza para ver la diferencia."}
+ {nombre:"De la camilla al suelo calentito",antes:"img/rescate-antes.jpg",despues:"img/rescate-despues.jpg",
+  texto:"Caso real: llegó al veterinario siendo un gatito diminuto, con los ojos muy dañados y el pelo hecho un desastre. Hoy está sano, peludo y ronroneando. Desliza para ver el cambio."}
 ];
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
