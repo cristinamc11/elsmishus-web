@@ -126,7 +126,18 @@ def main(src, plantilla, out):
         "totalRescatados": len(gatos),
     }
     (out / "data.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    versiona(out)
     print(f"{len(en_adopcion)} en adopción, {len(lista_adop)} adoptados recientes, total adoptados {datos['totalAdoptados']}")
+
+
+def versiona(out):
+    """Añade ?v=<huella> a los .css/.js de cada página para que el navegador no use copias viejas."""
+    huella = {f.name: hashlib.sha1(f.read_bytes()).hexdigest()[:8] for f in out.glob("*") if f.suffix in (".css", ".js")}
+    for h in out.glob("*.html"):
+        t = h.read_text(encoding="utf-8")
+        for nombre, v in huella.items():
+            t = re.sub(r'((?:src|href)=")' + re.escape(nombre) + r'(?:\?v=[0-9a-f]+)?"', r'\g<1>' + nombre + "?v=" + v + '"', t)
+        h.write_text(t, encoding="utf-8")
 
 
 if __name__ == "__main__":

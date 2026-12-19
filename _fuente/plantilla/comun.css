@@ -429,7 +429,7 @@ a.chapa:hover::after{transform:translateX(4px)}
 /* asoma por abajo */
 .otto-visita.abajo{bottom:0;width:62px;height:80px;margin-left:-31px}
 .otto-visita.abajo .otto-dibujo{width:62px;height:80px;transform:translateY(100%);transition:transform .7s var(--muelle)}
-.otto-visita.abajo.sale .otto-dibujo{transform:translateY(24%);animation:mira 2.4s .9s ease-in-out}
+.otto-visita.abajo.sale .otto-dibujo{transform:translateY(24%);animation:mira 2.4s .9s ease-in-out 2}
 .otto-visita.abajo.vete .otto-dibujo{transform:translateY(100%);transition-duration:.4s;transition-timing-function:ease-in}
 @media (max-width:899px){.otto-visita.abajo{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 58px);z-index:59}}
 /* asoma de lado */
@@ -451,8 +451,8 @@ a.chapa:hover::after{transform:translateX(4px)}
 .otto-visita.cruza{bottom:14px;width:68px;height:56px}
 @media (max-width:899px){.otto-visita.cruza{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px)}}
 .otto-visita.cruza .otto-dibujo{width:68px;height:56px;animation:trote .32s ease-in-out infinite alternate}
-.otto-visita.cruza.der{left:-80px;animation:cruzaD 7s linear forwards}
-.otto-visita.cruza.izq{left:100%;animation:cruzaI 7s linear forwards}
+.otto-visita.cruza.der{left:-80px;animation:cruzaD 11s linear forwards}
+.otto-visita.cruza.izq{left:100%;animation:cruzaI 11s linear forwards}
 .otto-visita.cruza.izq .otto-dibujo svg{transform:scaleX(-1)}
 @keyframes cruzaD{0%{transform:translateX(0)}40%,58%{transform:translateX(calc(50vw + 46px))}100%{transform:translateX(calc(100vw + 170px))}}
 @keyframes cruzaI{0%{transform:translateX(0)}40%,58%{transform:translateX(calc(-50vw - 34px))}100%{transform:translateX(calc(-100vw - 160px))}}
@@ -463,3 +463,11 @@ a.chapa:hover::after{transform:translateX(4px)}
 .otto-visita.cruza.izq.brinca .otto-dibujo svg{animation:none}
 .otto-visita.vete{opacity:0;transition:opacity .5s .2s}
 @media (prefers-reduced-motion:reduce){.otto-visita .ojo,.otto-visita .cola,.otto-visita .otto-dibujo{animation:none!important}.otto-visita .otto-dibujo{transition:none!important}.otto-visita{transition:opacity .4s}}
+/* en ordenador, Otto más grande para que se vea bien */
+@media (min-width:900px){
+ .otto-visita.abajo,.otto-visita.abajo .otto-dibujo,.otto-visita.lado,.otto-visita.lado .otto-dibujo{width:96px;height:124px}
+ .otto-visita.abajo{margin-left:-48px}
+ .otto-visita.cruza{bottom:22px}.otto-visita.cruza.der{left:-130px}
+ .otto-visita.cruza,.otto-visita.cruza .otto-dibujo{width:110px;height:90px}
+ .bocadillo{font-size:1.05rem;padding:8px 15px}
+}

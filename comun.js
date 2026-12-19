@@ -248,21 +248,21 @@ function visitas(){
  const movil=()=>matchMedia("(max-width:899px)").matches;
  const tipos={
   /* asoma la cabeza por abajo (en el móvil, por detrás de la barra de menú) */
-  abajo(){dibujo.innerHTML=OTTO_CARA;const w=innerWidth;otto.classList.add("abajo");otto.style.left=Math.round(Math.min(w-130,Math.max(130,w*(.2+Math.random()*.6))))+"px";return 4200},
+  abajo(){dibujo.innerHTML=OTTO_CARA;const w=innerWidth;otto.classList.add("abajo");otto.style.left=Math.round(Math.min(w-130,Math.max(130,w*(.2+Math.random()*.6))))+"px";return 7500},
   /* asoma de lado, desde el borde derecho o izquierdo */
-  lado(){dibujo.innerHTML=OTTO_CARA;otto.classList.add("lado",Math.random()<.5?"izq":"der");otto.style.top=Math.round(innerHeight*(.3+Math.random()*.3))+"px";return 4200},
+  lado(){dibujo.innerHTML=OTTO_CARA;otto.classList.add("lado",Math.random()<.5?"izq":"der");otto.style.top=Math.round(innerHeight*(.3+Math.random()*.3))+"px";return 7500},
   /* cruza la pantalla trotando, se para a saludar y sigue */
-  cruza(){dibujo.innerHTML=OTTO_CUERPO;otto.classList.add("cruza",Math.random()<.5?"izq":"der");return 7000}
+  cruza(){dibujo.innerHTML=OTTO_CUERPO;otto.classList.add("cruza",Math.random()<.5?"izq":"der");return 11000}
  };
  const aparece=()=>{
   if(document.hidden||document.querySelector("dialog[open]")){programa(15000);return}
   const lista=reduce?["abajo","lado"]:Object.keys(tipos),tipo=lista[Math.floor(Math.random()*lista.length)];
   const dura=tipos[tipo]();veces++;
   requestAnimationFrame(()=>otto.classList.add("sale"));
-  setTimeout(dice,tipo==="cruza"?3000:900);
+  setTimeout(dice,tipo==="cruza"?4600:900);if(tipo!=="cruza")setTimeout(dice,4200);
   fuera=setTimeout(vete,dura);
  };
- const programa=(ms)=>{if(veces>=4)return;setTimeout(aparece,ms||(veces?55000+Math.random()*50000:18000+Math.random()*14000))};
+ const programa=(ms)=>{if(veces>=4)return;setTimeout(aparece,ms||(veces?45000+Math.random()*30000:15000))};
  programa();
 }
 
