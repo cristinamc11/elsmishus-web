@@ -111,7 +111,7 @@ function cifras(el){
  const L=[[D.totalAdoptados||D.adoptados.length,"adopciones"],[D.totalRescatados,"gatos rescatados"],C.colonias?[C.colonias,"colonias activas"]:[D.enAdopcion.length,"esperan familia"]];
  el.innerHTML=L.map(([n,t])=>`<div><b data-cuenta="${+n||0}">0</b><span>${t}</span></div>`).join("");revela(el);
 }
-function felices(el,max=99){el.innerHTML=D.adoptados.filter(g=>foto(g.foto)).slice(0,max).map(g=>{const[y,m]=(g.fecha||"").split("-");return `<div class="feliz"><img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" decoding="async"><b>${esc(g.nombre)}</b>${y&&m?`<span>${MESES[+m-1]} ${y}</span>`:""}</div>`}).join("")}
+function felices(el,max=99){el.innerHTML=D.adoptados.filter(g=>foto(g.foto)).slice(0,max).map(g=>`<div class="feliz"><img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" decoding="async"><b>${esc(g.nombre)}</b></div>`).join("")}
 const conFoto=()=>[...D.enAdopcion,...D.adoptados].filter(g=>foto(g.foto));
 
 /* ---------- comparador antes / después (ratón, táctil y teclado) ---------- */

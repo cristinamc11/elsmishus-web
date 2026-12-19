@@ -115,7 +115,7 @@ def main(src, plantilla, out):
         nombre = (g.get("nombreDefinitivo") or g.get("nombre") or "").strip()
         if not nombre or nombre.lower().startswith("sin nombre"):
             continue
-        lista_adop.append({"nombre": nombre, "fecha": f[:7], "foto": guarda_foto(g, out)})
+        lista_adop.append({"nombre": nombre, "foto": guarda_foto(g, out)})  # sin fecha de adopción (lo pidió Cristina)
 
     en_adopcion.sort(key=lambda c: (c["estado"] != "En adopción", c["nombre"].lower()))
     datos = {

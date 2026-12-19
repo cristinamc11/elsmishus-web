@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T18:13+00:00",
+ "actualizado": "2026-12-19T18:22+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -69,20 +69,6 @@
     "Zeus"
    ],
    "foto": "fotos/f6a4cb5fdb7275a1.jpg"
-  },
-  {
-   "id": "6bf7d54dc0",
-   "nombre": "Emma",
-   "estado": "En adopción",
-   "sexo": "Hembra",
-   "edad": "6 meses",
-   "color": "",
-   "felv": "Negativo",
-   "esterilizado": "No",
-   "compatibleGatos": "",
-   "caracter": "",
-   "juntos": [],
-   "foto": ""
   },
   {
    "id": "614f5caf6c",
@@ -303,635 +289,325 @@
  "adoptados": [
   {
    "nombre": "Donovan",
-   "fecha": "2026-11",
    "foto": "fotos/1594816eb45a2570.jpg"
   },
   {
    "nombre": "Baltasar",
-   "fecha": "2026-01",
    "foto": "fotos/9ef423eb55bf9e71.jpg"
   },
   {
    "nombre": "Marujito",
-   "fecha": "2025-07",
    "foto": "fotos/2f5b281d59662e97.jpg"
   },
   {
    "nombre": "Lluna",
-   "fecha": "2025-07",
    "foto": "fotos/a0096f5af37ebe4d.jpg"
   },
   {
-   "nombre": "Blackout",
-   "fecha": "2025-07",
-   "foto": "fotos/f4550cb382efc8d2.jpg"
-  },
-  {
    "nombre": "Sol",
-   "fecha": "2025-07",
    "foto": "fotos/242c717ec0fcefba.jpg"
   },
   {
    "nombre": "Greta",
-   "fecha": "2025-07",
    "foto": "fotos/9e89fc9d03f85c33.jpg"
   },
   {
    "nombre": "Mican",
-   "fecha": "2025-07",
    "foto": "fotos/85ed280c9b9d884c.jpg"
   },
   {
    "nombre": "Banane",
-   "fecha": "2025-04",
    "foto": "fotos/66fb833bc05df546.jpg"
   },
   {
    "nombre": "Mochi",
-   "fecha": "2025-04",
    "foto": "fotos/8bc80516b16470d7.jpg"
   },
   {
    "nombre": "Grisito",
-   "fecha": "2025-03",
    "foto": "fotos/9df83c1fad6256e2.jpg"
   },
   {
    "nombre": "Luna",
-   "fecha": "2025-03",
    "foto": "fotos/901051fbbf7171dc.jpg"
   },
   {
    "nombre": "Miel",
-   "fecha": "2025-03",
    "foto": "fotos/f82f71fcd43edc3a.jpg"
   },
   {
    "nombre": "Onyx",
-   "fecha": "2025-03",
    "foto": "fotos/f5f0c525e4b59e9e.jpg"
   },
   {
    "nombre": "Freyja",
-   "fecha": "2025-02",
    "foto": "fotos/57dc62a7b0a17e3f.jpg"
   },
   {
    "nombre": "Leia",
-   "fecha": "2025-02",
    "foto": "fotos/f3dc473a8326ff12.jpg"
   },
   {
    "nombre": "Dau",
-   "fecha": "2025-02",
    "foto": "fotos/0f905bb1b0ca87be.jpg"
   },
   {
    "nombre": "Turró",
-   "fecha": "2025-02",
    "foto": "fotos/81ce6b8b1c855d7c.jpg"
   },
   {
    "nombre": "Mel",
-   "fecha": "2025-02",
    "foto": "fotos/0295f716be1eb2e9.jpg"
   },
   {
    "nombre": "Cuba",
-   "fecha": "2025-01",
    "foto": "fotos/c6f6d7320df278b0.jpg"
   },
   {
    "nombre": "Maya",
-   "fecha": "2024-12",
    "foto": "fotos/b602722245e36ea2.jpg"
   },
   {
    "nombre": "Isis",
-   "fecha": "2024-12",
    "foto": "fotos/1d6d5109bf50372e.jpg"
   },
   {
    "nombre": "Sara",
-   "fecha": "2024-12",
    "foto": "fotos/d7d4a6e354d95ab9.jpg"
   },
   {
    "nombre": "Luna",
-   "fecha": "2024-11",
    "foto": "fotos/72d8a84dae2192ff.jpg"
   },
   {
    "nombre": "Alvin",
-   "fecha": "2024-11",
    "foto": "fotos/bed97ffadbad854b.jpg"
   },
   {
    "nombre": "Emily",
-   "fecha": "2024-11",
    "foto": "fotos/d4ad0fd654a2c395.jpg"
   },
   {
    "nombre": "Rin",
-   "fecha": "2024-11",
    "foto": "fotos/c950812d3ad8b4ab.jpg"
   },
   {
    "nombre": "Jack",
-   "fecha": "2024-10",
    "foto": "fotos/c4ce5d6be4ee23bd.jpg"
   },
   {
    "nombre": "Xarel·lo",
-   "fecha": "2024-09",
    "foto": "fotos/71e5e4b5bdd6f9c2.jpg"
   },
   {
    "nombre": "Mia",
-   "fecha": "2024-08",
    "foto": "fotos/1604a08800a8a3f3.jpg"
   },
   {
    "nombre": "Banoffee",
-   "fecha": "2024-04",
    "foto": "fotos/4a0c21a469ccfa64.jpg"
   },
   {
    "nombre": "Amelia",
-   "fecha": "2024-01",
    "foto": "fotos/f28dd273382d7d93.jpg"
   },
   {
    "nombre": "Turró",
-   "fecha": "2024-01",
    "foto": "fotos/e11de17be6ef4a86.jpg"
   },
   {
    "nombre": "Shanty",
-   "fecha": "2023-11",
    "foto": "fotos/a4ea09068656a5a0.jpg"
   },
   {
    "nombre": "Nit",
-   "fecha": "2023-08",
    "foto": "fotos/aed45d6cba0ea489.jpg"
   },
   {
    "nombre": "Coto",
-   "fecha": "2023-02",
    "foto": "fotos/eebc21b4fcd055ba.jpg"
   },
   {
    "nombre": "Haru",
-   "fecha": "2022-10",
    "foto": "fotos/d7a3b58ae20031dc.jpg"
   },
   {
    "nombre": "Rufo",
-   "fecha": "2022-09",
    "foto": "fotos/ae67e99e8b1e6d22.jpg"
   },
   {
    "nombre": "Loki",
-   "fecha": "2022-08",
    "foto": "fotos/ad62217a3c529b1a.jpg"
   },
   {
    "nombre": "Yue",
-   "fecha": "2022-08",
    "foto": "fotos/ff4e2f580aeb970f.jpg"
   },
   {
    "nombre": "Tanuki",
-   "fecha": "2022-03",
    "foto": "fotos/7730a2067f7ce3c6.jpg"
   },
   {
    "nombre": "Teo",
-   "fecha": "2022-03",
    "foto": "fotos/af2fddb56c0990ab.jpg"
   },
   {
    "nombre": "Loki",
-   "fecha": "2021-12",
    "foto": "fotos/7bf53361b5dc1a9d.jpg"
   },
   {
    "nombre": "Thor",
-   "fecha": "2021-12",
    "foto": "fotos/9a8940f2958f2bf4.jpg"
   },
   {
    "nombre": "Minnie",
-   "fecha": "2021-06",
    "foto": "fotos/f409710436acb164.jpg"
   },
   {
    "nombre": "Channel",
-   "fecha": "2021-06",
    "foto": "fotos/e16a5b0d53ef5499.jpg"
   },
   {
    "nombre": "Amy",
-   "fecha": "",
    "foto": "fotos/5b2ab39428aeb81b.jpg"
   },
   {
-   "nombre": "Lucky",
-   "fecha": "",
-   "foto": "fotos/94d394a8c4668a0b.jpg"
-  },
-  {
    "nombre": "Boston",
-   "fecha": "",
    "foto": "fotos/b06092352c8852f6.jpg"
   },
   {
-   "nombre": "Mapache",
-   "fecha": "",
-   "foto": "fotos/bf83f6cfdd9942c2.jpg"
-  },
-  {
-   "nombre": "Margareth",
-   "fecha": "",
-   "foto": "fotos/c957f3feee2376c8.jpg"
-  },
-  {
    "nombre": "Meg",
-   "fecha": "",
    "foto": "fotos/192792175ed523a4.jpg"
   },
   {
    "nombre": "Fura",
-   "fecha": "",
    "foto": "fotos/a8d98215b3232837.jpg"
   },
   {
    "nombre": "Merlí",
-   "fecha": "",
    "foto": "fotos/28950817a1b17adf.jpg"
   },
   {
    "nombre": "Natsu",
-   "fecha": "",
    "foto": "fotos/fe7a2f35a3027c0c.jpg"
   },
   {
    "nombre": "Molly",
-   "fecha": "",
    "foto": "fotos/2b4a20a23539c10b.jpg"
   },
   {
-   "nombre": "Mushu",
-   "fecha": "",
-   "foto": "fotos/f6557596a6db4ad1.jpg"
-  },
-  {
-   "nombre": "Nala",
-   "fecha": "",
-   "foto": "fotos/c2cb9a0702c75564.jpg"
-  },
-  {
-   "nombre": "Newt",
-   "fecha": "",
-   "foto": "fotos/748f4120a957bbc8.jpg"
-  },
-  {
-   "nombre": "Nina",
-   "fecha": "",
-   "foto": "fotos/818f115b7dbec7cc.jpg"
-  },
-  {
-   "nombre": "Ninet",
-   "fecha": "",
-   "foto": "fotos/5eb8bbd61f58b37c.jpg"
-  },
-  {
-   "nombre": "Noir",
-   "fecha": "",
-   "foto": "fotos/fb4c546ea978e835.jpg"
-  },
-  {
-   "nombre": "Ártica",
-   "fecha": "",
-   "foto": "fotos/28a6f6bdd3f9bb36.jpg"
-  },
-  {
-   "nombre": "Nori",
-   "fecha": "",
-   "foto": "fotos/534aa797d0f79d4e.jpg"
-  },
-  {
-   "nombre": "Octavio",
-   "fecha": "",
-   "foto": "fotos/c8bec44ecbc2278e.jpg"
-  },
-  {
    "nombre": "Félix",
-   "fecha": "",
    "foto": "fotos/d30b70d5a037dd57.jpg"
   },
   {
-   "nombre": "Pan",
-   "fecha": "",
-   "foto": "fotos/be37b7436e357eea.jpg"
-  },
-  {
-   "nombre": "Pendó",
-   "fecha": "",
-   "foto": "fotos/279bcacdb58c8a30.jpg"
-  },
-  {
-   "nombre": "Petter",
-   "fecha": "",
-   "foto": "fotos/e3f0c904d4c82747.jpg"
-  },
-  {
-   "nombre": "Pigat",
-   "fecha": "",
-   "foto": "fotos/3a6b643e2cb8009f.jpg"
-  },
-  {
    "nombre": "Pancho",
-   "fecha": "",
    "foto": "fotos/9cfa38c71913086d.jpg"
   },
   {
-   "nombre": "Rita",
-   "fecha": "",
-   "foto": "fotos/30e09660e6560a6e.jpg"
-  },
-  {
-   "nombre": "Simba",
-   "fecha": "",
-   "foto": "fotos/5affb774ac1a8f04.jpg"
-  },
-  {
    "nombre": "Minerva",
-   "fecha": "",
    "foto": "fotos/587c8794878a1a3d.jpg"
   },
   {
-   "nombre": "Simba",
-   "fecha": "",
-   "foto": "fotos/b0a959348b8a7720.jpg"
-  },
-  {
-   "nombre": "Sofia",
-   "fecha": "",
-   "foto": "fotos/ee6a5905422559ac.jpg"
-  },
-  {
    "nombre": "Mia",
-   "fecha": "",
    "foto": "fotos/db3205ac59e635a7.jpg"
   },
   {
-   "nombre": "Takeshi",
-   "fecha": "",
-   "foto": "fotos/b1e6788cf855fab7.jpg"
-  },
-  {
    "nombre": "Tina",
-   "fecha": "",
    "foto": "fotos/c239575bf86959a6.jpg"
   },
   {
-   "nombre": "Tina",
-   "fecha": "",
-   "foto": "fotos/34d5b8263ad61984.jpg"
-  },
-  {
-   "nombre": "Ava",
-   "fecha": "",
-   "foto": "fotos/8cccade99500fd10.jpg"
-  },
-  {
    "nombre": "Toñin",
-   "fecha": "",
    "foto": "fotos/02873663036cdaa0.jpg"
   },
   {
-   "nombre": "Tuki",
-   "fecha": "",
-   "foto": "fotos/a879bf6695abc2fa.jpg"
-  },
-  {
    "nombre": "Trufa",
-   "fecha": "",
    "foto": "fotos/c7c3c6ecf0f033c3.jpg"
   },
   {
    "nombre": "Murri",
-   "fecha": "",
    "foto": "fotos/058d9c9def1ab817.jpg"
   },
   {
-   "nombre": "Wanda",
-   "fecha": "",
-   "foto": "fotos/70ae11a137944924.jpg"
-  },
-  {
-   "nombre": "Wonka",
-   "fecha": "",
-   "foto": "fotos/b7d5224295f08ebc.jpg"
-  },
-  {
-   "nombre": "Ying",
-   "fecha": "",
-   "foto": "fotos/6d00b39694d39e04.jpg"
-  },
-  {
    "nombre": "Yuri",
-   "fecha": "",
    "foto": "fotos/94c9036e8096e3ca.jpg"
   },
   {
    "nombre": "Trufa",
-   "fecha": "",
    "foto": "fotos/e8ce4cb46c8e2bed.jpg"
   },
   {
    "nombre": "Bimba",
-   "fecha": "",
    "foto": "fotos/f9a77ff494131d3b.jpg"
   },
   {
-   "nombre": "Bruce",
-   "fecha": "",
-   "foto": "fotos/383d243df1f9c202.jpg"
-  },
-  {
-   "nombre": "Copito",
-   "fecha": "",
-   "foto": "fotos/d5cbcdcfe31a9f0e.jpg"
-  },
-  {
    "nombre": "Syvil",
-   "fecha": "",
    "foto": "fotos/d7c4650d04e3dfc9.jpg"
   },
   {
-   "nombre": "Dusk",
-   "fecha": "",
-   "foto": "fotos/433eef3f18caaf86.jpg"
-  },
-  {
-   "nombre": "Eki",
-   "fecha": "",
-   "foto": "fotos/cb6afd8da4bddb12.jpg"
-  },
-  {
-   "nombre": "Nala",
-   "fecha": "",
-   "foto": "fotos/7ee4b6783144c7cc.jpg"
-  },
-  {
    "nombre": "Elisa",
-   "fecha": "",
    "foto": "fotos/30bce9412d53a6df.jpg"
   },
   {
-   "nombre": "Emelie",
-   "fecha": "",
-   "foto": "fotos/e09524fd16148ec2.jpg"
-  },
-  {
    "nombre": "Felipe",
-   "fecha": "",
    "foto": "fotos/d484ec5703b6c916.jpg"
   },
   {
    "nombre": "Akira",
-   "fecha": "",
    "foto": "fotos/4c2e143e2570b2e7.jpg"
   },
   {
-   "nombre": "Frida",
-   "fecha": "",
-   "foto": "fotos/c279c3b772bd1fc2.jpg"
-  },
-  {
    "nombre": "Seth",
-   "fecha": "",
    "foto": "fotos/5889bd65c0c11401.jpg"
   },
   {
    "nombre": "Kenzo",
-   "fecha": "",
    "foto": "fotos/86407329acf2cb43.jpg"
   },
   {
    "nombre": "George",
-   "fecha": "",
    "foto": "fotos/9cbbd1eacbb12d0e.jpg"
   },
   {
-   "nombre": "Gigi",
-   "fecha": "",
-   "foto": "fotos/6b885a6fd4b3ac1f.jpg"
-  },
-  {
-   "nombre": "Giulio",
-   "fecha": "",
-   "foto": "fotos/2b00e162e964f527.jpg"
-  },
-  {
    "nombre": "Brot",
-   "fecha": "",
    "foto": "fotos/be35f7ad937cabee.jpg"
   },
   {
    "nombre": "Goliat",
-   "fecha": "",
    "foto": "fotos/0032714863d69910.jpg"
   },
   {
-   "nombre": "Guille",
-   "fecha": "",
-   "foto": "fotos/3f82795076438bed.jpg"
-  },
-  {
-   "nombre": "Alessandro",
-   "fecha": "",
-   "foto": "fotos/80ddaee570c38c6f.jpg"
-  },
-  {
    "nombre": "Hikaru",
-   "fecha": "",
    "foto": "fotos/2809ae47b7c5fbde.jpg"
   },
   {
-   "nombre": "Iris",
-   "fecha": "",
-   "foto": "fotos/4d96a71a84805324.jpg"
-  },
-  {
    "nombre": "Jacob",
-   "fecha": "",
    "foto": "fotos/df22c7c867461197.jpg"
   },
   {
-   "nombre": "Jacob",
-   "fecha": "",
-   "foto": "fotos/37e8639aaf4ffe21.jpg"
-  },
-  {
    "nombre": "Kenzo",
-   "fecha": "",
    "foto": "fotos/e4796a3fb272e1a1.jpg"
   },
   {
-   "nombre": "Kiara",
-   "fecha": "",
-   "foto": "fotos/a807fb6a661e18a1.jpg"
-  },
-  {
-   "nombre": "Kora",
-   "fecha": "",
-   "foto": "fotos/ea84f78aa86ce7e1.jpg"
-  },
-  {
-   "nombre": "Leo",
-   "fecha": "",
-   "foto": "fotos/b071be35bf756f1e.jpg"
-  },
-  {
    "nombre": "Lia",
-   "fecha": "",
    "foto": "fotos/23f0b5a8fb0c4dfe.jpg"
   },
   {
-   "nombre": "Lilith",
-   "fecha": "",
-   "foto": "fotos/6ca15a8ef5f9ca92.jpg"
-  },
-  {
    "nombre": "Lolita",
-   "fecha": "",
    "foto": "fotos/2b8606cafa724abb.jpg"
   },
   {
-   "nombre": "Llamp",
-   "fecha": "",
-   "foto": "fotos/c6557760ff977666.jpg"
-  },
-  {
    "nombre": "Mochi",
-   "fecha": "",
    "foto": "fotos/1735280217cee822.jpg"
   },
   {
    "nombre": "Lord",
-   "fecha": "",
    "foto": "fotos/cd297c25b6b29ac7.jpg"
   },
   {
    "nombre": "Lua",
-   "fecha": "",
    "foto": "fotos/e1744c23e7d993f0.jpg"
   }
  ],
- "totalAdoptados": 173,
+ "totalAdoptados": 114,
  "totalRescatados": 205
 }
