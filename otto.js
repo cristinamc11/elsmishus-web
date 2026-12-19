@@ -15,6 +15,12 @@ const $p=caja.querySelector("#oPuntos"),$l=caja.querySelector("#oLatas"),$m=caja
 const leeMejor=()=>{try{return +localStorage.getItem("ottoRecord")||0}catch(e){return 0}};
 const guardaMejor=v=>{try{localStorage.setItem("ottoRecord",v)}catch(e){}};
 let mejor=leeMejor();$m.textContent=mejor;
+/* Récord común para todo el mundo: lo guarda un script de Google (C.recordOtto). Sin él, o sin red, se usa el de este móvil. */
+const URLR=(E.C&&E.C.recordOtto)||"";
+const pideRecord=pts=>{if(!URLR)return;
+ fetch(URLR+"?p="+(pts|0),{cache:"no-store"}).then(r=>r.json()).then(j=>{const r=+j.record||0;
+  if(r>=0){mejor=Math.max(r,pts||0);guardaMejor(mejor);$m.textContent=mejor}}).catch(()=>{})};
+pideRecord(mejor);
 
 /* Otto dibujado con las mismas formas que el gatito del menú */
 const P={cuerpo:new Path2D("M9 27c-2.6 0-3.6-2.4-2.6-5.6C7.6 17 11 13.6 15.5 13.6H19c3.3 0 5.6 2.3 5.6 5.6V27z"),
@@ -41,6 +47,7 @@ function empieza(){reinicia();estado="jugando";capa.hidden=true;ultimo=performan
 function acaba(){
  estado="fin";const pts=puntos();frase=FRASES[Math.floor(Math.random()*FRASES.length)];
  const nuevo=pts>mejor;if(nuevo){mejor=pts;guardaMejor(pts);$m.textContent=pts}
+ if(nuevo)pideRecord(pts);
  capa.hidden=false;
  capa.innerHTML=`<div class="tarjeta-fin"><h3>${nuevo?"¡Nuevo récord!":"¡Uy!"}</h3><p>${esc(frase)}</p>
   <p class="total"><b>${pts}</b> puntos · ${latas} ${latas===1?"lata":"latas"}</p>
