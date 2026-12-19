@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T18:33+00:00",
+ "actualizado": "2026-12-19T18:46+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -44,13 +44,13 @@
    "edad": "2 años",
    "color": "Siames/Atrigrado",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [
     "Vida"
    ],
-   "foto": "fotos/84e4dc6d07a76e37.jpg"
+   "foto": "fotos/10256d36183f9a6c.jpg"
   },
   {
    "id": "aa689ccadd",
@@ -139,11 +139,11 @@
    "edad": "",
    "color": "Atrigrado",
    "felv": "Positivo FeLV",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [],
-   "foto": "fotos/91fb914195654796.jpg"
+   "foto": "fotos/5dcd8497ee9b8def.jpg"
   },
   {
    "id": "d674808c59",
@@ -153,14 +153,14 @@
    "edad": "",
    "color": "Blanco & Negro",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [
     "Nala",
     "Bianca"
    ],
-   "foto": "fotos/76b476c56a9166da.jpg"
+   "foto": "fotos/22e2ab7408fb86ff.jpg"
   },
   {
    "id": "38c75a56ab",
@@ -184,14 +184,14 @@
    "edad": "",
    "color": "Blanco & Atigrado",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [
     "Bianca",
     "Lucca"
    ],
-   "foto": "fotos/191f9d8239c656ab.jpg"
+   "foto": "fotos/18581e2309ac209e.jpg"
   },
   {
    "id": "6663dd09e6",
@@ -245,11 +245,11 @@
    "edad": "",
    "color": "Blanco & Rubio",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "",
    "caracter": "",
    "juntos": [],
-   "foto": "fotos/452124761a062fd1.jpg"
+   "foto": "fotos/608eed22aac38867.jpg"
   },
   {
    "id": "3c8b673f9d",
@@ -259,13 +259,13 @@
    "edad": "",
    "color": "Blanco & Gris",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [
     "Blue"
    ],
-   "foto": "fotos/41959e1d7bdd3a27.jpg"
+   "foto": "fotos/8d4f4b4f8bc7ecce.jpg"
   },
   {
    "id": "afbf4954a7",
