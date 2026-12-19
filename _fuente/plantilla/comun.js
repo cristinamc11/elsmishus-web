@@ -151,10 +151,12 @@ const conFoto=()=>[...D.enAdopcion,...D.adoptados].filter(g=>foto(g.foto));
 /* ---------- comparador antes / después (ratón, táctil y teclado) ---------- */
 function comparador(caja,txt,pest){
  const pinta=k=>{const h=HISTORIAS[k];
-  const fm=h.formato||"4/3";caja.style.aspectRatio=fm;caja.style.width=`min(100%, calc(76vh * ${fm}))`;caja.style.marginInline="auto";
+  const fm=h.formato||"4/3",tam=(r,max)=>{caja.style.aspectRatio=r;caja.style.width=`min(100%, calc(76vh * ${r})${max?", "+max+"px":""})`;caja.style.marginInline="auto"};tam(fm);
   caja.innerHTML=`${h.ejemplo?'<span class="ejemplo">Ejemplo</span>':""}<img src="${esc(h.antes)}" alt="${esc(h.nombre)}, antes"${h.ejemplo?' style="filter:grayscale(1) contrast(.85) brightness(.9)"':""}><img class="despues" src="${esc(h.despues)}" alt="${esc(h.nombre)}, después">
    <span class="linea"></span><span class="tirador">${svg("flechas")}</span><span class="etq izq">Antes</span><span class="etq der">Después</span>
    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después de ${esc(h.nombre)}" aria-valuetext="50 % después">`;
+  /* la caja toma la forma real de la foto: ni se recorta ni se amplía más que su tamaño original */
+  const im=caja.querySelector("img"),fija=()=>{if(im.naturalWidth)tam(im.naturalWidth+"/"+im.naturalHeight,im.naturalWidth)};im.complete?fija():im.addEventListener("load",fija);
   txt.textContent=h.texto;const r=caja.querySelector("input");
   const pon=v=>{v=Math.max(0,Math.min(100,v));caja.style.setProperty("--p",v+"%");r.value=v;r.setAttribute("aria-valuetext",Math.round(100-v)+" % después")};
   r.oninput=()=>pon(+r.value);

@@ -191,7 +191,7 @@ dialog[open]{animation:sube .4s var(--muelle)}
 .historias{display:grid;gap:30px}
 @media (min-width:900px){.historias{grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}}
 .comparador{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sombra-alta);touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--arena-2)}
-.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .comparador .despues{clip-path:inset(0 0 0 var(--p,50%))}
 .comparador .linea{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
 .comparador .tirador{position:absolute;top:50%;left:var(--p,50%);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;box-shadow:var(--sombra-alta);display:grid;place-items:center;pointer-events:none}
