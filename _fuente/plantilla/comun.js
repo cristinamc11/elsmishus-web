@@ -10,7 +10,7 @@ const C={
  teaming:"https://www.teaming.net/elsmishus", amazon:"https://www.amazon.es/hz/wishlist/ls/2US8B59QJGNF5",
  wallapop:"", /* enlace a tu perfil de Wallapop: ponlo aquí */
  colonias:null, /* número de colonias activas: ponlo aquí (p. ej. 12) para que salga el contador */
- recordOtto:"" /* dirección del script de Google que guarda el récord común del juego de Otto */
+ recordOtto:"https://script.google.com/macros/s/AKfycbwOJfD3jxytQqKGYxWEydgnPNUTzGCQpUmO6NDn5gD33v5NiRnv8ZFR9kfAOfuzDrk/exec" /* dirección del script de Google que guarda el récord común del juego de Otto */
 };
 /* Historias con antes y después. Pon dos fotos en img/historias/ y añade una entrada.
    Las que llevan ejemplo:true solo sirven para ver cómo queda: quítalas cuando haya fotos reales. */
