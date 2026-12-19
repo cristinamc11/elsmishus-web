@@ -53,13 +53,26 @@ def edad(d, hoy):
     return (d.get("edad") or "").strip()
 
 
+BLOBS = None  # carpeta con las fotos subidas al registro como /_blob/<id> (descargadas con read_asset)
+FALTAN = []
+
+
 def guarda_foto(d, out):
     f = d.get("foto") or ""
-    m = re.match(r"data:image/(png|jpe?g|webp|gif);base64,(.+)$", f, re.S)
-    if not m:
-        return ""
-    ext = {"jpeg": "jpg"}.get(m.group(1), m.group(1))
-    datos = base64.b64decode(m.group(2))
+    b = re.match(r"/_blob/([0-9a-f]+)$", f)
+    if b:
+        hallado = sorted(BLOBS.glob(b.group(1) + ".*")) if BLOBS else []
+        if not hallado:
+            FALTAN.append(b.group(1))
+            return ""
+        datos = hallado[0].read_bytes()
+        ext = {"jpeg": "jpg"}.get(hallado[0].suffix[1:].lower(), hallado[0].suffix[1:].lower())
+    else:
+        m = re.match(r"data:image/(png|jpe?g|webp|gif);base64,(.+)$", f, re.S)
+        if not m:
+            return ""
+        ext = {"jpeg": "jpg"}.get(m.group(1), m.group(1))
+        datos = base64.b64decode(m.group(2))
     nombre = hashlib.sha1(datos).hexdigest()[:16] + "." + ext
     (out / "fotos").mkdir(parents=True, exist_ok=True)
     (out / "fotos" / nombre).write_bytes(datos)
@@ -71,7 +84,9 @@ def si_no(v):
     return "Sí" if v.startswith("s") else "No" if v.startswith("n") else ""
 
 
-def main(src, plantilla, out):
+def main(src, plantilla, out, blobs=None):
+    global BLOBS
+    BLOBS = pathlib.Path(blobs) if blobs else None
     out = pathlib.Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -127,6 +142,8 @@ def main(src, plantilla, out):
     }
     (out / "data.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
     versiona(out)
+    if FALTAN:
+        print("AVISO: faltan fotos /_blob/ por descargar: " + " ".join(sorted(set(FALTAN))))
     print(f"{len(en_adopcion)} en adopción, {len(lista_adop)} adoptados recientes, total adoptados {datos['totalAdoptados']}")
 
 
@@ -141,4 +158,4 @@ def versiona(out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

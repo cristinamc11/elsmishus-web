@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T18:22+00:00",
+ "actualizado": "2026-12-19T18:33+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -82,7 +82,7 @@
    "compatibleGatos": "",
    "caracter": "",
    "juntos": [],
-   "foto": ""
+   "foto": "fotos/ec40997a0b7e2a0e.jpg"
   },
   {
    "id": "614f5caf6c",
@@ -115,7 +115,7 @@
    "juntos": [
     "Tom"
    ],
-   "foto": "fotos/4ef66a04b617f94b.jpg"
+   "foto": "fotos/a9794ace92113a84.jpg"
   },
   {
    "id": "abd6d4f1a8",
@@ -218,8 +218,10 @@
    "esterilizado": "",
    "compatibleGatos": "Sí",
    "caracter": "",
-   "juntos": [],
-   "foto": "fotos/0f35d6006d29f298.jpg"
+   "juntos": [
+    "Jerry"
+   ],
+   "foto": "fotos/3b8c8758fcf0972e.jpg"
   },
   {
    "id": "8f8a42cc88",
@@ -230,12 +232,10 @@
    "color": "Negro",
    "felv": "Negativo",
    "esterilizado": "",
-   "compatibleGatos": "Sí",
-   "caracter": "Muy sociables, simpaticos y juguetones (uno falderito el otro no)",
-   "juntos": [
-    "Jerry"
-   ],
-   "foto": "fotos/560d9943cad34ff4.jpg"
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "foto": "fotos/f87a7993c96eb7f3.jpg"
   },
   {
    "id": "250dd17b00",
