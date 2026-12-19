@@ -15,7 +15,7 @@ const C={
 /* Historias con antes y después. Pon dos fotos en img/historias/ y añade una entrada.
    Las que llevan ejemplo:true solo sirven para ver cómo queda: quítalas cuando haya fotos reales. */
 const HISTORIAS=[
- {nombre:"De la camilla al suelo calentito",antes:"img/rescate-antes.jpg",despues:"img/rescate-despues.jpg",
+ {nombre:"De la camilla al suelo calentito",antes:"img/rescate-antes.jpg",despues:"img/rescate-despues.jpg",formato:"3/4",
   texto:"Caso real: llegó al veterinario siendo un gatito diminuto, con los ojos muy dañados y el pelo hecho un desastre. Hoy está sano, peludo y ronroneando. Desliza para ver el cambio."}
 ];
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -151,6 +151,7 @@ const conFoto=()=>[...D.enAdopcion,...D.adoptados].filter(g=>foto(g.foto));
 /* ---------- comparador antes / después (ratón, táctil y teclado) ---------- */
 function comparador(caja,txt,pest){
  const pinta=k=>{const h=HISTORIAS[k];
+  const fm=h.formato||"4/3";caja.style.aspectRatio=fm;caja.style.width=`min(100%, calc(76vh * ${fm}))`;caja.style.marginInline="auto";
   caja.innerHTML=`${h.ejemplo?'<span class="ejemplo">Ejemplo</span>':""}<img src="${esc(h.antes)}" alt="${esc(h.nombre)}, antes"${h.ejemplo?' style="filter:grayscale(1) contrast(.85) brightness(.9)"':""}><img class="despues" src="${esc(h.despues)}" alt="${esc(h.nombre)}, después">
    <span class="linea"></span><span class="tirador">${svg("flechas")}</span><span class="etq izq">Antes</span><span class="etq der">Después</span>
    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después de ${esc(h.nombre)}" aria-valuetext="50 % después">`;
