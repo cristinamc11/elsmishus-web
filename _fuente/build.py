@@ -58,7 +58,20 @@ FALTAN = []
 
 
 def guarda_foto(d, out):
-    f = d.get("foto") or ""
+    return guarda_url(d.get("foto") or "", out)
+
+
+def guarda_fotos(d, out):
+    """Foto principal + fotos extra (campo fotosExtra), sin repetir."""
+    lista = []
+    for u in [d.get("foto") or ""] + list(d.get("fotosExtra") or [])[:6]:
+        r = guarda_url(u, out) if isinstance(u, str) else ""
+        if r and r not in lista:
+            lista.append(r)
+    return lista
+
+
+def guarda_url(f, out):
     b = re.match(r"/_blob/([0-9a-f]+)$", f)
     if b:
         hallado = sorted(BLOBS.glob(b.group(1) + ".*")) if BLOBS else []
@@ -118,8 +131,9 @@ def main(src, plantilla, out, blobs=None):
                 "compatibleGatos": si_no(n.get("Compatible con gatos")),
                 "caracter": n.get("Carácter", ""),
                 "juntos": juntos,
-                "foto": guarda_foto(g, out),
+                "fotos": guarda_fotos(g, out),
             })
+            en_adopcion[-1]["foto"] = (en_adopcion[-1]["fotos"] or [""])[0]
         elif est == "Adoptado" and g.get("foto"):
             f = (g.get("adopcion") or {}).get("fecha") or ""
             adoptados.append((f, g))

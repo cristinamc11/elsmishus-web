@@ -19,6 +19,10 @@ carpeta = pathlib.Path(sys.argv[2])
 for g in lee(sys.argv[1]):
     if g.get("estado") not in ("En adopción", "Reservado", "Adoptado"):
         continue
-    m = re.match(r"/_blob/([0-9a-f]+)$", g.get("foto") or "")
-    if m and not list(carpeta.glob(m.group(1) + ".*")):
-        print(m.group(1))
+    urls = [g.get("foto") or ""]
+    if g.get("estado") != "Adoptado":
+        urls += [u for u in (g.get("fotosExtra") or [])[:6] if isinstance(u, str)]
+    for u in urls:
+        m = re.match(r"/_blob/([0-9a-f]+)$", u)
+        if m and not list(carpeta.glob(m.group(1) + ".*")):
+            print(m.group(1))

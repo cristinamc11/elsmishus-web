@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T18:46+00:00",
+ "actualizado": "2026-12-19T22:48+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -16,6 +16,9 @@
     "Helios",
     "Bruna",
     "Zeus"
+   ],
+   "fotos": [
+    "fotos/01fd7d0fa4a828b4.jpg"
    ],
    "foto": "fotos/01fd7d0fa4a828b4.jpg"
   },
@@ -34,6 +37,9 @@
     "Lucca",
     "Nala"
    ],
+   "fotos": [
+    "fotos/1310d87155e7ec6f.jpg"
+   ],
    "foto": "fotos/1310d87155e7ec6f.jpg"
   },
   {
@@ -49,6 +55,9 @@
    "caracter": "",
    "juntos": [
     "Vida"
+   ],
+   "fotos": [
+    "fotos/10256d36183f9a6c.jpg"
    ],
    "foto": "fotos/10256d36183f9a6c.jpg"
   },
@@ -68,6 +77,9 @@
     "Bastet",
     "Zeus"
    ],
+   "fotos": [
+    "fotos/f6a4cb5fdb7275a1.jpg"
+   ],
    "foto": "fotos/f6a4cb5fdb7275a1.jpg"
   },
   {
@@ -82,6 +94,9 @@
    "compatibleGatos": "",
    "caracter": "",
    "juntos": [],
+   "fotos": [
+    "fotos/ec40997a0b7e2a0e.jpg"
+   ],
    "foto": "fotos/ec40997a0b7e2a0e.jpg"
   },
   {
@@ -99,6 +114,9 @@
     "Bruna",
     "Bastet"
    ],
+   "fotos": [
+    "fotos/3674c7ddd5e1423e.jpg"
+   ],
    "foto": "fotos/3674c7ddd5e1423e.jpg"
   },
   {
@@ -115,6 +133,9 @@
    "juntos": [
     "Tom"
    ],
+   "fotos": [
+    "fotos/a9794ace92113a84.jpg"
+   ],
    "foto": "fotos/a9794ace92113a84.jpg"
   },
   {
@@ -129,6 +150,7 @@
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [],
+   "fotos": [],
    "foto": ""
   },
   {
@@ -143,6 +165,9 @@
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [],
+   "fotos": [
+    "fotos/5dcd8497ee9b8def.jpg"
+   ],
    "foto": "fotos/5dcd8497ee9b8def.jpg"
   },
   {
@@ -160,6 +185,9 @@
     "Nala",
     "Bianca"
    ],
+   "fotos": [
+    "fotos/22e2ab7408fb86ff.jpg"
+   ],
    "foto": "fotos/22e2ab7408fb86ff.jpg"
   },
   {
@@ -174,6 +202,9 @@
    "compatibleGatos": "",
    "caracter": "",
    "juntos": [],
+   "fotos": [
+    "fotos/31fac7d1e3e42529.jpg"
+   ],
    "foto": "fotos/31fac7d1e3e42529.jpg"
   },
   {
@@ -191,6 +222,9 @@
     "Bianca",
     "Lucca"
    ],
+   "fotos": [
+    "fotos/18581e2309ac209e.jpg"
+   ],
    "foto": "fotos/18581e2309ac209e.jpg"
   },
   {
@@ -205,6 +239,9 @@
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [],
+   "fotos": [
+    "fotos/243b7bddd6673bf6.jpg"
+   ],
    "foto": "fotos/243b7bddd6673bf6.jpg"
   },
   {
@@ -221,6 +258,9 @@
    "juntos": [
     "Jerry"
    ],
+   "fotos": [
+    "fotos/3b8c8758fcf0972e.jpg"
+   ],
    "foto": "fotos/3b8c8758fcf0972e.jpg"
   },
   {
@@ -235,6 +275,9 @@
    "compatibleGatos": "",
    "caracter": "",
    "juntos": [],
+   "fotos": [
+    "fotos/f87a7993c96eb7f3.jpg"
+   ],
    "foto": "fotos/f87a7993c96eb7f3.jpg"
   },
   {
@@ -249,6 +292,9 @@
    "compatibleGatos": "",
    "caracter": "",
    "juntos": [],
+   "fotos": [
+    "fotos/608eed22aac38867.jpg"
+   ],
    "foto": "fotos/608eed22aac38867.jpg"
   },
   {
@@ -265,6 +311,9 @@
    "juntos": [
     "Blue"
    ],
+   "fotos": [
+    "fotos/8d4f4b4f8bc7ecce.jpg"
+   ],
    "foto": "fotos/8d4f4b4f8bc7ecce.jpg"
   },
   {
@@ -279,6 +328,7 @@
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [],
+   "fotos": [],
    "foto": ""
   },
   {
@@ -296,6 +346,9 @@
     "Bruna",
     "Bastet",
     "Helios"
+   ],
+   "fotos": [
+    "fotos/3e4c3f0ccdd8e845.jpg"
    ],
    "foto": "fotos/3e4c3f0ccdd8e845.jpg"
   }

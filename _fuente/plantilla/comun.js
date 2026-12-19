@@ -40,6 +40,7 @@ const I={
  ayuda:'<path d="M3 15c3-1 5 .5 7 2h5a1.6 1.6 0 0 0 0-3.2h-3.5"/><path d="M3 20c6 2.5 11 2 18-4.5a1.6 1.6 0 0 0-2.3-2.2l-5 3.6"/><path d="M16 9.5s-3.5-2-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.3-3.5 4.3-3.5 4.3z"/>',
  blog:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12h7M8.5 15.5h7"/>',
  tienda:'<path d="M4 8h16l-1.2 11.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 16.5s-2.5-1.5-2.5-3.2a1.3 1.3 0 0 1 2.5-.6 1.3 1.3 0 0 1 2.5.6c0 1.7-2.5 3.2-2.5 3.2z"/>',
+ camara:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  flechas:'<path d="m9 7-5 5 5 5M15 7l5 5-5 5"/>'
 };
 const svg=(k,cls="")=>`<svg viewBox="0 0 24 24" aria-hidden="true"${cls?` class="${cls}"`:""}>${I[k]}</svg>`;
@@ -53,10 +54,30 @@ function meses(e){e=(e||"").toLowerCase();let m=e.match(/(\d+)\s*mes/);if(m)retu
 const GRUPOS=[
  {t:"Adopción",o:[["juntos","Van juntos",g=>g.juntos.length>0],["solo","Adopción individual",g=>!g.juntos.length]]}
 ];
+const fotosDe=g=>(Array.isArray(g.fotos)&&g.fotos.length?g.fotos:[g.foto]).filter(foto);
+/* fotos de la ficha: se deslizan con el dedo, con flechas o con el teclado */
+function carrusel(g){
+ const fs=fotosDe(g);
+ if(fs.length<2)return `<div class="img">${img(g,"Foto de "+g.nombre)}</div>`;
+ return `<div class="img carrusel" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de ${esc(g.nombre)}"><div class="pista">${fs.map((f,k)=>`<img src="${esc(f)}" alt="Foto ${k+1} de ${fs.length} de ${esc(g.nombre)}" ${k?'loading="lazy"':""} decoding="async">`).join("")}</div>
+  <button class="flecha ant" type="button" aria-label="Foto anterior">‹</button><button class="flecha sig" type="button" aria-label="Foto siguiente">›</button>
+  <div class="puntos">${fs.map((_,k)=>`<button type="button" aria-label="Ver foto ${k+1}"${k?"":' aria-current="true"'}></button>`).join("")}</div></div>`;
+}
+function activaCarrusel(c){
+ if(!c||!c.classList.contains("carrusel"))return;
+ const pista=c.querySelector(".pista"),n=pista.children.length,pts=[...c.querySelectorAll(".puntos button")];
+ const actual=()=>Math.round(pista.scrollLeft/pista.clientWidth);
+ const ve=k=>{k=(k+n)%n;pista.scrollTo({left:k*pista.clientWidth,behavior:reduce?"auto":"smooth"})};
+ const marca=()=>{const k=actual();pts.forEach((b,j)=>b.toggleAttribute("aria-current",j===k))};
+ pista.addEventListener("scroll",()=>requestAnimationFrame(marca),{passive:true});
+ c.querySelector(".ant").onclick=()=>ve(actual()-1);c.querySelector(".sig").onclick=()=>ve(actual()+1);
+ pts.forEach((b,k)=>b.onclick=()=>ve(k));
+ c.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();ve(actual()-1)}else if(e.key==="ArrowRight"){e.preventDefault();ve(actual()+1)}});
+}
 function tarjeta(g,i,n){
  const sub=[sexoTxt(g),g.edad].filter(Boolean).join(" · ");
  const sello=g.estado==="Reservado"?'<span class="sello res">Reservado</span>':g.juntos.length?`<span class="sello">Va con ${esc(g.juntos.join(", "))}</span>`:"";
- return `<button class="gato" data-i="${i}" data-r style="--i:${n%4}" aria-label="Conocer a ${esc(g.nombre)}"><div class="marco">${img(g,"Foto de "+g.nombre)}${sello}<span class="frase">${esc(frase(g))}</span></div><div class="pie"><b>${esc(g.nombre)}</b>${sub?`<span>${esc(sub)}</span>`:""}</div></button>`;
+ return `<button class="gato" data-i="${i}" data-r style="--i:${n%4}" aria-label="Conocer a ${esc(g.nombre)}"><div class="marco">${img(g,"Foto de "+g.nombre)}${sello}${fotosDe(g).length>1?`<span class="nfotos" aria-label="${fotosDe(g).length} fotos">${svg("camara")}${fotosDe(g).length}</span>`:""}<span class="frase">${esc(frase(g))}</span></div><div class="pie"><b>${esc(g.nombre)}</b>${sub?`<span>${esc(sub)}</span>`:""}</div></button>`;
 }
 let estadoFiltro={};
 function rejilla(el,max){
@@ -84,14 +105,14 @@ function abre(g){
  const filas=[["Sexo",sexoTxt(g)],["Edad",g.edad],["Color",g.color],["Carácter",g.caracter&&pulir(g.caracter)],["Convive con gatos",g.compatibleGatos],["Test FeLV/FIV",g.felv],["Esterilizado",g.esterilizado],["Se adopta con",g.juntos.join(", ")]].filter(([,v])=>v);
  let dlg=$("#dlg");if(!dlg){dlg=document.createElement("dialog");dlg.id="dlg";document.body.append(dlg);dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()})}
  dlg.setAttribute("aria-label","Ficha de "+g.nombre);
- dlg.innerHTML=`<button class="cerrar" aria-label="Cerrar">×</button><div class="ficha"><div class="img">${img(g,"Foto de "+g.nombre)}</div><div class="txt">
+ dlg.innerHTML=`<button class="cerrar" aria-label="Cerrar">×</button><div class="ficha">${carrusel(g)}<div class="txt">
   ${g.estado==="Reservado"?'<span class="sello res" style="position:static;align-self:flex-start">Reservado</span>':""}<h2>${esc(g.nombre)}</h2>
   <dl>${filas.map(([t,v])=>`<dt>${t}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
   ${g.juntos.length?`<p class="nota">${esc(g.nombre)} es inseparable de ${esc(g.juntos.join(", "))}: se van juntitos a casa, como un pack 2x1 de amor.</p>`:""}
   <div class="envios" style="margin-top:auto"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(`¡Hola! Me interesa adoptar a ${g.nombre}.`))}">Quiero adoptar a ${esc(g.nombre)}</a><a class="btn borde" href="${esc(mail("Adopción de "+g.nombre))}">Escribir un correo</a></div>
  </div></div>`;
  dlg.querySelector(".cerrar").onclick=()=>dlg.close();
- dlg.showModal();
+ dlg.showModal();activaCarrusel(dlg.querySelector(".carrusel"));
 }
 
 /* ---------- aparición al hacer scroll y contadores ---------- */
