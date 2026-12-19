@@ -237,32 +237,44 @@ const OTTO_CARA='<svg viewBox="15 0 16 21"><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2
 const FRASES=["¡Pruuup!","¡Pruuup! 🐾","¿Pruuup?","¡Mrrrp!","¡Pruuup! ¿Me adoptas?","¡Pruuup! ¿Has visto mi lata?"];
 function visitas(){
  if(document.body.dataset.pagina==="juega.html")return;
- let veces=0,fuera=null;
- const otto=document.createElement("div");otto.className="otto-visita";otto.setAttribute("role","button");otto.setAttribute("aria-label","Otto, el gatito de Els Mishus");otto.tabIndex=-1;
+ let veces=0,fuera=null,prox=null,charla=[],aqui=false,llamado=false;
+ const otto=document.createElement("div");otto.className="otto-visita";otto.setAttribute("aria-hidden","true");
  otto.innerHTML='<span class="bocadillo"></span><span class="otto-dibujo"></span>';
- document.body.append(otto);
- const dibujo=otto.querySelector(".otto-dibujo"),boca=otto.querySelector(".bocadillo");
- const dice=()=>{boca.textContent=FRASES[Math.floor(Math.random()*FRASES.length)];boca.classList.remove("ve");void boca.offsetWidth;boca.classList.add("ve");pruuup()};
- const vete=()=>{otto.classList.add("vete");clearTimeout(fuera);setTimeout(()=>{otto.className="otto-visita";otto.removeAttribute("style");boca.classList.remove("ve");programa()},700)};
- otto.addEventListener("click",()=>{if(otto.classList.contains("vete"))return;dice();otto.classList.add("brinca");setTimeout(()=>otto.classList.remove("brinca"),500);clearTimeout(fuera);fuera=setTimeout(vete,1600)});
- const movil=()=>matchMedia("(max-width:899px)").matches;
+ const boton=document.createElement("button");boton.type="button";boton.className="llama-otto";
+ boton.innerHTML=`<span class="cara" aria-hidden="true">${OTTO_CARA}</span><span class="txt">Llamar a Otto</span>`;
+ document.body.append(otto,boton);
+ const dibujo=otto.querySelector(".otto-dibujo"),boca=otto.querySelector(".bocadillo"),txt=boton.querySelector(".txt");
+ const dice=(f)=>{boca.textContent=f||FRASES[Math.floor(Math.random()*FRASES.length)];boca.classList.remove("ve");void boca.offsetWidth;boca.classList.add("ve");pruuup()};
+ const brinca=()=>{otto.classList.add("brinca");setTimeout(()=>otto.classList.remove("brinca"),500)};
+ const limpia=()=>{clearTimeout(fuera);charla.forEach(clearTimeout);charla=[]};
+ const vete=()=>{limpia();otto.classList.add("vete");
+  setTimeout(()=>{otto.className="otto-visita";otto.removeAttribute("style");boca.classList.remove("ve");aqui=false;boton.classList.remove("esta");txt.textContent="Llamar a Otto";programa()},700)};
+ otto.addEventListener("click",()=>{if(!aqui||otto.classList.contains("vete"))return;dice();brinca();clearTimeout(fuera);fuera=setTimeout(vete,2600)});
  const tipos={
   /* asoma la cabeza por abajo (en el móvil, por detrás de la barra de menú) */
-  abajo(){dibujo.innerHTML=OTTO_CARA;const w=innerWidth;otto.classList.add("abajo");otto.style.left=Math.round(Math.min(w-130,Math.max(130,w*(.2+Math.random()*.6))))+"px";return 7500},
+  abajo(){dibujo.innerHTML=OTTO_CARA;const w=innerWidth;otto.classList.add("abajo");otto.style.left=Math.round(Math.min(w-190,Math.max(130,w*(.2+Math.random()*.6))))+"px";return 7500},
   /* asoma de lado, desde el borde derecho o izquierdo */
   lado(){dibujo.innerHTML=OTTO_CARA;otto.classList.add("lado",Math.random()<.5?"izq":"der");otto.style.top=Math.round(innerHeight*(.3+Math.random()*.3))+"px";return 7500},
   /* cruza la pantalla trotando, se para a saludar y sigue */
   cruza(){dibujo.innerHTML=OTTO_CUERPO;otto.classList.add("cruza",Math.random()<.5?"izq":"der");return 11000}
  };
- const aparece=()=>{
-  if(document.hidden||document.querySelector("dialog[open]")){programa(15000);return}
-  const lista=reduce?["abajo","lado"]:Object.keys(tipos),tipo=lista[Math.floor(Math.random()*lista.length)];
-  const dura=tipos[tipo]();veces++;
+ const aparece=(porBoton)=>{
+  if(aqui)return;
+  if(!porBoton&&(document.hidden||document.querySelector("dialog[open]"))){programa(15000);return}
+  clearTimeout(prox);aqui=true;
+  const lista=reduce||porBoton?["abajo","lado"]:Object.keys(tipos),tipo=lista[Math.floor(Math.random()*lista.length)];
+  const dura=tipos[tipo]();if(!porBoton)veces++;
+  otto.setAttribute("aria-hidden","false");boton.classList.add("esta");txt.textContent="¡Hola, Otto!";
   requestAnimationFrame(()=>otto.classList.add("sale"));
-  setTimeout(dice,tipo==="cruza"?4600:900);if(tipo!=="cruza")setTimeout(dice,4200);
+  if(porBoton){charla.push(setTimeout(()=>dice("¡Pruuup! ¿Me llamabas?"),700),setTimeout(dice,4300))}
+  else{charla.push(setTimeout(dice,tipo==="cruza"?4600:900));if(tipo!=="cruza")charla.push(setTimeout(dice,4200))}
   fuera=setTimeout(vete,dura);
  };
- const programa=(ms)=>{if(veces>=4)return;setTimeout(aparece,ms||(veces?45000+Math.random()*30000:15000))};
+ boton.addEventListener("click",()=>{tocado=true;
+  if(aqui&&!otto.classList.contains("vete")){limpia();dice();brinca();fuera=setTimeout(vete,4500);return}
+  if(!aqui)aparece(true);
+ });
+ const programa=(ms)=>{clearTimeout(prox);if(veces>=4)return;prox=setTimeout(()=>aparece(false),ms||(veces?45000+Math.random()*30000:15000))};
  programa();
 }
 

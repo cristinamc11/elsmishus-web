@@ -471,3 +471,15 @@ a.chapa:hover::after{transform:translateX(4px)}
  .otto-visita.cruza,.otto-visita.cruza .otto-dibujo{width:110px;height:90px}
  .bocadillo{font-size:1.05rem;padding:8px 15px}
 }
+/* botón «Llamar a Otto» */
+.llama-otto{position:fixed;z-index:54;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:7px 16px 7px 8px;background:var(--blanco);color:var(--tinta);font:inherit;font-weight:800;font-size:.9rem;box-shadow:var(--sombra-alta);cursor:pointer;transition:transform .3s var(--muelle),background .25s,color .25s}
+.llama-otto .cara{width:30px;height:30px;border-radius:50%;background:var(--arena-2);display:grid;place-items:center;overflow:hidden}
+.llama-otto .cara svg{width:20px;height:26px;margin-top:6px}
+.llama-otto .cara path{fill:var(--tinta)}.llama-otto .cara .ojo{fill:var(--crema)}.llama-otto .cara .nariz{fill:#e9a3a3}
+.llama-otto:hover{transform:translateY(-3px) rotate(-2deg)}
+.llama-otto:hover .cara svg{animation:brinco .5s var(--muelle)}
+.llama-otto:active{transform:scale(.94)}
+.llama-otto:focus-visible{outline:3px solid var(--tierra);outline-offset:3px}
+.llama-otto.esta{background:var(--tinta);color:var(--crema)}
+@media (max-width:899px){.llama-otto{right:12px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 70px);padding:5px 12px 5px 5px;font-size:.8rem}.llama-otto .cara{width:26px;height:26px}}
+@media (prefers-reduced-motion:reduce){.llama-otto,.llama-otto:hover{transform:none}.llama-otto:hover .cara svg{animation:none}}
