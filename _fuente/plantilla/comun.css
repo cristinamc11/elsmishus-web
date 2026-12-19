@@ -414,3 +414,52 @@ a.chapa:hover::after{transform:translateX(4px)}
  body[data-pagina="juega.html"] .cabpag p{font-size:.98rem;margin-top:6px;line-height:1.5}
  body[data-pagina="juega.html"] .juego canvas{height:min(58vh,420px)}
 }
+/* Otto de visita */
+.otto-visita{position:fixed;z-index:55;pointer-events:none;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.otto-visita.sale{opacity:1;pointer-events:auto}
+.otto-dibujo{display:block}
+.otto-dibujo svg{display:block;width:100%;height:100%;overflow:visible}
+.otto-visita path{fill:var(--tinta)}
+.otto-visita .nariz{fill:#e9a3a3}
+.otto-visita .ojo{fill:var(--crema);animation:parpadea 4s infinite;transform-box:fill-box;transform-origin:center}
+.otto-visita .cola{fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;transform-origin:8px 25px;animation:cola 1.6s ease-in-out infinite}
+.bocadillo{position:absolute;bottom:100%;left:50%;margin-bottom:8px;transform:translateX(-50%) scale(.4);opacity:0;white-space:nowrap;background:var(--blanco);color:var(--tinta);font-weight:800;font-size:.95rem;padding:6px 13px;border-radius:16px;box-shadow:var(--sombra);transition:transform .35s var(--muelle),opacity .25s;pointer-events:none}
+.bocadillo::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--blanco)}
+.bocadillo.ve{opacity:1;transform:translateX(-50%) scale(1)}
+/* asoma por abajo */
+.otto-visita.abajo{bottom:0;width:62px;height:80px;margin-left:-31px}
+.otto-visita.abajo .otto-dibujo{width:62px;height:80px;transform:translateY(100%);transition:transform .7s var(--muelle)}
+.otto-visita.abajo.sale .otto-dibujo{transform:translateY(24%);animation:mira 2.4s .9s ease-in-out}
+.otto-visita.abajo.vete .otto-dibujo{transform:translateY(100%);transition-duration:.4s;transition-timing-function:ease-in}
+@media (max-width:899px){.otto-visita.abajo{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 58px);z-index:59}}
+/* asoma de lado */
+.otto-visita.lado{width:62px;height:80px}
+.otto-visita.lado .otto-dibujo{width:62px;height:80px;transition:transform .7s var(--muelle)}
+.otto-visita.lado.der{right:0}.otto-visita.lado.izq{left:0}
+.otto-visita.lado.der .otto-dibujo{transform:translateX(110%) rotate(-62deg)}
+.otto-visita.lado.izq .otto-dibujo{transform:translateX(-110%) rotate(62deg)}
+.otto-visita.lado.der.sale .otto-dibujo{transform:translateX(38%) rotate(-62deg)}
+.otto-visita.lado.izq.sale .otto-dibujo{transform:translateX(-38%) rotate(62deg)}
+.otto-visita.lado.der.vete .otto-dibujo{transform:translateX(110%) rotate(-62deg)}
+.otto-visita.lado.izq.vete .otto-dibujo{transform:translateX(-110%) rotate(62deg)}
+.otto-visita.lado .bocadillo{bottom:auto;top:-34px;margin:0}
+.otto-visita.lado.der .bocadillo{left:auto;right:30px;transform:scale(.4);transform-origin:right bottom}
+.otto-visita.lado.izq .bocadillo{left:30px;transform:scale(.4);transform-origin:left bottom}
+.otto-visita.lado .bocadillo.ve{transform:scale(1)}
+.otto-visita.lado.der .bocadillo::after{left:auto;right:8px}.otto-visita.lado.izq .bocadillo::after{left:15px}
+/* cruza la pantalla */
+.otto-visita.cruza{bottom:14px;width:68px;height:56px}
+@media (max-width:899px){.otto-visita.cruza{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px)}}
+.otto-visita.cruza .otto-dibujo{width:68px;height:56px;animation:trote .32s ease-in-out infinite alternate}
+.otto-visita.cruza.der{left:-80px;animation:cruzaD 7s linear forwards}
+.otto-visita.cruza.izq{left:100%;animation:cruzaI 7s linear forwards}
+.otto-visita.cruza.izq .otto-dibujo svg{transform:scaleX(-1)}
+@keyframes cruzaD{0%{transform:translateX(0)}40%,58%{transform:translateX(calc(50vw + 46px))}100%{transform:translateX(calc(100vw + 170px))}}
+@keyframes cruzaI{0%{transform:translateX(0)}40%,58%{transform:translateX(calc(-50vw - 34px))}100%{transform:translateX(calc(-100vw - 160px))}}
+@keyframes trote{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
+@keyframes mira{0%,100%{rotate:0deg}30%{rotate:-9deg}65%{rotate:8deg}}
+.otto-visita.brinca .otto-dibujo svg{animation:brinco .5s var(--muelle)}
+@keyframes brinco{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) scaleY(1.06)}}
+.otto-visita.cruza.izq.brinca .otto-dibujo svg{animation:none}
+.otto-visita.vete{opacity:0;transition:opacity .5s .2s}
+@media (prefers-reduced-motion:reduce){.otto-visita .ojo,.otto-visita .cola,.otto-visita .otto-dibujo{animation:none!important}.otto-visita .otto-dibujo{transition:none!important}.otto-visita{transition:opacity .4s}}

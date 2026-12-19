@@ -206,6 +206,66 @@ function gatito(nav){
  coloca();addEventListener("resize",coloca);document.fonts&&document.fonts.ready.then(coloca);
 }
 
+
+/* ---------- Otto se asoma de vez en cuando y dice «¡pruuup!» ---------- */
+let audioCtx=null,tocado=false;
+["pointerdown","keydown","touchstart"].forEach(t=>addEventListener(t,()=>{tocado=true},{once:true,passive:true}));
+function pruuup(){
+ if(!tocado)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const a=audioCtx,t=a.currentTime+.02,dur=.42;
+  if(a.state==="suspended")a.resume();
+  const sal=a.createGain();sal.gain.value=0;sal.connect(a.destination);
+  sal.gain.setValueAtTime(0,t);sal.gain.linearRampToValueAtTime(.16,t+.03);
+  sal.gain.setValueAtTime(.16,t+dur-.1);sal.gain.exponentialRampToValueAtTime(.001,t+dur);
+  /* «prrr»: el volumen tiembla rápido como un ronroneo corto */
+  const trino=a.createGain();trino.gain.value=.6;trino.connect(sal);
+  const lfo=a.createOscillator(),prof=a.createGain();lfo.frequency.value=34;prof.gain.value=.4;
+  lfo.connect(prof);prof.connect(trino.gain);
+  /* «…uuup»: el tono sube al final, como una pregunta */
+  const f=a.createOscillator(),f2=a.createOscillator(),g2=a.createGain();
+  f.type="triangle";f2.type="sine";g2.gain.value=.25;
+  [[f,1],[f2,2]].forEach(([o,k])=>{const q=o.frequency;q.setValueAtTime(430*k,t);q.linearRampToValueAtTime(520*k,t+.22);q.exponentialRampToValueAtTime(980*k,t+dur)});
+  f.connect(trino);f2.connect(g2);g2.connect(trino);
+  prof.gain.setValueAtTime(.4,t+.22);prof.gain.linearRampToValueAtTime(0,t+.3);
+  [f,f2,lfo].forEach(o=>{o.start(t);o.stop(t+dur+.05)});
+ }catch(e){}
+}
+const OTTO_CUERPO='<svg viewBox="0 0 34 28"><path class="cola" d="M8.5 25.5c-5.5.5-8-4.5-4.5-8.5"/><path d="M9 27c-2.6 0-3.6-2.4-2.6-5.6C7.6 17 11 13.6 15.5 13.6H19c3.3 0 5.6 2.3 5.6 5.6V27z"/><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z"/><circle class="ojo" cx="20.6" cy="12.4" r=".95"/><circle class="ojo" cx="25.8" cy="12.4" r=".95"/></svg>';
+const OTTO_CARA='<svg viewBox="15 0 16 21"><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z"/><path d="M15 15h16v6H15z"/><circle class="ojo" cx="20.6" cy="12.4" r=".95"/><circle class="ojo" cx="25.8" cy="12.4" r=".95"/><path class="nariz" d="M22.6 14.4h1.6l-.8.9z"/></svg>';
+const FRASES=["¡Pruuup!","¡Pruuup! 🐾","¿Pruuup?","¡Mrrrp!","¡Pruuup! ¿Me adoptas?","¡Pruuup! ¿Has visto mi lata?"];
+function visitas(){
+ if(document.body.dataset.pagina==="juega.html")return;
+ let veces=0,fuera=null;
+ const otto=document.createElement("div");otto.className="otto-visita";otto.setAttribute("role","button");otto.setAttribute("aria-label","Otto, el gatito de Els Mishus");otto.tabIndex=-1;
+ otto.innerHTML='<span class="bocadillo"></span><span class="otto-dibujo"></span>';
+ document.body.append(otto);
+ const dibujo=otto.querySelector(".otto-dibujo"),boca=otto.querySelector(".bocadillo");
+ const dice=()=>{boca.textContent=FRASES[Math.floor(Math.random()*FRASES.length)];boca.classList.remove("ve");void boca.offsetWidth;boca.classList.add("ve");pruuup()};
+ const vete=()=>{otto.classList.add("vete");clearTimeout(fuera);setTimeout(()=>{otto.className="otto-visita";otto.removeAttribute("style");boca.classList.remove("ve");programa()},700)};
+ otto.addEventListener("click",()=>{if(otto.classList.contains("vete"))return;dice();otto.classList.add("brinca");setTimeout(()=>otto.classList.remove("brinca"),500);clearTimeout(fuera);fuera=setTimeout(vete,1600)});
+ const movil=()=>matchMedia("(max-width:899px)").matches;
+ const tipos={
+  /* asoma la cabeza por abajo (en el móvil, por detrás de la barra de menú) */
+  abajo(){dibujo.innerHTML=OTTO_CARA;const w=innerWidth;otto.classList.add("abajo");otto.style.left=Math.round(Math.min(w-130,Math.max(130,w*(.2+Math.random()*.6))))+"px";return 4200},
+  /* asoma de lado, desde el borde derecho o izquierdo */
+  lado(){dibujo.innerHTML=OTTO_CARA;otto.classList.add("lado",Math.random()<.5?"izq":"der");otto.style.top=Math.round(innerHeight*(.3+Math.random()*.3))+"px";return 4200},
+  /* cruza la pantalla trotando, se para a saludar y sigue */
+  cruza(){dibujo.innerHTML=OTTO_CUERPO;otto.classList.add("cruza",Math.random()<.5?"izq":"der");return 7000}
+ };
+ const aparece=()=>{
+  if(document.hidden||document.querySelector("dialog[open]")){programa(15000);return}
+  const lista=reduce?["abajo","lado"]:Object.keys(tipos),tipo=lista[Math.floor(Math.random()*lista.length)];
+  const dura=tipos[tipo]();veces++;
+  requestAnimationFrame(()=>otto.classList.add("sale"));
+  setTimeout(dice,tipo==="cruza"?3000:900);
+  fuera=setTimeout(vete,dura);
+ };
+ const programa=(ms)=>{if(veces>=4)return;setTimeout(aparece,ms||(veces?55000+Math.random()*50000:18000+Math.random()*14000))};
+ programa();
+}
+
 /* ---------- contacto ---------- */
 const RED=[["Instagram",C.instagram,"radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)",'<rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="#fff"/>'],
  ["Facebook",C.facebook,"#1877F2",'<path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.5V8H8v3.5h2V22h4V11.5h3l.5-3.5z"/>'],
@@ -246,7 +306,7 @@ function marco(){
  <footer><img src="img/logo-claro.png" alt="Els Mishus" width="126" height="46"><div>© Els Mishus · Rescate y adopción de gatos</div><div><a href="juega.html">🐾 Juega con Otto</a></div><div id="actualizado"></div></footer>
  <nav class="menu-bajo" aria-label="Principal (móvil)"><ul>${MENU.map(([u,,c,i])=>`<li><a href="${u}"${cur(u)}>${svg(i)}${c}</a></li>`).join("")}</ul></nav>`);
  liquido($(".menu-alto"),"gotaAlta");gatito($(".menu-alto"));liquido($(".menu-bajo"),"gotaBaja");
- huellas();revela();inclina();
+ huellas();revela();inclina();visitas();
 }
 function carga(listo){
  fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D={enAdopcion:[],adoptados:[],...d};
