@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T22:48+00:00",
+ "actualizado": "2026-12-19T23:13+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -18,9 +18,9 @@
     "Zeus"
    ],
    "fotos": [
-    "fotos/01fd7d0fa4a828b4.jpg"
+    "fotos/d248794396abcb5a.jpg"
    ],
-   "foto": "fotos/01fd7d0fa4a828b4.jpg"
+   "foto": "fotos/d248794396abcb5a.jpg"
   },
   {
    "id": "7520a8b114",
@@ -38,9 +38,12 @@
     "Nala"
    ],
    "fotos": [
-    "fotos/1310d87155e7ec6f.jpg"
+    "fotos/5e7fd747c5bbe1e6.jpg",
+    "fotos/990e754a778713dc.jpg",
+    "fotos/738f70e9d6594ae2.jpg",
+    "fotos/f7e47d713848d165.jpg"
    ],
-   "foto": "fotos/1310d87155e7ec6f.jpg"
+   "foto": "fotos/5e7fd747c5bbe1e6.jpg"
   },
   {
    "id": "e5da65a265",
@@ -69,7 +72,7 @@
    "edad": "",
    "color": "Atrigrado",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "Muy timida",
    "juntos": [
@@ -78,9 +81,10 @@
     "Zeus"
    ],
    "fotos": [
-    "fotos/f6a4cb5fdb7275a1.jpg"
+    "fotos/c94a6a08d55a7e81.jpg",
+    "fotos/b5c6a37027da9efe.jpg"
    ],
-   "foto": "fotos/f6a4cb5fdb7275a1.jpg"
+   "foto": "fotos/c94a6a08d55a7e81.jpg"
   },
   {
    "id": "6bf7d54dc0",
@@ -643,6 +647,10 @@
    "foto": "fotos/30e09660e6560a6e.jpg"
   },
   {
+   "nombre": "Rosi",
+   "foto": "fotos/410c3133cf72f3df.jpg"
+  },
+  {
    "nombre": "Simba",
    "foto": "fotos/5affb774ac1a8f04.jpg"
   },
@@ -713,6 +721,10 @@
   {
    "nombre": "Trufa",
    "foto": "fotos/e8ce4cb46c8e2bed.jpg"
+  },
+  {
+   "nombre": "Pinkie",
+   "foto": "fotos/aa553ee9962a454a.jpg"
   },
   {
    "nombre": "Bimba",
@@ -857,8 +869,12 @@
   {
    "nombre": "Lua",
    "foto": "fotos/e1744c23e7d993f0.jpg"
+  },
+  {
+   "nombre": "Zazil",
+   "foto": "fotos/0596ec2f1800bf3a.jpg"
   }
  ],
- "totalAdoptados": 173,
- "totalRescatados": 205
+ "totalAdoptados": 174,
+ "totalRescatados": 206
 }
