@@ -137,7 +137,11 @@ const yJunto=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" y "+l[l.length-
 function felices(el,max=99){
  const u=[];
  D.adoptados.filter(g=>foto(g.foto)).forEach(g=>{const ult=u[u.length-1];if(g.pack&&ult&&ult[0].pack===g.pack)ult.push(g);else u.push([g])});
- el.innerHTML=u.slice(0,max).map(p=>p.length<2
+ let sel=u;
+ if(u.length>max){/* en la portada: mezcla adopciones sueltas y conjuntas para que se vean las dos */
+  const sol=u.filter(p=>p.length<2),jun=u.filter(p=>p.length>1);sel=[];
+  while(sel.length<max&&(sol.length||jun.length)){if(sol.length)sel.push(sol.shift());if(jun.length&&sel.length<max)sel.push(jun.shift())}}
+ el.innerHTML=sel.slice(0,max).map(p=>p.length<2
   ?`<div class="feliz"><img src="${esc(p[0].foto)}" alt="${esc(p[0].nombre)}" loading="lazy" decoding="async"><b>${esc(p[0].nombre)}</b></div>`
   :`<div class="feliz pack n${Math.min(p.length,4)}"><div class="abrazo">${p.slice(0,4).map((g,k)=>`<img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" decoding="async" style="--k:${k}">`).join("")}<span class="corazon" aria-hidden="true">${svg("nosotros")}</span></div><b>${esc(yJunto(p.map(g=>g.nombre)))}</b><span class="juntos">Adoptados juntos</span></div>`).join("");
 }
