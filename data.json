@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-20T01:21+00:00",
+ "actualizado": "2026-12-20T13:25+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
    "nombre": "Bastet",
    "estado": "En adopción",
    "sexo": "Hembra",
-   "edad": "",
+   "edad": "4 años",
    "color": "Negro",
    "felv": "Negativo",
    "esterilizado": "",
@@ -27,7 +27,7 @@
    "nombre": "Bianca",
    "estado": "En adopción",
    "sexo": "Hembra",
-   "edad": "",
+   "edad": "4 años",
    "color": "Blanco & Negro",
    "felv": "Negativo",
    "esterilizado": "",
@@ -69,7 +69,7 @@
    "nombre": "Bruna",
    "estado": "En adopción",
    "sexo": "Hembra",
-   "edad": "",
+   "edad": "4 años",
    "color": "Atrigrado",
    "felv": "Negativo",
    "esterilizado": "Sí",
@@ -144,7 +144,7 @@
    "nombre": "Helios",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "4 años",
    "color": "Rubio",
    "felv": "Negativo",
    "esterilizado": "",
@@ -164,7 +164,7 @@
    "nombre": "Jerry",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "3 años",
    "color": "Siames/Atrigrado",
    "felv": "Negativo",
    "esterilizado": "",
@@ -183,7 +183,7 @@
    "nombre": "Juanito",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "10 meses",
    "color": "",
    "felv": "Negativo",
    "esterilizado": "Sí",
@@ -255,7 +255,7 @@
    "nombre": "Lucca",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "4 años",
    "color": "Blanco & Negro",
    "felv": "Negativo",
    "esterilizado": "Sí",
@@ -275,7 +275,7 @@
    "nombre": "Mimi",
    "estado": "En adopción",
    "sexo": "Hembra",
-   "edad": "",
+   "edad": "3 años",
    "color": "Atrigrado",
    "felv": "Negativo",
    "esterilizado": "",
@@ -283,16 +283,16 @@
    "caracter": "",
    "juntos": [],
    "fotos": [
-    "fotos/31fac7d1e3e42529.jpg"
+    "fotos/769e752626c91248.jpg"
    ],
-   "foto": "fotos/31fac7d1e3e42529.jpg"
+   "foto": "fotos/769e752626c91248.jpg"
   },
   {
    "id": "e0a9cc62d1",
    "nombre": "Murri",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "6 años",
    "color": "",
    "felv": "Negativo",
    "esterilizado": "Sí",
@@ -385,7 +385,7 @@
    "nombre": "Tom",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "3 años",
    "color": "Blanco & Atigrado",
    "felv": "Negativo",
    "esterilizado": "",
@@ -421,7 +421,7 @@
    "nombre": "Tristan",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "3 años",
    "color": "Blanco & Rubio",
    "felv": "Negativo",
    "esterilizado": "Sí",
@@ -438,7 +438,7 @@
    "nombre": "Ulises",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "9 años",
    "color": "",
    "felv": "Positivo FeLV",
    "esterilizado": "Sí",
@@ -455,7 +455,7 @@
    "nombre": "Vida",
    "estado": "En adopción",
    "sexo": "Hembra",
-   "edad": "",
+   "edad": "3 años",
    "color": "Blanco & Gris",
    "felv": "Negativo",
    "esterilizado": "Sí",
@@ -491,7 +491,7 @@
    "nombre": "Zeus",
    "estado": "En adopción",
    "sexo": "Macho",
-   "edad": "",
+   "edad": "10 años",
    "color": "Atrigrado",
    "felv": "Negativo",
    "esterilizado": "",
@@ -503,9 +503,9 @@
     "Helios"
    ],
    "fotos": [
-    "fotos/3e4c3f0ccdd8e845.jpg"
+    "fotos/3b2af9de2fee0a4c.jpg"
    ],
-   "foto": "fotos/3e4c3f0ccdd8e845.jpg"
+   "foto": "fotos/3b2af9de2fee0a4c.jpg"
   }
  ],
  "adoptados": [
