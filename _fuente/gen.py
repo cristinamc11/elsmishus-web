@@ -13,7 +13,7 @@ idx=open(d/'index.html').read()
 trabajo=re.search(r'<div class="trabajo" data-tilt>.*?</div>\n <div class="banda',idx,re.S).group(0)[:-len('\n <div class="banda')]
 
 page('acerca-de.html','Acerca de','Quiénes somos y cómo trabajamos en Els Mishus: rescate, acogidas y método CER.',
-cab('Acerca de','¿Quiénes <span class="subraya"><span>somos</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C40 5 90 4 196 10"/></svg></span>?','O el lío en el que me he metido por amor a los gatos (spoiler: no me arrepiento).')+'''
+cab('Acerca de','¿Quién hay detrás de esta <span class="subraya"><span>locura gatuna</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C40 5 90 4 196 10"/></svg></span>?','O el lío en el que me he metido por amor a los gatos (spoiler: no me arrepiento).')+'''
 <section style="padding-top:20px"><div class="wrap dos">
  <div class="texto">
   <p data-r>Nací (o me metí en este tinglado) por un defecto de fábrica: soy incapaz de mirar hacia otro lado cuando un gato lo necesita.</p>
