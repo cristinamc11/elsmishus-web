@@ -525,3 +525,6 @@ a.chapa:hover::after{transform:translateX(4px)}
 .duo .d2{width:58%;position:absolute;right:0;bottom:0;transform:rotate(3deg);z-index:2}
 .duo-corazon{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);width:54px;height:54px;border-radius:50%;background:var(--blanco);color:var(--tierra);display:grid;place-items:center;font-size:1.7rem;box-shadow:var(--sombra)}
 @media (hover:hover){.duo img{transition:transform .5s var(--muelle)}.duo:hover .d1{transform:rotate(-6deg) translateX(-6px)}.duo:hover .d2{transform:rotate(5deg) translateX(6px)}}
+.dos.arriba{align-items:start}
+.dos.arriba .texto>p:first-child{margin-top:0}
+body[data-pagina="acerca-de.html"] .cabpag{padding-bottom:22px}
