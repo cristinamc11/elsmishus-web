@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T00:52+00:00",
+ "actualizado": "2026-12-20T01:02+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -104,6 +104,23 @@
    "foto": "fotos/ec40997a0b7e2a0e.jpg"
   },
   {
+   "id": "b53b313496",
+   "nombre": "Erika",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "3 meses",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "No",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "fotos": [
+    "fotos/d7728bb7b9105611.jpg"
+   ],
+   "foto": "fotos/d7728bb7b9105611.jpg"
+  },
+  {
    "id": "8864a99a76",
    "nombre": "Filippo",
    "estado": "En adopción",
@@ -165,16 +182,18 @@
    "id": "abd6d4f1a8",
    "nombre": "Juanito",
    "estado": "En adopción",
-   "sexo": "",
+   "sexo": "Macho",
    "edad": "",
    "color": "",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [],
-   "fotos": [],
-   "foto": ""
+   "fotos": [
+    "fotos/0bec0ec524b697c2.jpg"
+   ],
+   "foto": "fotos/0bec0ec524b697c2.jpg"
   },
   {
    "id": "8904d38a67",
@@ -226,8 +245,10 @@
    "compatibleGatos": "",
    "caracter": "",
    "juntos": [],
-   "fotos": [],
-   "foto": ""
+   "fotos": [
+    "fotos/301f5e90c5745644.jpg"
+   ],
+   "foto": "fotos/301f5e90c5745644.jpg"
   },
   {
    "id": "d674808c59",
@@ -1041,5 +1062,5 @@
   }
  ],
  "totalAdoptados": 174,
- "totalRescatados": 210
+ "totalRescatados": 211
 }
