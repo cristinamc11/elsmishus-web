@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T00:19+00:00",
+ "actualizado": "2026-12-20T00:52+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -104,6 +104,25 @@
    "foto": "fotos/ec40997a0b7e2a0e.jpg"
   },
   {
+   "id": "8864a99a76",
+   "nombre": "Filippo",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "17 meses",
+   "color": "",
+   "felv": "Positivo FeLV",
+   "esterilizado": "Sí",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "fotos": [
+    "fotos/8a2c1a5610824201.jpg",
+    "fotos/043f3e064a07c71f.jpg",
+    "fotos/d6faea53abe2ec24.jpg"
+   ],
+   "foto": "fotos/8a2c1a5610824201.jpg"
+  },
+  {
    "id": "614f5caf6c",
    "nombre": "Helios",
    "estado": "En adopción",
@@ -119,9 +138,9 @@
     "Bastet"
    ],
    "fotos": [
-    "fotos/3674c7ddd5e1423e.jpg"
+    "fotos/22030a0d071a92aa.jpg"
    ],
-   "foto": "fotos/3674c7ddd5e1423e.jpg"
+   "foto": "fotos/22030a0d071a92aa.jpg"
   },
   {
    "id": "216eb5a93a",
@@ -158,6 +177,27 @@
    "foto": ""
   },
   {
+   "id": "8904d38a67",
+   "nombre": "Kio",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "1 año",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "Sí",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [
+    "Sai"
+   ],
+   "fotos": [
+    "fotos/349d55bc8d6fca2c.jpg",
+    "fotos/7ec72166885d6992.jpg",
+    "fotos/eda4eca529a5b87f.jpg"
+   ],
+   "foto": "fotos/349d55bc8d6fca2c.jpg"
+  },
+  {
    "id": "89c3b97533",
    "nombre": "Leo",
    "estado": "En adopción",
@@ -173,6 +213,21 @@
     "fotos/5dcd8497ee9b8def.jpg"
    ],
    "foto": "fotos/5dcd8497ee9b8def.jpg"
+  },
+  {
+   "id": "3f9d986517",
+   "nombre": "Lidia",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "6 meses",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "No",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "fotos": [],
+   "foto": ""
   },
   {
    "id": "d674808c59",
@@ -212,6 +267,24 @@
    "foto": "fotos/31fac7d1e3e42529.jpg"
   },
   {
+   "id": "e0a9cc62d1",
+   "nombre": "Murri",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "Sí",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "fotos": [
+    "fotos/dd4709c7833b90a9.jpg",
+    "fotos/eadadd5edafd8044.jpg"
+   ],
+   "foto": "fotos/dd4709c7833b90a9.jpg"
+  },
+  {
    "id": "116bde4366",
    "nombre": "Nala",
    "estado": "En adopción",
@@ -232,6 +305,23 @@
    "foto": "fotos/18581e2309ac209e.jpg"
   },
   {
+   "id": "90871e3547",
+   "nombre": "Peke",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "6 meses",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "No",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "fotos": [
+    "fotos/814e855e4d1415ba.jpg"
+   ],
+   "foto": "fotos/814e855e4d1415ba.jpg"
+  },
+  {
    "id": "6663dd09e6",
    "nombre": "Pili",
    "estado": "En adopción",
@@ -247,6 +337,27 @@
     "fotos/243b7bddd6673bf6.jpg"
    ],
    "foto": "fotos/243b7bddd6673bf6.jpg"
+  },
+  {
+   "id": "61649d7ca4",
+   "nombre": "Sai",
+   "estado": "En adopción",
+   "sexo": "Hembra",
+   "edad": "1 año",
+   "color": "",
+   "felv": "Negativo",
+   "esterilizado": "Sí",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [
+    "Kio"
+   ],
+   "fotos": [
+    "fotos/b9be083fd81f2cf3.jpg",
+    "fotos/7ec72166885d6992.jpg",
+    "fotos/eda4eca529a5b87f.jpg"
+   ],
+   "foto": "fotos/b9be083fd81f2cf3.jpg"
   },
   {
    "id": "5de0a3e776",
@@ -302,6 +413,23 @@
    "foto": "fotos/608eed22aac38867.jpg"
   },
   {
+   "id": "b78b364478",
+   "nombre": "Ulises",
+   "estado": "En adopción",
+   "sexo": "Macho",
+   "edad": "",
+   "color": "",
+   "felv": "Positivo FeLV",
+   "esterilizado": "Sí",
+   "compatibleGatos": "",
+   "caracter": "",
+   "juntos": [],
+   "fotos": [
+    "fotos/112b93057767262d.jpg"
+   ],
+   "foto": "fotos/112b93057767262d.jpg"
+  },
+  {
    "id": "3c8b673f9d",
    "nombre": "Vida",
    "estado": "En adopción",
@@ -324,16 +452,18 @@
    "id": "afbf4954a7",
    "nombre": "Willy",
    "estado": "En adopción",
-   "sexo": "",
-   "edad": "",
+   "sexo": "Macho",
+   "edad": "9 meses",
    "color": "",
    "felv": "Negativo",
-   "esterilizado": "",
+   "esterilizado": "Sí",
    "compatibleGatos": "Sí",
    "caracter": "",
    "juntos": [],
-   "fotos": [],
-   "foto": ""
+   "fotos": [
+    "fotos/d6787ebae93fdd0b.jpg"
+   ],
+   "foto": "fotos/d6787ebae93fdd0b.jpg"
   },
   {
    "id": "34012d1c30",
@@ -911,5 +1041,5 @@
   }
  ],
  "totalAdoptados": 174,
- "totalRescatados": 206
+ "totalRescatados": 210
 }
