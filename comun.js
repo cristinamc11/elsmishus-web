@@ -28,6 +28,7 @@ const guarda={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
  sget:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},sset:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const sexoTxt=g=>g.sexo==="Hembra"?"Hembra":g.sexo==="Macho"?"Macho":"";
+const sexoIco=g=>g.sexo==="Hembra"||g.sexo==="Macho"?`<i class="sx ${g.sexo==="Hembra"?"h":"m"}" role="img" aria-label="${g.sexo}" title="${g.sexo}">${svg(g.sexo==="Hembra"?"hembra":"macho")}</i>`:"";
 const img=(g,alt)=>foto(g.foto)?`<img src="${esc(g.foto)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:`<span class="inicial">${esc((g.nombre||"?").charAt(0).toUpperCase())}</span>`;
 let D={enAdopcion:[],adoptados:[],totalAdoptados:0,totalRescatados:0};
 
@@ -42,6 +43,8 @@ const I={
  blog:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12h7M8.5 15.5h7"/>',
  tienda:'<path d="M4 8h16l-1.2 11.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 16.5s-2.5-1.5-2.5-3.2a1.3 1.3 0 0 1 2.5-.6 1.3 1.3 0 0 1 2.5.6c0 1.7-2.5 3.2-2.5 3.2z"/>',
  camara:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ hembra:'<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/>',
+ macho:'<circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/>',
  flechas:'<path d="m9 7-5 5 5 5M15 7l5 5-5 5"/>'
 };
 const svg=(k,cls="")=>`<svg viewBox="0 0 24 24" aria-hidden="true"${cls?` class="${cls}"`:""}>${I[k]}</svg>`;
@@ -76,9 +79,9 @@ function activaCarrusel(c){
  c.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();ve(actual()-1)}else if(e.key==="ArrowRight"){e.preventDefault();ve(actual()+1)}});
 }
 function tarjeta(g,i,n){
- const sub=[sexoTxt(g),g.edad].filter(Boolean).join(" · ");
+ const sub=[g.edad].filter(Boolean).join(" · ");
  const sello=g.estado==="Reservado"?'<span class="sello res">Reservado</span>':g.juntos.length?`<span class="sello">Va con ${esc(g.juntos.join(", "))}</span>`:"";
- return `<button class="gato" data-i="${i}" data-r style="--i:${n%4}" aria-label="Conocer a ${esc(g.nombre)}"><div class="marco">${img(g,"Foto de "+g.nombre)}${sello}${fotosDe(g).length>1?`<span class="nfotos" aria-label="${fotosDe(g).length} fotos">${svg("camara")}${fotosDe(g).length}</span>`:""}<span class="frase">${esc(frase(g))}</span></div><div class="pie"><b>${esc(g.nombre)}</b>${sub?`<span>${esc(sub)}</span>`:""}</div></button>`;
+ return `<button class="gato" data-i="${i}" data-r style="--i:${n%4}" aria-label="Conocer a ${esc(g.nombre)}"><div class="marco">${img(g,"Foto de "+g.nombre)}${sello}${fotosDe(g).length>1?`<span class="nfotos" aria-label="${fotosDe(g).length} fotos">${svg("camara")}${fotosDe(g).length}</span>`:""}<span class="frase">${esc(frase(g))}</span></div><div class="pie"><b>${esc(g.nombre)}${sexoIco(g)}</b>${sub?`<span>${esc(sub)}</span>`:""}</div></button>`;
 }
 let estadoFiltro={};
 function rejilla(el,max){
