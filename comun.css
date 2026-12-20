@@ -517,3 +517,11 @@ a.chapa:hover::after{transform:translateX(4px)}
 .felices.todos .pack.n3 .abrazo img{width:min(40%,128px)}
 .felices.todos .pack.n4 .abrazo img{width:min(34%,112px)}
 @media (prefers-reduced-motion:reduce){.abrazo .corazon{animation:none}.abrazo img{transition:none}}
+
+/* Quiénes somos: dos fotos combinadas, enteras (sin recortar) */
+.duo{position:relative;padding:0 0 18% 0;max-width:520px;margin-inline:auto;width:100%}
+.duo img{display:block;height:auto;border-radius:26px;border:6px solid var(--blanco);box-shadow:var(--sombra-alta);background:var(--arena-2)}
+.duo .d1{width:56%;transform:rotate(-3.5deg);position:relative;z-index:1}
+.duo .d2{width:58%;position:absolute;right:0;bottom:0;transform:rotate(3deg);z-index:2}
+.duo-corazon{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);width:54px;height:54px;border-radius:50%;background:var(--blanco);color:var(--tierra);display:grid;place-items:center;font-size:1.7rem;box-shadow:var(--sombra)}
+@media (hover:hover){.duo img{transition:transform .5s var(--muelle)}.duo:hover .d1{transform:rotate(-6deg) translateX(-6px)}.duo:hover .d2{transform:rotate(5deg) translateX(6px)}}

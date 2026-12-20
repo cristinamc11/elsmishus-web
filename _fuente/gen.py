@@ -21,7 +21,7 @@ cab('Acerca de','¿Quiénes <span class="subraya"><span>somos</span><svg viewBox
   <p data-r>Aquí la junta directiva la forman los gatos, exigiendo su lata a grito pelado y sin aceptar excusas. Y detrás hay una sola persona llenando barriguitas en las colonias y en el refugio, gestionando rescates, limpiando areneros a ritmo de maratón, respondiendo mensajes a deshoras (a veces tardo un poco en responder, y os pido disculpas, pero primero van los gatos) y haciendo malabarismos para llegar a todo.</p>
   <p data-r>Sí, esto es una locura. Pero cuando el gato que llegó con un hilo de vida se recupera, y el que llegó aterrorizado decide encender el motor del ronroneo, te das cuenta de que no cambiarías esta locura por nada del mundo.</p>
  </div>
- <div class="foto-org" data-r><img src="img/portada.jpg" alt="Gato rescatado por Els Mishus" loading="lazy"></div>
+ <div class="duo" data-r><img class="d1" src="img/somos-1.jpg" alt="Cristina con un gato negro en brazos, mejilla con mejilla" loading="lazy"><img class="d2" src="img/somos-2.jpg" alt="Cristina abrazando a un gato atigrado en el veterinario" loading="lazy"><span class="duo-corazon" aria-hidden="true">♥</span></div>
 </div></section>
 '''+OLA+'''
 <section class="fondo"><div class="wrap">
