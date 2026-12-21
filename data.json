@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T13:25+00:00",
+ "actualizado": "2026-12-21T18:13+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -514,6 +514,10 @@
    "foto": "fotos/1594816eb45a2570.jpg"
   },
   {
+   "nombre": "Vieji",
+   "foto": "fotos/decfad4d6270d4a4.jpg"
+  },
+  {
    "nombre": "Baltasar",
    "foto": "fotos/9ef423eb55bf9e71.jpg"
   },
@@ -542,18 +546,24 @@
    "foto": "fotos/9e89fc9d03f85c33.jpg"
   },
   {
+   "nombre": ".",
+   "foto": "fotos/3bbc860536975adc.jpg",
+   "pack": 1
+  },
+  {
    "nombre": "Mican",
-   "foto": "fotos/85ed280c9b9d884c.jpg"
+   "foto": "fotos/85ed280c9b9d884c.jpg",
+   "pack": 1
   },
   {
    "nombre": "Banane",
    "foto": "fotos/66fb833bc05df546.jpg",
-   "pack": 1
+   "pack": 2
   },
   {
    "nombre": "Mochi",
    "foto": "fotos/8bc80516b16470d7.jpg",
-   "pack": 1
+   "pack": 2
   },
   {
    "nombre": "Grisito",
@@ -562,12 +572,12 @@
   {
    "nombre": "Luna",
    "foto": "fotos/901051fbbf7171dc.jpg",
-   "pack": 2
+   "pack": 3
   },
   {
    "nombre": "Miel",
    "foto": "fotos/f82f71fcd43edc3a.jpg",
-   "pack": 2
+   "pack": 3
   },
   {
    "nombre": "Onyx",
@@ -576,27 +586,27 @@
   {
    "nombre": "Freyja",
    "foto": "fotos/57dc62a7b0a17e3f.jpg",
-   "pack": 3
+   "pack": 4
   },
   {
    "nombre": "Leia",
    "foto": "fotos/f3dc473a8326ff12.jpg",
-   "pack": 3
+   "pack": 4
   },
   {
    "nombre": "Dau",
    "foto": "fotos/0f905bb1b0ca87be.jpg",
-   "pack": 4
+   "pack": 5
   },
   {
    "nombre": "Turró",
    "foto": "fotos/81ce6b8b1c855d7c.jpg",
-   "pack": 4
+   "pack": 5
   },
   {
    "nombre": "Mel",
    "foto": "fotos/0295f716be1eb2e9.jpg",
-   "pack": 4
+   "pack": 5
   },
   {
    "nombre": "Cuba",
@@ -605,12 +615,12 @@
   {
    "nombre": "Maya",
    "foto": "fotos/3250f216fcbdcda6.jpg",
-   "pack": 5
+   "pack": 6
   },
   {
    "nombre": "Isis",
    "foto": "fotos/e3bc7ddf38c74483.jpg",
-   "pack": 5
+   "pack": 6
   },
   {
    "nombre": "Sara",
@@ -623,12 +633,12 @@
   {
    "nombre": "Alvin",
    "foto": "fotos/bed97ffadbad854b.jpg",
-   "pack": 6
+   "pack": 7
   },
   {
    "nombre": "Emily",
    "foto": "fotos/d4ad0fd654a2c395.jpg",
-   "pack": 6
+   "pack": 7
   },
   {
    "nombre": "Rin",
@@ -681,46 +691,50 @@
   {
    "nombre": "Loki",
    "foto": "fotos/88b3326aae379a30.jpg",
-   "pack": 7
+   "pack": 8
   },
   {
    "nombre": "Yue",
    "foto": "fotos/0cef05e41f6eb31d.jpg",
-   "pack": 7
+   "pack": 8
   },
   {
    "nombre": "Tanuki",
    "foto": "fotos/7730a2067f7ce3c6.jpg",
-   "pack": 8
+   "pack": 9
   },
   {
    "nombre": "Teo",
    "foto": "fotos/af2fddb56c0990ab.jpg",
-   "pack": 8
+   "pack": 9
   },
   {
    "nombre": "Loki",
    "foto": "fotos/7bf53361b5dc1a9d.jpg",
-   "pack": 9
+   "pack": 10
   },
   {
    "nombre": "Thor",
    "foto": "fotos/9a8940f2958f2bf4.jpg",
-   "pack": 9
+   "pack": 10
   },
   {
    "nombre": "Coco",
    "foto": "fotos/29e67e673a03de22.jpg",
-   "pack": 10
+   "pack": 11
   },
   {
    "nombre": "Channel",
    "foto": "fotos/c0f84ac6dd000485.jpg",
-   "pack": 10
+   "pack": 11
   },
   {
    "nombre": "Zazil",
    "foto": "fotos/0596ec2f1800bf3a.jpg"
+  },
+  {
+   "nombre": "Maricarmen",
+   "foto": "fotos/abd9aa35910cb95e.jpg"
   },
   {
    "nombre": "Llamp",
@@ -869,72 +883,72 @@
   {
    "nombre": "Mia",
    "foto": "fotos/1af67e1fbbe6d38f.jpg",
-   "pack": 11
+   "pack": 12
   },
   {
    "nombre": "Luffy",
    "foto": "fotos/d07ce95872df5af1.jpg",
-   "pack": 11
+   "pack": 12
   },
   {
    "nombre": "Ava",
    "foto": "fotos/14a9fc26133de33e.jpg",
-   "pack": 12
+   "pack": 13
   },
   {
    "nombre": "Frida",
    "foto": "fotos/f84bea2c4e17bc79.jpg",
-   "pack": 12
+   "pack": 13
   },
   {
    "nombre": "Yuri",
    "foto": "fotos/b0dc1a4c885f2428.jpg",
-   "pack": 13
+   "pack": 14
   },
   {
    "nombre": "Akira",
    "foto": "fotos/48c48a1475c0df3c.jpg",
-   "pack": 13
+   "pack": 14
   },
   {
    "nombre": "Nala",
    "foto": "fotos/da1bfd93daadf8ae.jpg",
-   "pack": 14
+   "pack": 15
   },
   {
    "nombre": "Simba",
    "foto": "fotos/8260245a78551094.jpg",
-   "pack": 14
+   "pack": 15
   },
   {
    "nombre": "Simba",
    "foto": "fotos/2929e6eb4dd57011.jpg",
-   "pack": 15
+   "pack": 16
   },
   {
    "nombre": "Emelie",
    "foto": "fotos/28b6dd69512e0459.jpg",
-   "pack": 15
+   "pack": 16
   },
   {
    "nombre": "Newt",
    "foto": "fotos/23f85fa26530d564.jpg",
-   "pack": 16
+   "pack": 17
   },
   {
    "nombre": "Jacob",
    "foto": "fotos/d4deada0a6f24368.jpg",
-   "pack": 16
+   "pack": 17
   },
   {
    "nombre": "Fura",
    "foto": "fotos/a8d98215b3232837.jpg",
-   "pack": 17
+   "pack": 18
   },
   {
    "nombre": "Murri",
    "foto": "fotos/058d9c9def1ab817.jpg",
-   "pack": 17
+   "pack": 18
   },
   {
    "nombre": "Félix",
@@ -971,12 +985,12 @@
   {
    "nombre": "Pancho",
    "foto": "fotos/9cfa38c71913086d.jpg",
-   "pack": 18
+   "pack": 19
   },
   {
    "nombre": "Tina",
    "foto": "fotos/c239575bf86959a6.jpg",
-   "pack": 18
+   "pack": 19
   },
   {
    "nombre": "Meg",
@@ -1011,6 +1025,16 @@
    "foto": "fotos/cd297c25b6b29ac7.jpg"
   },
   {
+   "nombre": ".",
+   "foto": "fotos/31f7089895d73624.jpg",
+   "pack": 20
+  },
+  {
+   "nombre": ".",
+   "foto": "fotos/fc2d274c299965cd.jpg",
+   "pack": 20
+  },
+  {
    "nombre": "Merlí",
    "foto": "fotos/28950817a1b17adf.jpg"
   },
@@ -1029,12 +1053,12 @@
   {
    "nombre": "Minerva",
    "foto": "fotos/587c8794878a1a3d.jpg",
-   "pack": 19
+   "pack": 21
   },
   {
    "nombre": "Syvil",
    "foto": "fotos/d7c4650d04e3dfc9.jpg",
-   "pack": 19
+   "pack": 21
   },
   {
    "nombre": "Mochi",
@@ -1061,6 +1085,6 @@
    "foto": "fotos/28a6f6bdd3f9bb36.jpg"
   }
  ],
- "totalAdoptados": 174,
- "totalRescatados": 211
+ "totalAdoptados": 177,
+ "totalRescatados": 214
 }
