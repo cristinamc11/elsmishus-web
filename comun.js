@@ -355,7 +355,7 @@ function marco(){
  document.body.insertAdjacentHTML("beforeend",`<section id="contacto" class="contactar"><div class="wrap"><div data-r>${formulario()}</div>
  <div data-r><span class="antetitulo"><svg viewBox="0 0 24 24">${HUELLA}</svg>Hablemos</span><h2>Contáctanos</h2><p style="margin-top:14px;font-size:1.1rem"><a href="${esc(mail("Información gatuna"))}">${esc(C.email)}</a><br><a href="${esc(wa("¡Hola Els Mishus!"))}" target="_blank" rel="noopener">${esc(C.telefono)}</a></p>
  <p class="nota" style="margin-top:12px">Somos pocas manos y muchos gatos: si tardamos en contestar es que alguien estaba exigiendo su lata. ¡Respondemos seguro!</p><div class="redes">${redes()}</div></div></div></section>
- <footer><img src="img/logo-claro.png" alt="Els Mishus" width="126" height="46"><div>© Els Mishus · Rescate y adopción de gatos</div><div><a href="juega.html">🐾 Juega con Otto</a></div><div id="actualizado"></div></footer>
+ <footer><img src="img/logo-claro.png" alt="Els Mishus" width="126" height="46"><div>© Els Mishus · Rescate y adopción de gatos</div><div><a href="agradecimientos.html">Empresas solidarias</a> · <a href="juega.html">🐾 Juega con Otto</a></div><div id="actualizado"></div></footer>
  <nav class="menu-bajo" aria-label="Principal (móvil)"><ul>${MENU.map(([u,,c,i])=>`<li><a href="${u}"${cur(u)}>${svg(i)}${c}</a></li>`).join("")}</ul></nav>`);
  liquido($(".menu-alto"),"gotaAlta");gatito($(".menu-alto"));liquido($(".menu-bajo"),"gotaBaja");
  huellas();revela();inclina();visitas();

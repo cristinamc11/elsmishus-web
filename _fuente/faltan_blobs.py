@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lista los /_blob/<id> de las fotos de gatos que se publican (en adopción, reservados, adoptados)
+"""Lista (con 3.er argumento opcional: export de empresas, también los logos) los /_blob/<id> de las fotos de gatos que se publican (en adopción, reservados, adoptados)
 que aún no están en la carpeta de blobs. Uso: python3 -I faltan_blobs.py <export> <carpeta_blobs>"""
 import json, pathlib, re, sys
 
@@ -24,5 +24,13 @@ for g in lee(sys.argv[1]):
         urls += [u for u in (g.get("fotosExtra") or [])[:6] if isinstance(u, str)]
     for u in urls:
         m = re.match(r"/_blob/([0-9a-f]+)$", u)
+        if m and not list(carpeta.glob(m.group(1) + ".*")):
+            print(m.group(1))
+
+if len(sys.argv) > 3:
+    for e in lee(sys.argv[3]):
+        if (e.get("mostrar") or "").strip() == "No" or not (e.get("nombre") or "").strip():
+            continue
+        m = re.match(r"/_blob/([0-9a-f]+)$", e.get("foto") or "")
         if m and not list(carpeta.glob(m.group(1) + ".*")):
             print(m.group(1))

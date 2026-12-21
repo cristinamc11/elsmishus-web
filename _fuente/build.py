@@ -2,7 +2,7 @@
 """Genera la web pública de Els Mishus a partir del registro (colección «gatos»
 del artefacto Gestión Els Mishus, exportada con db_list as_file).
 
-Uso: python3 -I build.py <export_gatos.txt> <plantilla_dir> <salida_dir>
+Uso: python3 -I build.py <export_gatos.txt> <plantilla_dir> <salida_dir> [carpeta_blobs] [export_empresas.txt]
 
 Solo publica datos pensados para el público: nunca adoptantes, acogidas,
 ubicación, microchip ni notas internas.
@@ -71,7 +71,7 @@ def guarda_fotos(d, out):
     return lista
 
 
-def guarda_url(f, out):
+def guarda_url(f, out, carpeta="fotos"):
     b = re.match(r"/_blob/([0-9a-f]+)$", f)
     if b:
         hallado = sorted(BLOBS.glob(b.group(1) + ".*")) if BLOBS else []
@@ -87,9 +87,9 @@ def guarda_url(f, out):
         ext = {"jpeg": "jpg"}.get(m.group(1), m.group(1))
         datos = base64.b64decode(m.group(2))
     nombre = hashlib.sha1(datos).hexdigest()[:16] + "." + ext
-    (out / "fotos").mkdir(parents=True, exist_ok=True)
-    (out / "fotos" / nombre).write_bytes(datos)
-    return "fotos/" + nombre
+    (out / carpeta).mkdir(parents=True, exist_ok=True)
+    (out / carpeta / nombre).write_bytes(datos)
+    return carpeta + "/" + nombre
 
 
 def si_no(v):
@@ -97,7 +97,7 @@ def si_no(v):
     return "Sí" if v.startswith("s") else "No" if v.startswith("n") else ""
 
 
-def main(src, plantilla, out, blobs=None):
+def main(src, plantilla, out, blobs=None, empresas_src=None):
     global BLOBS
     BLOBS = pathlib.Path(blobs) if blobs else None
     out = pathlib.Path(out)
@@ -169,10 +169,31 @@ def main(src, plantilla, out, blobs=None):
         "totalRescatados": len(gatos),
     }
     (out / "data.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    if empresas_src:
+        publica_empresas(empresas_src, out)
     versiona(out)
     if FALTAN:
         print("AVISO: faltan fotos /_blob/ por descargar: " + " ".join(sorted(set(FALTAN))))
     print(f"{len(en_adopcion)} en adopción, {len(lista_adop)} adoptados recientes, total adoptados {datos['totalAdoptados']}")
+
+
+def publica_empresas(src, out):
+    """Empresas solidarias: solo nombre, colaboración, web (https) y logo. Nunca las notas internas."""
+    lista = []
+    for e in lee(src):
+        nombre = (e.get("nombre") or "").strip()
+        if not nombre or (e.get("mostrar") or "").strip() == "No":
+            continue
+        web = (e.get("web") or "").strip()
+        lista.append({
+            "n": nombre,
+            "c": (e.get("colabora") or "").strip(),
+            "w": web if web.lower().startswith("https://") else "",
+            "l": guarda_url(e.get("foto") or "", out, "empresas"),
+        })
+    lista.sort(key=lambda x: x["n"].lower())
+    (out / "empresas.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(lista)} empresas solidarias")
 
 
 def versiona(out):
@@ -186,4 +207,4 @@ def versiona(out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])
