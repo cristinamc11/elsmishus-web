@@ -496,8 +496,8 @@ a.chapa:hover::after{transform:translateX(4px)}
 .llama-otto .cara{width:30px;height:30px;border-radius:50%;background:var(--arena-2);display:grid;place-items:center;overflow:hidden}
 .llama-otto .cara svg{width:20px;height:26px;margin-top:6px}
 .llama-otto .cara path{fill:var(--tinta)}.llama-otto .cara .ojo{fill:var(--crema)}.llama-otto .cara .nariz{fill:#e9a3a3}
-.navidad .llama-otto .cara svg{overflow:visible;margin-top:8px}
-.navidad .llama-otto .cara{overflow:visible;clip-path:inset(-14px -8px 0 -4px round 0 0 15px 15px)}
+.vestido .llama-otto .cara svg{overflow:visible;margin-top:8px}
+.vestido .llama-otto .cara{overflow:visible;clip-path:inset(-14px -8px 0 -4px round 0 0 15px 15px)}
 .llama-otto:hover{transform:translateY(-3px) rotate(-2deg)}
 .llama-otto:hover .cara svg{animation:brinco .5s var(--muelle)}
 .llama-otto:active{transform:scale(.94)}

@@ -69,7 +69,7 @@ function pideNombre(pts){
 /* Otto dibujado con las mismas formas que el gatito del menú */
 const P={cuerpo:new Path2D("M9 27c-2.6 0-3.6-2.4-2.6-5.6C7.6 17 11 13.6 15.5 13.6H19c3.3 0 5.6 2.3 5.6 5.6V27z"),
  cabeza:new Path2D("M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z")};
-const ROPA=(E.ROPA||[]).map(([d,c])=>[new Path2D(d),c]);
+const ROPA=(E.ROPA||[]).map(([d,c,w])=>[new Path2D(d),c,w]);
 const TINTA="#474747",ARENA="#D4C2B1",ARENA2="#E9DDD0",CREMA="#FBF7F2",TIERRA="#7A5C43";
 
 let W=0,H=0,suelo=0,dpr=1;
@@ -160,7 +160,7 @@ function pinta(){
  cx.strokeStyle=TINTA;cx.lineWidth=2.4;cx.lineCap="round";cx.beginPath();const cola=Math.sin(t*10)*2.5;cx.moveTo(8.5,25.5);cx.quadraticCurveTo(0,26+cola,3.5,17+cola);cx.stroke();
  if(corre){cx.lineWidth=2.2;const f=Math.sin(t*28)*2.4;cx.beginPath();cx.moveTo(11,26.5);cx.lineTo(11+f,28.5);cx.moveTo(21,26.5);cx.lineTo(21-f,28.5);cx.stroke()}
  cx.fillStyle=CREMA;cx.beginPath();cx.arc(20.6,12.4,1,0,7);cx.arc(25.8,12.4,1,0,7);cx.fill();
- ROPA.forEach(([f,c])=>{cx.fillStyle=c;cx.fill(f)});
+ cx.lineCap="butt";cx.lineJoin="round";ROPA.forEach(([f,c,w])=>{if(w){cx.strokeStyle=c;cx.lineWidth=w;cx.stroke(f)}else{cx.fillStyle=c;cx.fill(f)}});
  cx.restore();
 }
 

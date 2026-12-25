@@ -247,21 +247,55 @@ function gatito(nav){
 }
 
 
-/* Otto se viste de Navidad él solo del 1 de diciembre al 6 de enero. Lo usan la visita, el botón, la portada y el juego.
-   Cada pieza: [forma, color], en las mismas medidas que el dibujo de Otto (34 x 28). */
-const ESNAVIDAD=(h=>h.getMonth()===11||(h.getMonth()===0&&h.getDate()<7))(new Date());
-const ROPA=ESNAVIDAD?[
- ["M17.2 17.6c3.6 2.5 8.6 2.5 12.2 0l.5 2.3c-3.9 2.8-9.3 2.8-13.2 0z","#C8102E"],
- ["M18.4 20.2l3.1.9-.9 5.6-3.2-.6z","#C8102E"],
- ["M18.1 22.1l3.1.7-.2 1.2-3.1-.7zM20.6 19.2l1.5.3-.2 2.2-1.6-.3zM25.3 19.4l1.5-.4.4 2.1-1.6.5z","#fff"],
- ["M18.6 6.4C18.8 1.6 21.4-2.6 25.2-2.8c3.4-.1 5.6 2 6.2 5.2-2-1.3-3.9-.6-4.7 4z","#C8102E"],
- ["M18.4 4.4h8.6a2.05 2.05 0 0 1 0 4.1h-8.6a2.05 2.05 0 0 1 0-4.1zM31.3.8a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 1 1 0-4.8z","#CDB9A6"],
- ["M18.4 4.9h8.6a1.55 1.55 0 0 1 0 3.1h-8.6a1.55 1.55 0 0 1 0-3.1z","#fff"],
- ["M31.3 1.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 1 1 0-3.8z","#fff"]]:[];
-const ROPASVG=ROPA.map(([d,c])=>`<path d="${d}" style="fill:${c}"/>`).join("");
+/* ---------- El armario de Otto ----------
+   Otto se cambia solo según la fecha. Lo usan la visita, el botón, la portada y el juego.
+   Para ver un conjunto cualquier día, añade a la dirección ?otto= y su nombre: juega.html?otto=pascua
+   Cada pieza es [forma, color] rellena, o [forma, color, grosor] si es un trazo, en las medidas del dibujo de Otto (34 x 28). */
+const bufanda=(c,r)=>[["M17.2 17.6c3.6 2.5 8.6 2.5 12.2 0l.5 2.3c-3.9 2.8-9.3 2.8-13.2 0z",c],["M18.4 20.2l3.1.9-.9 5.6-3.2-.6z",c],
+ ["M18.1 22.1l3.1.7-.2 1.2-3.1-.7zM20.6 19.2l1.5.3-.2 2.2-1.6-.3zM25.3 19.4l1.5-.4.4 2.1-1.6.5z",r]];
+const pajarita=(c,n)=>[["M23.4 20.2l-4.6-2.3v4.6zM23.4 20.2l4.6-2.3v4.6z",c],["M23.4 18.9a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 1 1 0-2.6z",n]];
+const panuelo=c=>[["M17.2 17.7c3.6 2.3 8.6 2.3 12.2 0l.3 1.7-6 6.2-6.3-6z",c]];
+const LAZO="M16.2 7.6l3.7-6.3c.9-1.7.3-3.5-1.1-3.5s-2 1.8-1.1 3.5l3.7 6.3";
+const CORAZON=(x,y)=>`M${x} ${y}c-1.3-1.1-2.5-2-2.5-3.3 0-1.7 1.9-2.1 2.5-.7.6-1.4 2.5-1 2.5.7 0 1.3-1.2 2.2-2.5 3.3z`;
+const ARMARIO={
+ navidad:[...bufanda("#C8102E","#fff"),["M18.6 6.4C18.8 1.6 21.4-2.6 25.2-2.8c3.4-.1 5.6 2 6.2 5.2-2-1.3-3.9-.6-4.7 4z","#C8102E"],
+  ["M18.4 4.4h8.6a2.05 2.05 0 0 1 0 4.1h-8.6a2.05 2.05 0 0 1 0-4.1zM31.3.8a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 1 1 0-4.8z","#CDB9A6"],
+  ["M18.4 4.9h8.6a1.55 1.55 0 0 1 0 3.1h-8.6a1.55 1.55 0 0 1 0-3.1zM31.3 1.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 1 1 0-3.8z","#fff"]],
+ /* diadema con dos corazones y pajarita */
+ valentin:[...pajarita("#D7263D","#fff"),["M20.5 6.6L18.8 1.5M25 6.6L27 1.5","#D7263D",.8],["M17.2 7.8c3.5-2.2 8.7-2.2 12.2 0","#D7263D",1.3],[CORAZON(18.6,2.2)+CORAZON(27.2,2.2),"#D7263D"]],
+ /* orejas de conejo y pajarita */
+ pascua:[...pajarita("#8FC1A9","#F6C453"),
+  ["M19.2 7C15.8 2.5 15.6-3.7 17.8-4.3 20.2-4.9 22.3.6 22.4 6.4zM24.2 6.4C24.3.6 26.4-4.9 28.8-4.3 31-3.7 30.8 2.5 27.4 7z","#CDB9A6",.9],
+  ["M19.2 7C15.8 2.5 15.6-3.7 17.8-4.3 20.2-4.9 22.3.6 22.4 6.4zM24.2 6.4C24.3.6 26.4-4.9 28.8-4.3 31-3.7 30.8 2.5 27.4 7z","#fff"],
+  ["M19.7 5.2C17.7 2.2 17.3-1.9 18.3-2.3c1.2-.3 2.3 3.5 2.7 7.3zM25.6 5C26 1.2 27.1-2.6 28.3-2.3c1 .4.600 4.5-1.4 7.5z","#F4B6C2"],
+  ["M17.4 7.9c3.4-2 8.5-2 11.9 0","#8FC1A9",1.4]],
+ /* rosa en la oreja, con sus hojas, y pañuelo */
+ santjordi:[...panuelo("#C8102E"),["M18.2 6.8c-2.7.7-4.3-.5-4.6-2.6 2.3-.3 4 .5 4.6 2.6zM20 7c.6 2.4 2.3 3.3 4.4 2.7-.3-2.2-2-3.2-4.4-2.7z","#4F8A4B"],
+  ["M19.2 1a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7z","#C8102E"],["M17.3 4.6c.2-1.8 3.2-2.2 3.8-.4.4 1.5-1.7 2.4-2.5 1.2M17.2 5.9c1.3 1.4 3.7 1.2 4.5-.5","#7E0A1D",.6]],
+ /* corona: es su día */
+ diagato:[...panuelo("#3E6FA8"),["M17.9 7.7L17.4.8l3.2 2.9 2.7-4.7 2.7 4.7 3.2-2.9-.5 6.9z","#A8741A",.8],["M17.9 7.7L17.4.8l3.2 2.9 2.7-4.7 2.7 4.7 3.2-2.9-.5 6.9z","#F2B632"],
+  ["M23.3 3.7a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 1 1 0-2.4z","#C8102E"],["M19.9 4.6a.8.8 0 1 1 0 1.6.8.800 0 1 1 0-1.6zM26.7 4.6a.8.8 0 1 1 0 1.6.8.800 0 1 1 0-1.6z","#fff"]],
+ /* lazo rosa del cáncer de mama y bufanda rosa */
+ lazorosa:[...bufanda("#EC6FA0","#FBD3E1"),[LAZO,"#fff",3],[LAZO,"#E83E8C",1.9]],
+ /* sombrero de bruja y pañuelo */
+ halloween:[...panuelo("#F07F13"),["M15.4 7.9c0-1.6 3.5-2.5 7.9-2.5s7.9.9 7.9 2.5-3.5 2-7.9 2-7.9-.4-7.9-2zM18.8 6.5C20.2 2.5 21.5-1.5 24.8-4.5c1.6-.3 3 .3 3.9 1.7-1.6-.2-2.7.3-3.3 1.3.8 2.7 1.4 5.3 2.3 8z","#CDB9A6",.8],
+  ["M15.4 7.9c0-1.6 3.5-2.5 7.9-2.5s7.9.9 7.9 2.5-3.5 2-7.9 2-7.9-.4-7.9-2zM18.8 6.5C20.2 2.5 21.5-1.5 24.8-4.5c1.6-.3 3 .3 3.9 1.7-1.6-.2-2.7.3-3.3 1.3.8 2.7 1.4 5.3 2.3 8z","#6B3FA0"],
+  ["M19.3 5.1c2.5.8 5.5.8 8 0l.6 2c-3 .9-6.3.9-9.3 0z","#F07F13"]]
+};
+/* domingo de Pascua de cada año, contado en días */
+const dia=(a,m,d)=>Date.UTC(a,m-1,d)/864e5;
+const pascua=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=b>>2,e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
+ return dia(y,Math.floor(n/31),n%31+1)};
+/* qué toca hoy: [nombre, primer día, último día] */
+const quetoca=f=>{const y=f.getFullYear(),h=dia(y,f.getMonth()+1,f.getDate()),p=pascua(y);
+ const c=[["navidad",dia(y,12,1),dia(y,12,31)],["navidad",dia(y,1,1),dia(y,1,6)],["valentin",dia(y,2,14)],["santjordi",dia(y,4,23)],["diagato",dia(y,8,8)],["lazorosa",dia(y,10,19)],["halloween",dia(y,10,31)],
+  ["pascua",p-7,p+1]].find(([,a,b=a])=>h>=a&&h<=b);return c?c[0]:""};
+const pedido=new URLSearchParams(location.search).get("otto"),CONJUNTO=Object.hasOwn(ARMARIO,pedido||"")?pedido:quetoca(new Date());
+const ROPA=ARMARIO[CONJUNTO]||[];
+const ROPASVG=ROPA.map(([d,c,w])=>`<path d="${d}" style="${w?`fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round`:`fill:${c}`}"/>`).join("");
 const vistete=s=>s.replace("</svg>",ROPASVG+"</svg>");
-if(ESNAVIDAD)document.documentElement.classList.add("navidad");
-if(ESNAVIDAD)document.querySelectorAll(".otto-teaser svg.salta").forEach(s=>{s.insertAdjacentHTML("beforeend",ROPASVG)});
+if(ROPA.length){document.documentElement.classList.add("vestido");
+ document.querySelectorAll(".otto-teaser svg.salta").forEach(s=>s.insertAdjacentHTML("beforeend",ROPASVG))}
 
 /* ---------- Otto se asoma de vez en cuando y dice «¡pruuup!» ---------- */
 let audioCtx=null,tocado=false;
@@ -382,5 +416,5 @@ function carga(listo){
   listo(D);revela();
   if(/^#[\w-]+$/.test(location.hash)){const h=document.querySelector(location.hash);if(h)requestAnimationFrame(()=>h.scrollIntoView())}}).catch(()=>{$$("[data-rejilla]").forEach(el=>el.innerHTML='<div class="vacio">No se han podido cargar los gatos. Vuelve a intentarlo en un momento.</div>');revela()});
 }
-return {inclina,marco,C,HISTORIAS,esc,foto,wa,mail,img,svg,HUELLA,ROPA,rejilla,filtros,abre,cifras,felices,conFoto,comparador,redes,carga,revela,get D(){return D}};
+return {inclina,marco,C,HISTORIAS,esc,foto,wa,mail,img,svg,HUELLA,ROPA,quetoca,rejilla,filtros,abre,cifras,felices,conFoto,comparador,redes,carga,revela,get D(){return D}};
 })();
