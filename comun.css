@@ -400,7 +400,7 @@ a.chapa:hover::after{transform:translateX(4px)}
 .otto-teaser svg path{fill:var(--arena)}
 .otto-teaser svg .cola{fill:none;stroke:var(--arena);stroke-width:2.4;stroke-linecap:round;transform-origin:8px 25px;animation:cola 2.6s ease-in-out infinite}
 .otto-teaser svg .ojo{fill:var(--tinta)}
-.otto-teaser .salta{animation:brinco 2.4s var(--suave) infinite}
+.otto-teaser .salta{position:static;z-index:auto;animation:brinco 2.4s var(--suave) infinite}
 @keyframes brinco{0%,60%,100%{transform:translate3d(0,0,0)}75%{transform:translate3d(0,-18px,0)}}
 @media (prefers-reduced-motion:reduce){.otto-teaser .salta,.otto-teaser svg .cola{animation:none}}
 .otto-teaser .btn{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
@@ -496,6 +496,8 @@ a.chapa:hover::after{transform:translateX(4px)}
 .llama-otto .cara{width:30px;height:30px;border-radius:50%;background:var(--arena-2);display:grid;place-items:center;overflow:hidden}
 .llama-otto .cara svg{width:20px;height:26px;margin-top:6px}
 .llama-otto .cara path{fill:var(--tinta)}.llama-otto .cara .ojo{fill:var(--crema)}.llama-otto .cara .nariz{fill:#e9a3a3}
+.navidad .llama-otto .cara svg{overflow:visible;margin-top:8px}
+.navidad .llama-otto .cara{overflow:visible;clip-path:inset(-14px -8px 0 -4px round 0 0 15px 15px)}
 .llama-otto:hover{transform:translateY(-3px) rotate(-2deg)}
 .llama-otto:hover .cara svg{animation:brinco .5s var(--muelle)}
 .llama-otto:active{transform:scale(.94)}

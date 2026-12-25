@@ -247,6 +247,22 @@ function gatito(nav){
 }
 
 
+/* Otto se viste de Navidad él solo del 1 de diciembre al 6 de enero. Lo usan la visita, el botón, la portada y el juego.
+   Cada pieza: [forma, color], en las mismas medidas que el dibujo de Otto (34 x 28). */
+const ESNAVIDAD=(h=>h.getMonth()===11||(h.getMonth()===0&&h.getDate()<7))(new Date());
+const ROPA=ESNAVIDAD?[
+ ["M17.2 17.6c3.6 2.5 8.6 2.5 12.2 0l.5 2.3c-3.9 2.8-9.3 2.8-13.2 0z","#C8102E"],
+ ["M18.4 20.2l3.1.9-.9 5.6-3.2-.6z","#C8102E"],
+ ["M18.1 22.1l3.1.7-.2 1.2-3.1-.7zM20.6 19.2l1.5.3-.2 2.2-1.6-.3zM25.3 19.4l1.5-.4.4 2.1-1.6.5z","#fff"],
+ ["M18.6 6.4C18.8 1.6 21.4-2.6 25.2-2.8c3.4-.1 5.6 2 6.2 5.2-2-1.3-3.9-.6-4.7 4z","#C8102E"],
+ ["M18.4 4.4h8.6a2.05 2.05 0 0 1 0 4.1h-8.6a2.05 2.05 0 0 1 0-4.1zM31.3.8a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 1 1 0-4.8z","#CDB9A6"],
+ ["M18.4 4.9h8.6a1.55 1.55 0 0 1 0 3.1h-8.6a1.55 1.55 0 0 1 0-3.1z","#fff"],
+ ["M31.3 1.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 1 1 0-3.8z","#fff"]]:[];
+const ROPASVG=ROPA.map(([d,c])=>`<path d="${d}" style="fill:${c}"/>`).join("");
+const vistete=s=>s.replace("</svg>",ROPASVG+"</svg>");
+if(ESNAVIDAD)document.documentElement.classList.add("navidad");
+if(ESNAVIDAD)document.querySelectorAll(".otto-teaser svg.salta").forEach(s=>{s.insertAdjacentHTML("beforeend",ROPASVG)});
+
 /* ---------- Otto se asoma de vez en cuando y dice «¡pruuup!» ---------- */
 let audioCtx=null,tocado=false;
 ["pointerdown","keydown","touchstart"].forEach(t=>addEventListener(t,()=>{tocado=true},{once:true,passive:true}));
@@ -272,8 +288,8 @@ function pruuup(){
   [f,f2,lfo].forEach(o=>{o.start(t);o.stop(t+dur+.05)});
  }catch(e){}
 }
-const OTTO_CUERPO='<svg viewBox="0 0 34 28"><path class="cola" d="M8.5 25.5c-5.5.5-8-4.5-4.5-8.5"/><path d="M9 27c-2.6 0-3.6-2.4-2.6-5.6C7.6 17 11 13.6 15.5 13.6H19c3.3 0 5.6 2.3 5.6 5.6V27z"/><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z"/><circle class="ojo" cx="20.6" cy="12.4" r=".95"/><circle class="ojo" cx="25.8" cy="12.4" r=".95"/></svg>';
-const OTTO_CARA='<svg viewBox="15 0 16 21"><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z"/><path d="M15 15h16v6H15z"/><circle class="ojo" cx="20.6" cy="12.4" r=".95"/><circle class="ojo" cx="25.8" cy="12.4" r=".95"/><path class="nariz" d="M22.6 14.4h1.6l-.8.9z"/></svg>';
+const OTTO_CUERPO=vistete('<svg viewBox="0 0 34 28"><path class="cola" d="M8.5 25.5c-5.5.5-8-4.5-4.5-8.5"/><path d="M9 27c-2.6 0-3.6-2.4-2.6-5.6C7.6 17 11 13.6 15.5 13.6H19c3.3 0 5.6 2.3 5.6 5.6V27z"/><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z"/><circle class="ojo" cx="20.6" cy="12.4" r=".95"/><circle class="ojo" cx="25.8" cy="12.4" r=".95"/></svg>');
+const OTTO_CARA=vistete('<svg viewBox="15 0 16 21"><path d="M16.6 9.2 17.2 2l4.3 4.4h2.2L28 2l.6 7.2c.9 1.1 1.4 2.5 1.4 4 0 3.9-3.2 6.4-6.8 6.4s-6.8-2.5-6.8-6.4c0-1.5.4-2.9 1.2-4z"/><path d="M15 15h16v6H15z"/><circle class="ojo" cx="20.6" cy="12.4" r=".95"/><circle class="ojo" cx="25.8" cy="12.4" r=".95"/><path class="nariz" d="M22.6 14.4h1.6l-.8.9z"/></svg>');
 const FRASES=["¡Pruuup!","¡Pruuup! 🐾","¿Pruuup?","¡Mrrrp!","¡Pruuup! ¿Me adoptas?","¡Pruuup! ¿Has visto mi lata?"];
 function visitas(){
  if(document.body.dataset.pagina==="juega.html")return;
@@ -366,5 +382,5 @@ function carga(listo){
   listo(D);revela();
   if(/^#[\w-]+$/.test(location.hash)){const h=document.querySelector(location.hash);if(h)requestAnimationFrame(()=>h.scrollIntoView())}}).catch(()=>{$$("[data-rejilla]").forEach(el=>el.innerHTML='<div class="vacio">No se han podido cargar los gatos. Vuelve a intentarlo en un momento.</div>');revela()});
 }
-return {inclina,marco,C,HISTORIAS,esc,foto,wa,mail,img,svg,HUELLA,rejilla,filtros,abre,cifras,felices,conFoto,comparador,redes,carga,revela,get D(){return D}};
+return {inclina,marco,C,HISTORIAS,esc,foto,wa,mail,img,svg,HUELLA,ROPA,rejilla,filtros,abre,cifras,felices,conFoto,comparador,redes,carga,revela,get D(){return D}};
 })();
