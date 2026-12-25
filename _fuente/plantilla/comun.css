@@ -404,6 +404,26 @@ a.chapa:hover::after{transform:translateX(4px)}
 @keyframes brinco{0%,60%,100%{transform:translate3d(0,0,0)}75%{transform:translate3d(0,-18px,0)}}
 @media (prefers-reduced-motion:reduce){.otto-teaser .salta,.otto-teaser svg .cola{animation:none}}
 .otto-teaser .btn{background:var(--arena);border-color:var(--arena);color:var(--tinta)}
+/* ranking del juego: debajo en móvil, al lado en pantallas anchas */
+.otto-zona{display:grid;gap:22px;align-items:start}
+.otto-zona>*{min-width:0}
+.ranking{background:var(--blanco);border-radius:28px;box-shadow:var(--sombra);padding:22px 20px;display:grid;gap:14px}
+.ranking[hidden]{display:none}
+.ranking h2{font-size:1.4rem}
+.ranking ol{list-style:none;margin:0;padding:0}
+.ranking li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:7px 10px;border-radius:12px}
+.ranking li i{font-style:normal;font-weight:800;color:var(--tierra);text-align:center}
+.ranking li span{font-weight:700;overflow-wrap:anywhere}
+.ranking li b{font-variant-numeric:tabular-nums}
+.ranking li.yo{background:var(--arena-2)}
+.rk-suelto{background:var(--crema);border-radius:12px;padding:8px 12px}
+.ranking .btn{min-height:44px;padding:8px 18px;font-size:.95rem;width:100%}
+.rk-form{width:min(100%,340px)}
+.rk-form label{font-weight:800}
+.rk-form input{font:inherit;font-size:1rem;color:var(--tinta);border:2px solid var(--arena);border-radius:14px;padding:9px 14px;background:var(--crema);min-height:46px;width:100%;text-align:center;user-select:text;-webkit-user-select:text}
+.rk-form input:focus{outline:none;border-color:var(--tinta)}
+.rk-form .nota{font-size:.88rem;line-height:1.4}
+@media (min-width:900px){.otto-zona:has(.ranking:not([hidden])){grid-template-columns:minmax(0,1fr) 320px}}
 /* juego en móvil: que quepa en pantalla al llegar desde Instagram */
 @media (max-width:899px){
  body[data-pagina="juega.html"]{padding-bottom:0}
