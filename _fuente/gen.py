@@ -31,7 +31,7 @@ cab('Acerca de','¿Quién hay detrás de esta <span class="subraya"><span>locura
 </div></section>
 '''+OLAB+'''
 <section><div class="wrap dos">
- <div class="foto-org" data-r><img src="img/portada.jpg" alt="Gatita blanca y gris asomada tras la rueda de un coche" loading="lazy"></div>
+ <div class="foto-org" data-r><img src="img/inicio.jpg" alt="Gato atigrado tumbado en el suelo de casa, mirando a cámara" loading="lazy"></div>
  <div class="texto"><span class="antetitulo" data-r><svg viewBox="0 0 24 24" class="hh"></svg>Nuestra misión</span>
   <h2 data-r>Del «modo supervivencia» al «modo rey de la casa»</h2>
   <p data-r>Me dejo la piel en sacar adelante a todos los gatos que se cruzan en mi camino: se les da cobijo, atención veterinaria y se trabaja con ellos con kilos de amor y paciencia para que vuelvan a confiar.</p>
