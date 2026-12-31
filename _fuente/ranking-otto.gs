@@ -1,5 +1,5 @@
 /* Récord y ranking del juego de Otto (Els Mishus).
-   Guarda la puntuación más alta y las 50 mejores partidas con el nombre o mote que escribe cada jugador.
+   Guarda la puntuación más alta y las 50 mejores partidas con el nombre o mote que escribe cada jugador y las latas de esa partida.
    Junto a cada una guarda un código al azar del navegador, que nunca se enseña en la web. */
 var MAXIMO = 50;
 
@@ -7,7 +7,7 @@ var MAXIMO = 50;
 var NOMBRE_A_BORRAR = '';
 
 /* PARA PONER NOMBRE AL RÉCORD QUE YA HABÍA: escríbelo entre las comillas, elige «firmarRecord» arriba y pulsa Ejecutar. */
-var NOMBRE_DEL_RECORD = '';
+var NOMBRE_DEL_RECORD = 'Joselito';
 
 function doGet(e) {
   var q = (e && e.parameter) || {};
@@ -24,18 +24,20 @@ function doPost(e) {
   var nombre = limpia(d.nombre), p = Math.floor(Number(d.puntos)), id = String(d.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 12);
   if (!nombre) return json({ error: 'nombre' });
   if (!(p > 0 && p < 1000000) || !id) return json({ error: 'puntos' });
+  /* cada lata vale 5 puntos: si no cuadra o no llega, se apunta sin latas */
+  var latas = typeof d.latas === 'number' && d.latas >= 0 && d.latas * 5 <= p ? Math.floor(d.latas) : null;
   return conCandado(function (props) {
-    var puesto = apunta(props, nombre, p, id), r = respuesta(props);
+    var puesto = apunta(props, nombre, p, id, latas), r = respuesta(props);
     r.puesto = puesto;
     return r;
   });
 }
 
-function apunta(props, nombre, p, id) {
+function apunta(props, nombre, p, id, latas) {
   var l = leeRanking(props), mio = null;
   l.forEach(function (x) { if (x.id === id && x.n.toLowerCase() === nombre.toLowerCase()) mio = x; });
-  if (!mio) { mio = { n: nombre, p: p, id: id }; l.push(mio); }
-  else if (p > mio.p) { mio.p = p; l.splice(l.indexOf(mio), 1); l.push(mio); }
+  if (!mio) { mio = { n: nombre, p: p, id: id }; ponLatas(mio, latas); l.push(mio); }
+  else if (p > mio.p) { mio.p = p; ponLatas(mio, latas); l.splice(l.indexOf(mio), 1); l.push(mio); }
   l.sort(function (a, b) { return b.p - a.p; });
   l = l.slice(0, MAXIMO);
   props.setProperty('ranking', JSON.stringify(l));
@@ -43,8 +45,10 @@ function apunta(props, nombre, p, id) {
   return l.indexOf(mio) + 1;
 }
 
+function ponLatas(x, latas) { if (latas == null) delete x.l; else x.l = latas; }
+
 function respuesta(props) {
-  return { record: leeRecord(props), ranking: leeRanking(props).map(function (x) { return { n: x.n, p: x.p }; }) };
+  return { record: leeRecord(props), ranking: leeRanking(props).map(function (x) { return { n: x.n, p: x.p, l: x.l }; }) };
 }
 function leeRecord(props) { return parseInt(props.getProperty('record'), 10) || 0; }
 function leeRanking(props) { try { return JSON.parse(props.getProperty('ranking')) || []; } catch (x) { return []; } }

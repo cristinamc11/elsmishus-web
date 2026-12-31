@@ -26,25 +26,27 @@ pideRecord(mejor);
 const $r=caja.querySelector("#oRanking"),TOPE=50,VISTOS=10;
 const lee=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const num=n=>(+n||0).toLocaleString("es-ES",{useGrouping:"always"});
-let rk=null,record=0,todos=false,miPuesto=0,mio=+lee("ottoMio")||0,apuntado=+lee("ottoApuntado")||0,quien=lee("ottoId");
+let rk=null,record=0,todos=false,miPuesto=0,mio=+lee("ottoMio")||0,mioLatas=lee("ottoMioLatas"),apuntado=+lee("ottoApuntado")||0,quien=lee("ottoId");
 if(!quien){quien=Array.from({length:12},()=>"abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random()*32)]).join("");guarda("ottoId",quien)}
 const cabe=pts=>!!rk&&pts>0&&pts>apuntado&&(rk.length<TOPE||pts>rk[rk.length-1].p);
 function recibe(j){if(!j||!Array.isArray(j.ranking))return false;rk=j.ranking;record=+j.record||0;pintaRanking();return true}
+/* las latas son las de esa misma partida; las apuntadas antes de guardarlas no las tienen */
+const latasDe=x=>x.l>=0?`<em role="img" aria-label="${num(x.l)} ${x.l===1?"lata":"latas"}">🥫 ${num(x.l)}</em>`:`<em role="img" aria-label="latas sin datos">🥫 –</em>`;
 function pintaRanking(){
- const suelto=record>(rk[0]?rk[0].p:0),lista=todos?rk:rk.slice(0,VISTOS);
+ const conLatas=rk.some(x=>x.l>=0),suelto=record>(rk[0]?rk[0].p:0),lista=todos?rk:rk.slice(0,VISTOS);
  $r.innerHTML=`<h2 id="oRkTit">🏆 Ranking</h2>
  ${suelto?`<p class="rk-suelto">Récord a batir: <b>${num(record)}</b></p>`:""}
- ${rk.length?`<ol>${lista.map((x,i)=>`<li${i+1===miPuesto?' class="yo"':""}><i>${i+1}</i><span>${esc(x.n)}</span><b>${num(x.p)}</b></li>`).join("")}</ol>`:`<p class="rk-vacio">Todavía no hay nadie. ¡Juega y estrena el ranking!</p>`}
+ ${rk.length?`<ol>${lista.map((x,i)=>`<li${i+1===miPuesto?' class="yo"':""}><i>${i+1}</i><span>${esc(x.n)}</span>${conLatas?latasDe(x):""}<b>${num(x.p)}</b></li>`).join("")}</ol>`:`<p class="rk-vacio">Todavía no hay nadie. ¡Juega y estrena el ranking!</p>`}
  ${rk.length>VISTOS?`<button class="btn borde" data-todos>${todos?"Ver solo los 10 primeros":"Ver los "+rk.length}</button>`:""}
  ${cabe(mio)&&estado!=="fin"?`<button class="btn" data-mio>Apuntar mis ${num(mio)} puntos</button>`:""}`;
  if($r.hidden){$r.hidden=false;medida();if(estado!=="jugando")pinta(0)}
  const t=$r.querySelector("[data-todos]"),m=$r.querySelector("[data-mio]");
  if(t)t.onclick=()=>{todos=!todos;pintaRanking();$r.querySelector("[data-todos]").focus()};
- if(m)m.onclick=()=>{if(estado==="jugando")return;pideNombre(mio);caja.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+ if(m)m.onclick=()=>{if(estado==="jugando")return;pideNombre(mio,mioLatas);caja.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
 }
-function pideNombre(pts){
+function pideNombre(pts,lat){
  escribiendo=true;capa.hidden=false;
- capa.innerHTML=`<form class="tarjeta-fin rk-form"><h3>${num(pts)} puntos</h3>
+ capa.innerHTML=`<form class="tarjeta-fin rk-form"><h3>${num(pts)} puntos${lat===""?"":" · 🥫 "+num(lat)}</h3>
   <label for="oNombre">Tu nombre o mote</label><input id="oNombre" maxlength="16" autocomplete="nickname" enterkeyhint="done" required>
   <p class="nota" role="status">Saldrá en el ranking público de la web. Mejor sin apellidos.</p>
   <div class="envios"><button class="btn">Guardar</button><button type="button" class="btn borde" data-no>Ahora no</button></div></form>`;
@@ -55,7 +57,7 @@ function pideNombre(pts){
   b.disabled=true;nota.textContent="Guardando…";let j=null;
   const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),15000);
   /* text/plain: así el navegador no pregunta antes al script, que no sabría contestar */
-  try{j=await(await fetch(URLR,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nombre,puntos:pts,id:quien}),signal:ab.signal})).json()}catch(x){}
+  try{j=await(await fetch(URLR,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nombre,puntos:pts,latas:lat===""?undefined:+lat,id:quien}),signal:ab.signal})).json()}catch(x){}
   clearTimeout(tm);b.disabled=false;
   if(j&&j.error==="nombre"){nota.textContent="Ese nombre no se puede usar. Prueba con otro.";i.focus();return}
   if(!j||!Array.isArray(j.ranking)){nota.textContent="No se ha podido guardar. Vuelve a intentarlo.";return}
@@ -93,14 +95,14 @@ function acaba(){
  estado="fin";const pts=puntos();frase=FRASES[Math.floor(Math.random()*FRASES.length)];
  const nuevo=pts>mejor;if(nuevo){mejor=pts;guardaMejor(pts);$m.textContent=pts}
  if(nuevo)pideRecord(pts);
- if(pts>mio){mio=pts;guarda("ottoMio",pts)}
+ if(pts>mio){mio=pts;mioLatas=String(latas);guarda("ottoMio",pts);guarda("ottoMioLatas",mioLatas)}
  const entra=cabe(pts);
  capa.hidden=false;
  capa.innerHTML=`<div class="tarjeta-fin"><h3>${nuevo?"¡Nuevo récord!":"¡Uy!"}</h3>${entra?"":`<p>${esc(frase)}</p>`}
   <p class="total"><b>${pts}</b> puntos · ${latas} ${latas===1?"lata":"latas"}</p>
   ${entra?`<button class="btn rk-pon" data-nombre>🏆 Poner mi nombre</button>`:""}
   <div class="envios"><button class="btn${entra?" borde":""}" data-otra>Otra vez</button><a class="btn claro" href="en-adopcion.html">Conoce a los gatos de verdad</a><button class="btn borde" data-reto>Reta a un amigo</button></div></div>`;
- if(entra)capa.querySelector("[data-nombre]").onclick=e=>{e.stopPropagation();pideNombre(pts)};
+ if(entra)capa.querySelector("[data-nombre]").onclick=e=>{e.stopPropagation();pideNombre(pts,String(latas))};
  capa.querySelector("[data-otra]").onclick=e=>{e.stopPropagation();empieza()};
  capa.querySelector("[data-reto]").onclick=async e=>{e.stopPropagation();const url=location.href.split("#")[0];const txt=`He hecho ${pts} puntos saltando con Otto 🐾 ¿Me superas? Y de paso conoce a los gatos de Els Mishus que buscan casa.`;
   if(navigator.share){try{await navigator.share({title:"Salta con Otto",text:txt,url})}catch(x){}}else{try{await navigator.clipboard.writeText(txt+" "+url);e.target.textContent="¡Copiado!"}catch(x){}}};
