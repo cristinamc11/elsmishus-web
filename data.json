@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T06:13+00:00",
+ "actualizado": "2027-01-01T06:14+00:00",
  "enAdopcion": [
   {
    "id": "2763bce39c",
@@ -781,10 +781,6 @@
    "foto": "fotos/70ae11a137944924.jpg"
   },
   {
-   "nombre": "Tuki",
-   "foto": "fotos/a879bf6695abc2fa.jpg"
-  },
-  {
    "nombre": "Tina",
    "foto": "fotos/34d5b8263ad61984.jpg"
   },
@@ -845,10 +841,6 @@
    "foto": "fotos/f6557596a6db4ad1.jpg"
   },
   {
-   "nombre": "Margareth",
-   "foto": "fotos/c957f3feee2376c8.jpg"
-  },
-  {
    "nombre": "Mapache",
    "foto": "fotos/bf83f6cfdd9942c2.jpg"
   },
@@ -857,74 +849,84 @@
    "foto": "fotos/94d394a8c4668a0b.jpg"
   },
   {
+   "nombre": "Margareth",
+   "foto": "fotos/ba1ed96d6731bbe3.jpg",
+   "pack": 13
+  },
+  {
+   "nombre": "Tuki",
+   "foto": "fotos/f8531e4273df4d40.jpg",
+   "pack": 13
+  },
+  {
    "nombre": "Mia",
    "foto": "fotos/1af67e1fbbe6d38f.jpg",
-   "pack": 13
+   "pack": 14
   },
   {
    "nombre": "Luffy",
    "foto": "fotos/d07ce95872df5af1.jpg",
-   "pack": 13
+   "pack": 14
   },
   {
    "nombre": "Ava",
    "foto": "fotos/14a9fc26133de33e.jpg",
-   "pack": 14
+   "pack": 15
   },
   {
    "nombre": "Frida",
    "foto": "fotos/f84bea2c4e17bc79.jpg",
-   "pack": 14
+   "pack": 15
   },
   {
    "nombre": "Yuri",
    "foto": "fotos/b0dc1a4c885f2428.jpg",
-   "pack": 15
+   "pack": 16
   },
   {
    "nombre": "Akira",
    "foto": "fotos/48c48a1475c0df3c.jpg",
-   "pack": 15
+   "pack": 16
   },
   {
    "nombre": "Nala",
    "foto": "fotos/da1bfd93daadf8ae.jpg",
-   "pack": 16
+   "pack": 17
   },
   {
    "nombre": "Simba",
    "foto": "fotos/8260245a78551094.jpg",
-   "pack": 16
+   "pack": 17
   },
   {
    "nombre": "Simba",
    "foto": "fotos/2929e6eb4dd57011.jpg",
-   "pack": 17
+   "pack": 18
   },
   {
    "nombre": "Emelie",
    "foto": "fotos/28b6dd69512e0459.jpg",
-   "pack": 17
+   "pack": 18
   },
   {
    "nombre": "Newt",
    "foto": "fotos/23f85fa26530d564.jpg",
-   "pack": 18
+   "pack": 19
   },
   {
    "nombre": "Jacob",
    "foto": "fotos/d4deada0a6f24368.jpg",
-   "pack": 18
+   "pack": 19
   },
   {
    "nombre": "Fura",
    "foto": "fotos/a8d98215b3232837.jpg",
-   "pack": 19
+   "pack": 20
   },
   {
    "nombre": "Murri",
    "foto": "fotos/058d9c9def1ab817.jpg",
-   "pack": 19
+   "pack": 20
   },
   {
    "nombre": "Félix",
@@ -961,12 +963,12 @@
   {
    "nombre": "Pancho",
    "foto": "fotos/9cfa38c71913086d.jpg",
-   "pack": 20
+   "pack": 21
   },
   {
    "nombre": "Tina",
    "foto": "fotos/c239575bf86959a6.jpg",
-   "pack": 20
+   "pack": 21
   },
   {
    "nombre": "Meg",
@@ -1003,12 +1005,12 @@
   {
    "nombre": ".",
    "foto": "fotos/31f7089895d73624.jpg",
-   "pack": 21
+   "pack": 22
   },
   {
    "nombre": ".",
    "foto": "fotos/fc2d274c299965cd.jpg",
-   "pack": 21
+   "pack": 22
   },
   {
    "nombre": "Merlí",
@@ -1029,12 +1031,12 @@
   {
    "nombre": "Minerva",
    "foto": "fotos/587c8794878a1a3d.jpg",
-   "pack": 22
+   "pack": 23
   },
   {
    "nombre": "Syvil",
    "foto": "fotos/d7c4650d04e3dfc9.jpg",
-   "pack": 22
+   "pack": 23
   },
   {
    "nombre": "Mochi",
